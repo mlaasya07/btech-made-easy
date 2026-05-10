@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+  <meta charset="UTF-8">
+  <title>CNS Notes</title>
+<style>
+  /* ── Tab navigation ── */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #222;
+    margin-bottom: 40px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    padding: 14px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+  }
+  .tab-btn:hover { color: #aaa; }
+  .tab-btn.active { color: #fff; border-bottom-color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .unit-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #555;
+    margin: 40px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+</style>
+</head> 
+<body>
+     
+    <script>
+const short_mid1 = [  {
+    unit: "Unit 1 — Security Concepts & Classical Cryptography",
+    term: "Define the CIA Triad.",
+    body: `<strong>Confidentiality</strong> — Only authorised parties can access data. Enforced by encryption, ACLs.<br>
+<strong>Integrity</strong> — Data is not altered without authorisation. Enforced by hashing, MACs, digital signatures.<br>
+<strong>Availability</strong> — Systems are accessible when needed. Threatened by DoS attacks.
+<div class="table-wrap"><table>
+  <thead><tr><th>Pillar</th><th>Threat Example</th><th>Defence</th></tr></thead>
+  <tbody>
+    <tr><td>Confidentiality</td><td>Eavesdropping</td><td>AES encryption</td></tr>
+    <tr><td>Integrity</td><td>Man-in-the-middle</td><td>HMAC / Digital Signature</td></tr>
+    <tr><td>Availability</td><td>DDoS attack</td><td>Redundancy, rate-limiting</td></tr>
+  </tbody>
+</table></div>`
+  },
+  {
+    unit: null,
+    term: "Differentiate active and passive attacks.",
+    body: `<div class="table-wrap"><table>
+  <thead><tr><th>Aspect</th><th>Passive Attack</th><th>Active Attack</th></tr></thead>
+  <tbody>
+    <tr><td>Nature</td><td>Observe / eavesdrop only</td><td>Modify / fabricate data</td></tr>
+    <tr><td>Data altered?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Detection</td><td>Difficult (no trace)</td><td>Easier (changes visible)</td></tr>
+    <tr><td>Examples</td><td>Traffic analysis, wiretapping</td><td>Replay, masquerade, DoS</td></tr>
+    <tr><td>CIA violated</td><td>Confidentiality</td><td>Integrity, Availability, Auth</td></tr>
+  </tbody>
+</table></div>
+<strong>Prevention:</strong> Encryption stops passive; authentication + integrity checks stop active.`
+  },
+  {
+    unit: null,
+    term: "Define cryptography, cryptanalysis, and cryptology.",
+    body: `<strong>Cryptography</strong> — Science of designing ciphers and secure communication. Converts plaintext → ciphertext (encryption) and back (decryption).<br><br>
+<strong>Cryptanalysis</strong> — Science of breaking ciphers without the key. Includes brute-force, frequency analysis, algebraic attacks.<br><br>
+<strong>Cryptology</strong> — The overarching field encompassing both.<br>
+<div class="rule-box"><p>Cryptology = Cryptography ∪ Cryptanalysis</p></div>`
+  },
+  {
+    unit: null,
+    term: "Define plaintext and ciphertext.",
+    body: `<strong>Plaintext (P)</strong> — The original, readable message before any encryption is applied. Also called cleartext.<br><br>
+<strong>Ciphertext (C)</strong> — The scrambled, unreadable output produced by applying an encryption algorithm and key to the plaintext.<br>
+<div class="code-block">P = "HELLO"  →  Encrypt(K)  →  C = "KHOOR"  (Caesar k=3)
+C = "KHOOR"  →  Decrypt(K)  →  P = "HELLO"</div>`
+  },
+  {
+    unit: null,
+    term: "What is symmetric encryption?",
+    body: `Uses a <strong>single shared secret key</strong> for both encryption and decryption. Both parties must possess the same key.
+<div class="table-wrap"><table>
+  <thead><tr><th>Property</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Key</td><td>Same key K for encrypt and decrypt</td></tr>
+    <tr><td>Speed</td><td>Fast — suitable for bulk data</td></tr>
+    <tr><td>Problem</td><td>Secure key distribution</td></tr>
+    <tr><td>Examples</td><td>AES, DES, 3DES, RC4</td></tr>
+  </tbody>
+</table></div>
+<div class="code-block">C = E(K, P)    Encryption
+P = D(K, C)    Decryption</div>`
+  },
+  {
+    unit: null,
+    term: "What is the Caesar cipher?",
+    body: `A <strong>monoalphabetic substitution cipher</strong> where each letter is shifted by a fixed amount k in the alphabet.
+<div class="code-block">Encryption: C = (P + k) mod 26
+Decryption: P = (C − k + 26) mod 26</div>
+Example k=3: <strong>HELLO → KHOOR</strong><br>
+<strong>Weakness:</strong> Only 25 possible keys — trivially broken by brute force or frequency analysis.`
+  },
+  {
+    unit: null,
+    term: "What is the Vigenère cipher?",
+    body: `A <strong>polyalphabetic substitution cipher</strong> that uses a repeating keyword to apply multiple Caesar shifts.
+<div class="code-block">C_i = (P_i + K_i) mod 26
+Keyword repeated to match message length</div>
+Example: plaintext <em>ATTACK</em>, key <em>LEMON</em> → ciphertext <em>LXFOPV</em><br>
+<strong>Strength:</strong> Different shifts per position — resists simple frequency analysis.<br>
+<strong>Weakness:</strong> Kasiski test reveals key length; then each Caesar sub-cipher solved independently.`
+  },
+  {
+    unit: null,
+    term: "What is the One-Time Pad (OTP)?",
+    body: `A cipher using a <strong>truly random key</strong> at least as long as the message, used exactly once.
+<div class="code-block">C = P ⊕ K    (binary XOR)
+P = C ⊕ K</div>
+<strong>Why unbreakable:</strong> Ciphertext is statistically independent of plaintext — perfect secrecy (Shannon 1949).<br>
+<strong>Practical problem:</strong> Key as long as message, truly random, securely distributed, never reused.`
+  },
+  {
+    unit: null,
+    term: "What is frequency analysis?",
+    body: `A cryptanalytic technique exploiting the non-uniform distribution of letters in natural language to break substitution ciphers.
+<div class="table-wrap"><table>
+  <thead><tr><th>Letter</th><th>English Frequency</th></tr></thead>
+  <tbody>
+    <tr><td>E</td><td>~12.7% (most common)</td></tr>
+    <tr><td>T, A, O, I, N</td><td>~7–9%</td></tr>
+    <tr><td>Z, Q, X</td><td>&lt;0.2% (rarest)</td></tr>
+  </tbody>
+</table></div>
+<strong>Method:</strong> Count ciphertext letter frequencies → match to expected language frequencies → deduce substitution key.<br>
+Effective against monoalphabetic ciphers; defeated by polyalphabetic ciphers which flatten the distribution.`
+  },
+  {
+    unit: null,
+    term: "Define substitution cipher and transposition cipher.",
+    body: `<strong>Substitution:</strong> Replaces each plaintext letter with another symbol. Letter order preserved; identity changes.
+<div class="code-block">Caesar: A→D, B→E, C→F ...  |  CAT → FDW</div>
+<strong>Transposition:</strong> Rearranges (permutes) the letters. Identity preserved; order changes.
+<div class="code-block">Rail Fence (2 rails) for MEETMEAFTER:
+  M . E . M . A . T . R   (row 1)
+  . E . T . E . F . E .   (row 2)
+Ciphertext: MEMATER + ETEFFE</div>
+<strong>Key difference:</strong> Substitution changes symbols; transposition changes positions.`
+  },
+  {
+    unit: null,
+    term: "What is Kerckhoffs' Principle?",
+    body: `Formulated by Auguste Kerckhoffs (1883): <em>"A cryptosystem should be secure even if everything about the system, except the key, is public knowledge."</em><br><br>
+<strong>Security must reside entirely in the key, not in algorithm secrecy.</strong><br>
+<ul>
+  <li>Algorithms should be published and peer-reviewed (AES, RSA).</li>
+  <li>Security by obscurity is insufficient.</li>
+  <li>Key management becomes the critical security challenge.</li>
+</ul>`
+  },
+  {
+    unit: null,
+    term: "What is a brute-force attack?",
+    body: `An exhaustive key search where the attacker tries <strong>every possible key</strong> until correct decryption produces meaningful plaintext.
+<div class="table-wrap"><table>
+  <thead><tr><th>Key Space</th><th>Keys</th><th>Feasibility</th></tr></thead>
+  <tbody>
+    <tr><td>Caesar (25)</td><td>25</td><td>Trivial (seconds)</td></tr>
+    <tr><td>DES 56-bit</td><td>2⁵⁶</td><td>Broken 1999 (EFF)</td></tr>
+    <tr><td>AES 128-bit</td><td>2¹²⁸</td><td>Infeasible today</td></tr>
+    <tr><td>AES 256-bit</td><td>2²⁵⁶</td><td>Astronomically infeasible</td></tr>
+  </tbody>
+</table></div>
+<strong>Defence:</strong> Use keys large enough that exhaustive search is computationally infeasible.`
+  },
+  {
+    unit: null,
+    term: "Define confidentiality, integrity, and availability.",
+    body: `The <strong>CIA Triad</strong> — three foundational goals of information security.<br><br>
+<strong>Confidentiality:</strong> Only authorised parties can access information. Enforced by encryption, ACLs.<br>
+<strong>Integrity:</strong> Data is accurate and unmodified. Enforced by SHA-256, MACs, digital signatures.<br>
+<strong>Availability:</strong> Systems are accessible when needed. Threatened by hardware failure, DoS attacks.
+<div class="rule-box"><p>All three must be balanced — overemphasis on one can undermine another.</p></div>`
+  },
+  {
+    unit: null,
+    term: "What is a ciphertext-only attack?",
+    body: `A cryptanalytic attack where the attacker has access to <strong>only ciphertext</strong> — no known plaintext or chosen plaintext.
+<div class="table-wrap"><table>
+  <thead><tr><th>Attack Type</th><th>Attacker Knows</th><th>Strength (attacker)</th></tr></thead>
+  <tbody>
+    <tr><td>Ciphertext-Only</td><td>C only</td><td>Weakest</td></tr>
+    <tr><td>Known-Plaintext</td><td>Some (P, C) pairs</td><td>Moderate</td></tr>
+    <tr><td>Chosen-Plaintext</td><td>Chosen P → C</td><td>Stronger</td></tr>
+    <tr><td>Chosen-Ciphertext</td><td>Chosen C → P</td><td>Strongest</td></tr>
+  </tbody>
+</table></div>
+Tools: statistical analysis, frequency analysis, pattern recognition.`
+  },
+  {
+    unit: null,
+    term: "Differentiate cryptography and steganography.",
+    body: `<div class="table-wrap"><table>
+  <thead><tr><th>Aspect</th><th>Cryptography</th><th>Steganography</th></tr></thead>
+  <tbody>
+    <tr><td>Technique</td><td>Transform message to unreadable form</td><td>Hide message inside innocent carrier</td></tr>
+    <tr><td>Visibility</td><td>Message visible but unreadable</td><td>Message existence hidden</td></tr>
+    <tr><td>Key required?</td><td>Yes</td><td>Optional</td></tr>
+    <tr><td>Example</td><td>AES-encrypted file</td><td>Text hidden in image LSBs</td></tr>
+    <tr><td>Broken by</td><td>Cryptanalysis</td><td>Steganalysis</td></tr>
+  </tbody>
+</table></div>
+Combined use (encrypt then hide) provides maximum security.`
+  },
+
+  {
+    unit: "Unit 2 — Symmetric Ciphers",
+    term: "Define block cipher and stream cipher.",
+    body: `<div class="table-wrap"><table>
+  <thead><tr><th>Aspect</th><th>Block Cipher</th><th>Stream Cipher</th></tr></thead>
+  <tbody>
+    <tr><td>Unit of encryption</td><td>Fixed-size blocks (64 or 128 bits)</td><td>One bit or byte at a time</td></tr>
+    <tr><td>Key reuse</td><td>Same key per block (with mode)</td><td>Generates a keystream</td></tr>
+    <tr><td>Speed</td><td>Moderate</td><td>Faster for real-time data</td></tr>
+    <tr><td>Examples</td><td>AES, DES, 3DES</td><td>RC4, ChaCha20</td></tr>
+    <tr><td>Error propagation</td><td>May propagate within block</td><td>Single bit errors don't propagate</td></tr>
+  </tbody>
+</table></div>`
+  },
+  {
+    unit: null,
+    term: "What is confusion and diffusion?",
+    body: `Concepts introduced by Claude Shannon (1949) for designing secure ciphers.<br><br>
+<strong>Confusion</strong> — Makes relationship between key and ciphertext as complex as possible. Each ciphertext bit depends on many key bits.<br>
+→ Implemented via <em>substitution</em> (S-boxes in DES/AES).<br><br>
+<strong>Diffusion</strong> — Spreads influence of one plaintext bit across many ciphertext bits. Hides statistical structure.<br>
+→ Implemented via <em>permutation</em> (ShiftRows, MixColumns in AES).
+<div class="rule-box"><p>All modern block ciphers combine multiple rounds of confusion + diffusion.</p></div>`
+  },
+  {
+    unit: null,
+    term: "Define the Feistel cipher structure.",
+    body: `A symmetric structure (Horst Feistel, IBM, 1973) that splits the block into two halves and applies a round function iteratively.
+<div class="code-block">Each round i:
+  L_i = R_{i−1}
+  R_i = L_{i−1} ⊕ F(R_{i−1}, K_i)</div>
+<strong>Key properties:</strong>
+<ul>
+  <li>Round function F need <strong>not</strong> be invertible.</li>
+  <li>Decryption uses same algorithm with subkeys in <strong>reverse</strong> order.</li>
+  <li>Same hardware can encrypt and decrypt.</li>
+</ul>
+DES is a 16-round Feistel cipher with 64-bit blocks.`
+  },
+  {
+    unit: null,
+    term: "What is DES?",
+    body: `<strong>Data Encryption Standard</strong> — Symmetric block cipher standardised by NIST in 1977, based on Feistel structure.
+<div class="table-wrap"><table>
+  <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Block size</td><td>64 bits</td></tr>
+    <tr><td>Key size</td><td>56 bits effective (64-bit input, 8 parity bits)</td></tr>
+    <tr><td>Rounds</td><td>16 Feistel rounds</td></tr>
+    <tr><td>S-boxes</td><td>8 (6-bit input → 4-bit output each)</td></tr>
+    <tr><td>Status</td><td>Broken — EFF cracked it in 22 hours (1999)</td></tr>
+  </tbody>
+</table></div>`
+  },
+  {
+    unit: null,
+    term: "What is Triple DES (3DES)?",
+    body: `3DES applies DES three times to increase security beyond single DES.
+<div class="code-block">Encrypt: C = E(K3, D(K2, E(K1, P)))
+Decrypt: P = D(K1, E(K2, D(K3, C)))</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Variant</th><th>Keys</th><th>Effective Key Bits</th></tr></thead>
+  <tbody>
+    <tr><td>3-key (EEE3)</td><td>K1 ≠ K2 ≠ K3</td><td>168 bits</td></tr>
+    <tr><td>2-key (EDE2)</td><td>K1 = K3 ≠ K2</td><td>112 bits</td></tr>
+  </tbody>
+</table></div>
+<strong>Limitation:</strong> 64-bit block size remains; deprecated by NIST after 2023.`
+  },
+  {
+    unit: null,
+    term: "What is AES?",
+    body: `<strong>Advanced Encryption Standard</strong> — Symmetric block cipher selected by NIST in 2001 (Rijndael algorithm). Uses a Substitution-Permutation Network, not Feistel.
+<div class="table-wrap"><table>
+  <thead><tr><th>Key Size</th><th>Rounds</th><th>Block Size</th></tr></thead>
+  <tbody>
+    <tr><td>128 bits</td><td>10</td><td>128 bits</td></tr>
+    <tr><td>192 bits</td><td>12</td><td>128 bits</td></tr>
+    <tr><td>256 bits</td><td>14</td><td>128 bits</td></tr>
+  </tbody>
+</table></div>
+Current gold standard for symmetric encryption. Used in TLS, WPA2, file encryption.`
+  },
+  {
+    unit: null,
+    term: "What are the AES transformations?",
+    body: `Each AES round applies four transformations to the 4×4 byte state matrix:
+<div class="table-wrap"><table>
+  <thead><tr><th>Step</th><th>Operation</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>SubBytes</td><td>Non-linear S-box substitution on each byte</td><td>Confusion</td></tr>
+    <tr><td>ShiftRows</td><td>Cyclic left-shift of rows by 0,1,2,3 bytes</td><td>Inter-column diffusion</td></tr>
+    <tr><td>MixColumns</td><td>Multiply each column in GF(2⁸) by fixed matrix</td><td>Intra-column diffusion</td></tr>
+    <tr><td>AddRoundKey</td><td>XOR state with 128-bit round subkey</td><td>Key mixing</td></tr>
+  </tbody>
+</table></div>
+<strong>Final round:</strong> MixColumns is omitted (no security gain; simplifies inverse).`
+  },
+  {
+    unit: null,
+    term: "Define ECB and CBC modes.",
+    body: `<strong>ECB (Electronic Codebook):</strong> Each block encrypted independently.
+<div class="code-block">C_i = E(K, P_i)</div>
+Problem: Identical plaintext blocks → identical ciphertext blocks. Reveals patterns.<br><br>
+<strong>CBC (Cipher Block Chaining):</strong> Each plaintext block XORed with previous ciphertext before encryption.
+<div class="code-block">C_i = E(K, P_i ⊕ C_{i−1})     C_0 = IV</div>
+Identical plaintext blocks → different ciphertexts. <strong>IV must be random and unique per message.</strong>`
+  },
+  {
+    unit: null,
+    term: "What is an Initialization Vector (IV)?",
+    body: `An <strong>IV</strong> is a random value used as the starting input for the first block in modes like CBC, CFB, OFB.
+<div class="table-wrap"><table>
+  <thead><tr><th>Property</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td>Randomness</td><td>Must be unpredictable (or unique)</td></tr>
+    <tr><td>Secrecy</td><td>Not required to be secret in most modes</td></tr>
+    <tr><td>Length</td><td>Equal to block size (128 bits for AES)</td></tr>
+    <tr><td>Reuse</td><td>Never reuse same IV with same key</td></tr>
+  </tbody>
+</table></div>
+<strong>Purpose:</strong> Ensures identical plaintexts encrypt to different ciphertexts under the same key.`
+  },
+  {
+    unit: null,
+    term: "Define the avalanche effect.",
+    body: `A desirable property: <strong>a small change in input (1 bit) causes a large, unpredictable change in output (~50% of bits flip).</strong><br><br>
+<div class="table-wrap"><table>
+  <thead><tr><th>Rounds (DES)</th><th>Approx. bits changed</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>~5–6 bits</td></tr>
+    <tr><td>3</td><td>~20 bits</td></tr>
+    <tr><td>5+</td><td>~32 bits (~50%)</td></tr>
+  </tbody>
+</table></div>
+Produced by the interaction of S-boxes (confusion) and permutations (diffusion) across multiple rounds.`
+  },
+  {
+    unit: null,
+    term: "What is RC4?",
+    body: `RC4 (Rivest Cipher 4) is a <strong>symmetric stream cipher</strong> by Ron Rivest (1987). Generates a pseudo-random keystream XORed with plaintext.
+<div class="code-block">C_i = P_i ⊕ KS_i    (KS = keystream byte)</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Key size</td><td>1–256 bytes</td></tr>
+    <tr><td>State</td><td>256-byte permutation array S[]</td></tr>
+    <tr><td>Speed</td><td>Very fast in software</td></tr>
+    <tr><td>Status</td><td>Broken — biases in keystream; deprecated in TLS</td></tr>
+  </tbody>
+</table></div>
+Used in WEP (broken) and early TLS. Replaced by AES-GCM and ChaCha20.`
+  },
+  {
+    unit: null,
+    term: "What is CTR (Counter) mode?",
+    body: `CTR converts a block cipher into a stream cipher. A counter is encrypted to produce a keystream, then XORed with plaintext.
+<div class="code-block">C_i = P_i ⊕ E(K, Nonce ‖ Counter_i)</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Parallelisable</td><td>Yes — blocks are independent</td></tr>
+    <tr><td>Random access</td><td>Yes — can decrypt any block directly</td></tr>
+    <tr><td>Nonce reuse</td><td>Catastrophic — never reuse with same key</td></tr>
+    <tr><td>Padding needed?</td><td>No — exact-length keystream</td></tr>
+  </tbody>
+</table></div>`
+  },
+  {
+    unit: null,
+    term: "Differentiate DES and AES.",
+    body: `<div class="table-wrap"><table>
+  <thead><tr><th>Property</th><th>DES</th><th>AES</th></tr></thead>
+  <tbody>
+    <tr><td>Year</td><td>1977</td><td>2001</td></tr>
+    <tr><td>Structure</td><td>Feistel network</td><td>Substitution-Permutation Network</td></tr>
+    <tr><td>Block size</td><td>64 bits</td><td>128 bits</td></tr>
+    <tr><td>Key size</td><td>56 bits effective</td><td>128 / 192 / 256 bits</td></tr>
+    <tr><td>Rounds</td><td>16</td><td>10 / 12 / 14</td></tr>
+    <tr><td>Security</td><td>Broken (brute-force feasible)</td><td>Secure — current standard</td></tr>
+  </tbody>
+</table></div>`
+  },
+  {
+    unit: null,
+    term: "Define nonce.",
+    body: `A <strong>nonce</strong> (Number used ONCE) is a value used only once within a given key context to ensure uniqueness and prevent replay attacks.
+<div class="table-wrap"><table>
+  <thead><tr><th>Property</th><th>Requirement</th></tr></thead>
+  <tbody>
+    <tr><td>Uniqueness</td><td>Must never repeat for the same key</td></tr>
+    <tr><td>Secrecy</td><td>Not always required</td></tr>
+    <tr><td>Used in</td><td>CTR mode, GCM, AES-CCM, TLS, challenge-response</td></tr>
+  </tbody>
+</table></div>
+A nonce can be a counter (simple, predictable) or random (unpredictable but collision risk at large scale).`
+  },
+  {
+    unit: null,
+    term: "Define padding in block ciphers.",
+    body: `Block ciphers require input to be a multiple of block size. <strong>Padding</strong> is extra data appended to the last block to fill it.
+<div class="code-block">PKCS#7: pad value = number of bytes needed
+  3 bytes short → append 03 03 03
+  1 byte short  → append 01
+  Full block    → append full block of 10 10 ... 10</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Scheme</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>PKCS#7</td><td>Pad byte value = count of padding bytes</td></tr>
+    <tr><td>Zero padding</td><td>Append 0x00 bytes (ambiguous for binary)</td></tr>
+    <tr><td>ISO 7816-4</td><td>Append 0x80 then zeros</td></tr>
+  </tbody>
+</table></div>
+  },
+];
+</script>
+const detailed_mid1 = [
+   {
+    id: "m1q01", num: "Q.01",
+    title: "Explain CIA Triad with Examples",
+    body: `<p>The <strong>CIA Triad</strong> is the foundational model of information security, representing three core objectives every secure system must achieve.</p>
+
+    <p class="sub-h">1. Confidentiality</p>
+    <p>Ensures information is accessible only to authorised parties. Protects data from unauthorised disclosure.</p>
+    <ul>
+      <li><strong>Mechanisms:</strong> Encryption (AES, TLS), Access Control Lists, role-based access control.</li>
+      <li><strong>Example:</strong> Encrypting a patient's medical records so only the treating doctor can read them. HTTPS encrypts web traffic so ISPs cannot intercept it.</li>
+      <li><strong>Threats:</strong> Eavesdropping, man-in-the-middle, data breaches.</li>
+    </ul>
+
+    <p class="sub-h">2. Integrity</p>
+    <p>Ensures data is accurate, consistent, and has not been altered by unauthorised parties.</p>
+    <ul>
+      <li><strong>Mechanisms:</strong> Cryptographic hash functions (SHA-256), MACs, digital signatures, version control.</li>
+      <li><strong>Example:</strong> A software vendor signs a binary with a digital signature. The user verifies the hash before installation to detect tampering.</li>
+      <li><strong>Threats:</strong> Data modification, SQL injection, ransomware, MITM attacks.</li>
+    </ul>
+
+    <p class="sub-h">3. Availability</p>
+    <p>Ensures systems and data are accessible to authorised users whenever required.</p>
+    <ul>
+      <li><strong>Mechanisms:</strong> Redundancy, load balancing, DDoS mitigation, RAID, disaster recovery.</li>
+      <li><strong>Example:</strong> A banking website must remain available 24/7. A DDoS attack takes it down, violating availability even without touching data.</li>
+      <li><strong>Threats:</strong> DDoS attacks, hardware failure, natural disasters.</li>
+    </ul>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Pillar</th><th>Violated by</th><th>Protected by</th></tr></thead>
+      <tbody>
+        <tr><td>Confidentiality</td><td>Wiretapping, data breach</td><td>Encryption, ACLs</td></tr>
+        <tr><td>Integrity</td><td>MITM, tampering</td><td>Hashing, MACs, signatures</td></tr>
+        <tr><td>Availability</td><td>DDoS, ransomware</td><td>Redundancy, rate limiting</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="diagram-wrap"><div class="diagram-label">CIA Triad</div>
+    <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:11px;">
+      <polygon points="240,20 420,180 60,180" fill="none" stroke="#444" stroke-width="2"/>
+      <circle cx="240" cy="20" r="36" fill="#111" stroke="#fff" stroke-width="1.5"/>
+      <text x="240" y="17" text-anchor="middle" fill="#fff" font-size="10">Confidenti-</text>
+      <text x="240" y="30" text-anchor="middle" fill="#fff" font-size="10">ality</text>
+      <circle cx="420" cy="180" r="36" fill="#111" stroke="#fff" stroke-width="1.5"/>
+      <text x="420" y="177" text-anchor="middle" fill="#fff" font-size="10">Availabi-</text>
+      <text x="420" y="190" text-anchor="middle" fill="#fff" font-size="10">lity</text>
+      <circle cx="60" cy="180" r="36" fill="#111" stroke="#fff" stroke-width="1.5"/>
+      <text x="60" y="177" text-anchor="middle" fill="#fff" font-size="10">Integ-</text>
+      <text x="60" y="190" text-anchor="middle" fill="#fff" font-size="10">rity</text>
+      <text x="240" y="145" text-anchor="middle" fill="#555" font-size="10">Information</text>
+      <text x="240" y="158" text-anchor="middle" fill="#555" font-size="10">Security</text>
+    </svg></div>
+
+    <p>The triad requires balance — full-disk encryption improves confidentiality but, if the key is lost, destroys availability.</p>`
+  },
+  {
+    id: "m1q02", num: "Q.02",
+    title: "Types of Security Attacks",
+    body: `<p>Security attacks are classified into <strong>passive</strong> and <strong>active</strong> based on whether the attacker modifies data or merely observes it.</p>
+
+    <p class="sub-h">Passive Attacks</p>
+    <p>The attacker monitors and intercepts communications without altering them. Hard to detect since data is unmodified. Goal is information gathering.</p>
+    <ul>
+      <li><strong>Eavesdropping / Wiretapping:</strong> Listening to unencrypted network traffic (e.g., capturing HTTP packets on public Wi-Fi).</li>
+      <li><strong>Traffic Analysis:</strong> Even encrypted traffic reveals metadata — who talks to whom, how often, how much — which can be exploited.</li>
+    </ul>
+
+    <p class="sub-h">Active Attacks</p>
+    <p>The attacker modifies, fabricates, or interrupts data flow. Easier to detect but harder to prevent.</p>
+    <ul>
+      <li><strong>Masquerade:</strong> Impersonates a legitimate entity (identity spoofing, fake login pages).</li>
+      <li><strong>Replay:</strong> Captures a valid message and retransmits it later (e.g., replaying an authentication token).</li>
+      <li><strong>Modification:</strong> Intercepts and alters message content in transit (man-in-the-middle).</li>
+      <li><strong>Denial of Service (DoS):</strong> Floods a server to prevent legitimate access.</li>
+    </ul>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Attack</th><th>Type</th><th>CIA Property Violated</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Eavesdropping</td><td>Passive</td><td>Confidentiality</td><td>Packet sniffer on Wi-Fi</td></tr>
+        <tr><td>Traffic analysis</td><td>Passive</td><td>Confidentiality</td><td>VPN metadata leakage</td></tr>
+        <tr><td>Replay</td><td>Active</td><td>Integrity, Auth</td><td>Reusing session token</td></tr>
+        <tr><td>Modification</td><td>Active</td><td>Integrity</td><td>MITM altering bank transfer</td></tr>
+        <tr><td>Masquerade</td><td>Active</td><td>Authentication</td><td>Phishing site</td></tr>
+        <tr><td>DoS / DDoS</td><td>Active</td><td>Availability</td><td>Botnet flood</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><strong>Countermeasures:</strong> Encryption stops passive attacks. Authentication + integrity mechanisms (HMAC, digital signatures) and rate limiting stop active attacks.</p>`
+  },
+  {
+    id: "m1q03", num: "Q.03",
+    title: "OSI Security Architecture (X.800)",
+    body: `<p>The OSI Security Architecture (ITU-T X.800) provides a systematic framework defining security requirements through three concepts: <strong>attacks</strong>, <strong>mechanisms</strong>, and <strong>services</strong>.</p>
+
+    <p class="sub-h">Security Services</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Service</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Authentication</td><td>Verifies identity of communicating entities</td></tr>
+        <tr><td>Access Control</td><td>Limits access to host systems and applications</td></tr>
+        <tr><td>Data Confidentiality</td><td>Protects data from unauthorised disclosure</td></tr>
+        <tr><td>Data Integrity</td><td>Ensures data received exactly as sent</td></tr>
+        <tr><td>Non-repudiation</td><td>Prevents denial of message transmission or receipt</td></tr>
+        <tr><td>Availability</td><td>Ensures system accessible to authorised entities</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Security Mechanisms</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Mechanism</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Encipherment</td><td>AES, RSA encryption</td></tr>
+        <tr><td>Digital Signature</td><td>RSA / ECDSA</td></tr>
+        <tr><td>Access Control</td><td>Firewall rules, RBAC</td></tr>
+        <tr><td>Data Integrity</td><td>SHA-256 hash, HMAC</td></tr>
+        <tr><td>Authentication Exchange</td><td>Challenge-response, Kerberos</td></tr>
+        <tr><td>Traffic Padding</td><td>Dummy traffic to defeat analysis</td></tr>
+        <tr><td>Routing Control</td><td>Selecting trusted routes</td></tr>
+        <tr><td>Notarisation</td><td>Trusted third party verification</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Relationship</p>
+    <div class="diagram-wrap"><div class="diagram-label">X.800 Framework</div>
+    <svg viewBox="0 0 480 100" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+      <rect x="10"  y="20" width="130" height="60" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="75"  y="47" text-anchor="middle" fill="#fff" font-size="11">Attacks</text>
+      <text x="75"  y="62" text-anchor="middle" fill="#aaa" font-size="9">Threaten →</text>
+      <rect x="175" y="20" width="130" height="60" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="240" y="47" text-anchor="middle" fill="#fff" font-size="11">Services</text>
+      <text x="240" y="62" text-anchor="middle" fill="#aaa" font-size="9">Implemented by →</text>
+      <rect x="340" y="20" width="130" height="60" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="405" y="47" text-anchor="middle" fill="#fff" font-size="11">Mechanisms</text>
+      <line x1="140" y1="50" x2="175" y2="50" stroke="#555" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <line x1="305" y1="50" x2="340" y2="50" stroke="#555" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <defs><marker id="arr1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs>
+    </svg></div>`
+  },
+  {
+    id: "m1q04", num: "Q.04",
+    title: "Model for Network Security",
+    body: `<p>Stallings' Model for Network Security describes the general framework for securing communication between two parties over an insecure network.</p>
+
+    <p class="sub-h">Components</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Component</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>Principal A (Sender)</td><td>Originator of the message</td></tr>
+        <tr><td>Principal B (Receiver)</td><td>Intended recipient</td></tr>
+        <tr><td>Trusted Third Party</td><td>Distributes keys or certificates (KDC, CA)</td></tr>
+        <tr><td>Security Transformation</td><td>Encryption algorithm applied to message</td></tr>
+        <tr><td>Secret Information</td><td>The key(s) used in the transformation</td></tr>
+        <tr><td>Opponent</td><td>Attacker trying to compromise the message</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">General Model Diagram</p>
+    <div class="diagram-wrap"><div class="diagram-label">Network Security Model</div>
+    <svg viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+      <rect x="10"  y="40" width="80" height="40" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="50"  y="63" text-anchor="middle" fill="#fff">Sender A</text>
+      <rect x="130" y="40" width="100" height="40" rx="3" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="180" y="58" text-anchor="middle" fill="#fff" font-size="9">Security</text>
+      <text x="180" y="72" text-anchor="middle" fill="#fff" font-size="9">Transform</text>
+      <line x1="90" y1="60" x2="130" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a2)"/>
+      <rect x="260" y="40" width="80" height="40" rx="3" fill="#0a0a0a" stroke="#333" stroke-width="1.5"/>
+      <text x="300" y="58" text-anchor="middle" fill="#aaa" font-size="9">Insecure</text>
+      <text x="300" y="72" text-anchor="middle" fill="#aaa" font-size="9">Network</text>
+      <line x1="230" y1="60" x2="260" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a2)"/>
+      <rect x="370" y="40" width="100" height="40" rx="3" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="420" y="58" text-anchor="middle" fill="#fff" font-size="9">Security</text>
+      <text x="420" y="72" text-anchor="middle" fill="#fff" font-size="9">Transform⁻¹</text>
+      <line x1="340" y1="60" x2="370" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a2)"/>
+      <rect x="480" y="40" width="70" height="40" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="515" y="63" text-anchor="middle" fill="#fff">Receiver B</text>
+      <line x1="470" y1="60" x2="480" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a2)"/>
+      <rect x="220" y="0" width="120" height="30" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="280" y="19" text-anchor="middle" fill="#aaa" font-size="9">Trusted 3rd Party</text>
+      <line x1="280" y1="30" x2="280" y2="40" stroke="#555" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="300" y="110" text-anchor="middle" fill="#f88" font-size="9">↑ Opponent</text>
+      <defs><marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs>
+    </svg></div>
+
+    <p class="sub-h">Four Design Tasks</p>
+    <ol>
+      <li>Design a secure algorithm for the security transformation.</li>
+      <li>Generate the secret key to be used with the algorithm.</li>
+      <li>Develop a method for distributing the key securely (often via TTP).</li>
+      <li>Specify a protocol for the two principals to use the algorithm and key.</li>
+    </ol>`
+  },
+  {
+    id: "m1q05", num: "Q.05",
+    title: "Caesar Cipher — Example and Cryptanalysis",
+    body: `<p>The Caesar cipher is a <strong>monoalphabetic substitution cipher</strong> that shifts each letter of the plaintext by a fixed number of positions in the alphabet.</p>
+
+    <p class="sub-h">Mathematical Definition</p>
+    <div class="code-block">Encryption: C = (P + k) mod 26
+Decryption: P = (C − k + 26) mod 26
+Where P = plaintext letter index (A=0, B=1, … Z=25)</div>
+
+    <p class="sub-h">Example (k = 3)</p>
+    <div class="code-block">Plaintext:   A  T  T  A  C  K  A  T  D  A  W  N
+Index:        0 19 19  0  2 10  0 19  3  0 22 13
+Shift +3:     3 22 22  3  5 13  3 22  6  3 25 16
+Ciphertext:  D  W  W  D  F  N  D  W  G  D  Z  Q</div>
+
+    <p class="sub-h">Cryptanalysis</p>
+    <ul>
+      <li><strong>Brute Force:</strong> Only 25 possible keys. An attacker tries all 25 shifts and reads off the one that produces meaningful English. Solvable in seconds by hand.</li>
+      <li><strong>Frequency Analysis:</strong> In English, E is most common (~12.7%). The most frequent ciphertext letter likely corresponds to E, immediately revealing k without exhaustive search.</li>
+    </ul>
+
+    <p class="sub-h">Why Caesar is Insecure</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Weakness</th><th>Explanation</th></tr></thead>
+      <tbody>
+        <tr><td>Tiny key space</td><td>Only 25 possible shifts — exhausted trivially</td></tr>
+        <tr><td>Pattern preservation</td><td>Letter frequencies survive encryption</td></tr>
+        <tr><td>Monoalphabetic</td><td>Each letter always maps to the same ciphertext letter</td></tr>
+      </tbody>
+    </table></div>`
+  },
+  {
+    id: "m1q06", num: "Q.06",
+    title: "Vigenère Cipher with Example",
+    body: `<p>The Vigenère cipher is a <strong>polyalphabetic substitution cipher</strong> that uses a keyword to apply different Caesar shifts to each letter of the plaintext, defeating simple frequency analysis.</p>
+
+    <p class="sub-h">Encryption Formula</p>
+    <div class="code-block">C_i = (P_i + K_i) mod 26
+Keyword is repeated cyclically to match the message length.</div>
+
+    <p class="sub-h">Worked Example</p>
+    <div class="code-block">Plaintext:  A  T  T  A  C  K  A  T  D  A  W  N
+Keyword:    L  E  M  O  N  L  E  M  O  N  L  E
+K-index:   11  4 12 14 13 11  4 12 14 13 11  4
+Sum mod26: 11 23 31 14 15 21  4 31 17 13 33 17
+           = 11 23  5 14 15 21  4  5 17 13  7 17
+Ciphertext: L  X  F  O  P  V  E  F  R  N  H  R</div>
+
+    <p class="sub-h">Strength over Caesar</p>
+    <ul>
+      <li>Each plaintext letter maps to different ciphertext letters depending on position — hides letter frequency.</li>
+      <li>Key space = 26<sup>k</sup> for key length k (vastly larger than Caesar's 25).</li>
+    </ul>
+
+    <p class="sub-h">Cryptanalysis — Kasiski Test</p>
+    <ol>
+      <li>Find repeated sequences in ciphertext — same plaintext + same key segment → identical ciphertext.</li>
+      <li>Measure distances between repetitions — these are multiples of the key length L.</li>
+      <li>Compute GCD of distances → reveals L.</li>
+      <li>Treat every L-th character as a separate Caesar cipher → solve each by frequency analysis.</li>
+    </ol>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Property</th><th>Caesar</th><th>Vigenère</th></tr></thead>
+      <tbody>
+        <tr><td>Shifts</td><td>1 fixed shift</td><td>k different shifts</td></tr>
+        <tr><td>Frequency analysis</td><td>Directly applicable</td><td>Requires Kasiski first</td></tr>
+        <tr><td>Key space</td><td>25</td><td>26<sup>k</sup></td></tr>
+      </tbody>
+    </table></div>`
+  },
+  {
+    id: "m1q07", num: "Q.07",
+    title: "One-Time Pad — Security and Practicality",
+    body: `<p>The One-Time Pad (OTP) achieves <strong>perfect secrecy</strong> — it is provably unbreakable in theory (Shannon, 1949).</p>
+
+    <p class="sub-h">Construction</p>
+    <div class="code-block">Binary OTP:
+  Encryption: C = P ⊕ K    (bitwise XOR)
+  Decryption: P = C ⊕ K
+
+Requirements:
+  1. K must be truly random (not pseudo-random)
+  2. K must be at least as long as P
+  3. K must be used exactly ONCE then destroyed
+  4. K must be kept completely secret</div>
+
+    <p class="sub-h">Why It Is Perfectly Secure</p>
+    <p>For any ciphertext C and any candidate plaintext P', there exists a key K' = C ⊕ P' such that E(K', P') = C. Therefore, the ciphertext reveals <strong>no information</strong> about the plaintext — all plaintexts of the correct length are equally likely.</p>
+    <div class="rule-box"><p>I(P ; C) = 0 — ciphertext and plaintext are statistically independent (perfect secrecy).</p></div>
+
+    <p class="sub-h">Two-Time Pad Disaster</p>
+    <div class="code-block">If K is reused:  C1 ⊕ C2 = (P1 ⊕ K) ⊕ (P2 ⊕ K) = P1 ⊕ P2
+→ Key cancels out, attacker gets XOR of plaintexts — easily solvable.</div>
+
+    <p class="sub-h">Practical Problems</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Problem</th><th>Explanation</th></tr></thead>
+      <tbody>
+        <tr><td>Key length</td><td>Key must be as long as every message — impractical for large data</td></tr>
+        <tr><td>Distribution</td><td>Securely sending a key as long as the message defeats the purpose</td></tr>
+        <tr><td>Storage</td><td>Secure storage of huge key material is difficult</td></tr>
+        <tr><td>One-use rule</td><td>Any reuse (two-time pad) completely breaks security</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Real-world use:</strong> US–USSR hotline, diplomatic communications where ultimate security justifies the overhead.</p>`
+  },
+  {
+    id: "m1q08", num: "Q.08",
+    title: "Substitution and Transposition Ciphers",
+    body: `<p>Classical ciphers fall into two categories: <strong>substitution</strong> (replace symbols) and <strong>transposition</strong> (rearrange symbols).</p>
+
+    <p class="sub-h">Substitution Ciphers</p>
+    <p>Each plaintext letter is replaced by a different symbol according to a key. Letter order is preserved; identity changes.</p>
+    <ul>
+      <li><strong>Monoalphabetic:</strong> Single fixed mapping. Caesar (shift), Atbash (reverse), ROT13. Vulnerable to frequency analysis.</li>
+      <li><strong>Polyalphabetic:</strong> Multiple mappings depending on position. Vigenère, Beaufort. Harder but breakable via Kasiski.</li>
+      <li><strong>Playfair:</strong> Digram substitution using a 5×5 key matrix — encrypts letter pairs, defeating simple frequency analysis.</li>
+      <li><strong>Hill Cipher:</strong> Matrix multiplication modulo 26 — block substitution using linear algebra.</li>
+    </ul>
+
+    <p class="sub-h">Transposition Ciphers</p>
+    <p>Rearranges (permutes) plaintext letter positions without changing the letters. Letter frequencies are preserved — frequency analysis does not directly apply.</p>
+    <ul>
+      <li><strong>Rail Fence:</strong> Written in zigzag across N rails, read row by row.</li>
+      <li><strong>Columnar Transposition:</strong> Write in rows, read columns in key order.</li>
+    </ul>
+
+    <div class="code-block">Rail Fence (2 rails) — MEETMEAFTER:
+  M . E . M . A . T . R   (rail 1)
+  . E . T . E . F . E .   (rail 2)
+Ciphertext: MEMATER + ETEFFE = MEMATERETEFFE</div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Property</th><th>Substitution</th><th>Transposition</th></tr></thead>
+      <tbody>
+        <tr><td>Letter identity</td><td>Changed</td><td>Preserved</td></tr>
+        <tr><td>Letter position</td><td>Preserved</td><td>Changed</td></tr>
+        <tr><td>Frequency analysis</td><td>Applicable (monoalphabetic)</td><td>Not directly applicable</td></tr>
+        <tr><td>Examples</td><td>Caesar, Vigenère, Hill</td><td>Rail fence, Columnar</td></tr>
+      </tbody>
+    </table></div>
+    <p>Modern ciphers (AES) combine both: S-boxes provide substitution; ShiftRows + MixColumns provide transposition/diffusion.</p>`
+  },
+  {
+    id: "m1q09", num: "Q.09",
+    title: "Frequency Analysis Attack",
+    body: `<p>Frequency analysis exploits the fact that letters in natural language appear with characteristic, <strong>non-uniform frequencies</strong>. It is the most powerful classical cryptanalysis technique against substitution ciphers.</p>
+
+    <p class="sub-h">English Letter Frequencies</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Letter</th><th>Frequency</th><th>Letter</th><th>Frequency</th></tr></thead>
+      <tbody>
+        <tr><td>E</td><td>12.70%</td><td>A</td><td>8.17%</td></tr>
+        <tr><td>T</td><td>9.06%</td><td>O</td><td>7.51%</td></tr>
+        <tr><td>I</td><td>6.97%</td><td>N</td><td>6.75%</td></tr>
+        <tr><td>S</td><td>6.33%</td><td>H</td><td>6.09%</td></tr>
+        <tr><td>Z, Q, X</td><td>&lt;0.2%</td><td>J, K</td><td>&lt;1%</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Attack Procedure (against Caesar / monoalphabetic)</p>
+    <ol>
+      <li>Count the frequency of each letter in the ciphertext.</li>
+      <li>Find the most frequent ciphertext letter — likely corresponds to E (or T, A in context).</li>
+      <li>Compute the shift: k = (cipher_letter_index − 4) mod 26 (since E = index 4).</li>
+      <li>Decrypt with this k and verify using common words ("the", "and", "is").</li>
+    </ol>
+
+    <p class="sub-h">Extensions to Other Ciphers</p>
+    <ul>
+      <li><strong>Digram analysis:</strong> Most common English digrams are TH, HE, IN, ER, AN. Used to break Playfair.</li>
+      <li><strong>Trigram analysis:</strong> THE, AND, ING are common — useful for Playfair and Hill ciphers.</li>
+      <li><strong>Kasiski + frequency:</strong> For Vigenère — find key length first, then apply mono-alphabetic frequency analysis to each position.</li>
+    </ul>
+
+    <p>Frequency analysis fails against polyalphabetic ciphers (frequencies are flattened), OTP, and modern ciphers (output is statistically uniform). AES output is indistinguishable from random noise.</p>`
+  },
+  {
+    id: "m1q10", num: "Q.10",
+    title: "Types of Cryptanalytic Attacks",
+    body: `<p>Cryptanalytic attacks are classified by the information available to the attacker. More information generally means a stronger attack model.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Attack Type</th><th>Attacker Possesses</th><th>Goal</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Ciphertext-Only (COA)</td><td>One or more ciphertexts C</td><td>Deduce K or plaintext P</td><td>Frequency analysis on Caesar</td></tr>
+        <tr><td>Known-Plaintext (KPA)</td><td>Some (P, C) pairs under same K</td><td>Deduce K to decrypt other C</td><td>WW2 — known message headers</td></tr>
+        <tr><td>Chosen-Plaintext (CPA)</td><td>Can encrypt arbitrary P → C</td><td>Deduce K from chosen pairs</td><td>Differential cryptanalysis of DES</td></tr>
+        <tr><td>Chosen-Ciphertext (CCA)</td><td>Can decrypt arbitrary C → P</td><td>Deduce K</td><td>Padding oracle attack</td></tr>
+        <tr><td>Adaptive CPA/CCA</td><td>Queries adapt based on prior results</td><td>Progressive key recovery</td><td>Side-channel + CCA combined</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Other Attack Categories</p>
+    <ul>
+      <li><strong>Brute Force:</strong> Try all possible keys exhaustively. Defeated by long keys.</li>
+      <li><strong>Birthday Attack:</strong> Exploit probability of hash collisions. Affects MACs and digital signatures.</li>
+      <li><strong>Side-Channel:</strong> Exploit timing, power consumption, or EM emissions — attacks the implementation, not the algorithm.</li>
+      <li><strong>Differential Cryptanalysis:</strong> Study how differences in input pairs affect output differences across rounds.</li>
+      <li><strong>Linear Cryptanalysis:</strong> Approximate cipher with linear equations using known plaintexts — developed by Matsui (1993).</li>
+      <li><strong>Man-in-the-Middle:</strong> Intercept and modify messages between two parties during key exchange.</li>
+    </ul>`
+  },
+  {
+    id: "m1q11", num: "Q.11",
+    title: "Compare Symmetric and Asymmetric Cryptography",
+    body: `<div class="table-wrap"><table>
+      <thead><tr><th>Property</th><th>Symmetric</th><th>Asymmetric (Public-Key)</th></tr></thead>
+      <tbody>
+        <tr><td>Keys used</td><td>Single shared secret key K</td><td>Key pair: K_pub + K_priv</td></tr>
+        <tr><td>Key distribution</td><td>Must share K securely (hard)</td><td>Public key freely distributable</td></tr>
+        <tr><td>Speed</td><td>Fast (1000× faster)</td><td>Slow (large exponentiations)</td></tr>
+        <tr><td>Key length</td><td>128–256 bits (AES)</td><td>2048–4096 bits (RSA)</td></tr>
+        <tr><td>Security basis</td><td>Key secrecy</td><td>Hard maths (factoring, DLP)</td></tr>
+        <tr><td>Non-repudiation</td><td>No (shared key)</td><td>Yes (only private key can sign)</td></tr>
+        <tr><td>Best for</td><td>Bulk data encryption</td><td>Key exchange, signatures, auth</td></tr>
+        <tr><td>Examples</td><td>AES, DES, 3DES, RC4</td><td>RSA, ElGamal, ECDH, DSA</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Hybrid Systems</p>
+    <p>Real systems (TLS, PGP) use <strong>both</strong>: asymmetric cryptography to securely exchange a symmetric session key, then the symmetric key for fast bulk encryption. This gives the best of both: security of asymmetric key exchange + speed of symmetric encryption.</p>
+
+    <div class="diagram-wrap"><div class="diagram-label">Hybrid Encryption Flow</div>
+    <svg viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:9px;">
+      <rect x="10"  y="20" width="110" height="50" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="65"  y="42" text-anchor="middle" fill="#fff">RSA/ECDH</text>
+      <text x="65"  y="57" text-anchor="middle" fill="#aaa">Exchange session key</text>
+      <line x1="120" y1="45" x2="170" y2="45" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+      <rect x="174" y="20" width="110" height="50" rx="3" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="229" y="42" text-anchor="middle" fill="#fff">AES Session Key</text>
+      <text x="229" y="57" text-anchor="middle" fill="#aaa">Encrypt bulk data</text>
+      <line x1="284" y1="45" x2="334" y2="45" stroke="#555" stroke-width="1.5" marker-end="url(#a3)"/>
+      <rect x="338" y="20" width="110" height="50" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="393" y="42" text-anchor="middle" fill="#fff">Encrypted</text>
+      <text x="393" y="57" text-anchor="middle" fill="#aaa">Application Data</text>
+      <defs><marker id="a3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs>
+    </svg></div>`
+  },
+  {
+    id: "m1q12", num: "Q.12",
+    title: "Feistel Cipher Structure",
+    body: `<p>The Feistel cipher is a symmetric structure designed by Horst Feistel at IBM in 1973. It forms the basis of DES and many other block ciphers.</p>
+
+    <p class="sub-h">Round Structure</p>
+    <div class="code-block">Input: 2n-bit block split into Left (L₀) and Right (R₀)
+Each round i (1 to N):
+  L_i = R_{i−1}
+  R_i = L_{i−1} ⊕ F(R_{i−1}, K_i)
+Output: (R_N ‖ L_N)  — swap halves then concatenate</div>
+
+    <div class="diagram-wrap"><div class="diagram-label">One Feistel Round</div>
+    <svg viewBox="0 0 340 180" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+      <rect x="10"  y="10" width="70" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="45"  y="30" text-anchor="middle" fill="#fff">L_{i-1}</text>
+      <rect x="180" y="10" width="70" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="215" y="30" text-anchor="middle" fill="#fff">R_{i-1}</text>
+      <line x1="45" y1="40" x2="45" y2="140" stroke="#555" stroke-width="1.5"/>
+      <line x1="215" y1="40" x2="215" y2="80" stroke="#555" stroke-width="1.5"/>
+      <rect x="175" y="80" width="80" height="30" rx="2" fill="#1a1a1a" stroke="#888" stroke-width="1.5"/>
+      <text x="215" y="100" text-anchor="middle" fill="#fff">F( , K_i)</text>
+      <line x1="215" y1="110" x2="215" y2="130" stroke="#555" stroke-width="1.5"/>
+      <circle cx="105" cy="130" r="12" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="105" y="135" text-anchor="middle" fill="#fff" font-size="14">⊕</text>
+      <line x1="45"  y1="130" x2="93" y2="130" stroke="#555" stroke-width="1.5"/>
+      <line x1="215" y1="130" x2="117" y2="130" stroke="#555" stroke-width="1.5"/>
+      <line x1="105" y1="142" x2="105" y2="160" stroke="#555" stroke-width="1.5"/>
+      <rect x="70"  y="150" width="70" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="105" y="170" text-anchor="middle" fill="#fff">R_i</text>
+      <line x1="215" y1="142" x2="215" y2="150" stroke="#555" stroke-width="1.5"/>
+      <rect x="180" y="150" width="70" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="215" y="170" text-anchor="middle" fill="#fff">L_i</text>
+    </svg></div>
+
+    <p class="sub-h">Key Properties and Parameters</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Parameter</th><th>Effect on Security</th></tr></thead>
+      <tbody>
+        <tr><td>Block size</td><td>Larger = more secure (64-bit DES → 128-bit AES)</td></tr>
+        <tr><td>Key size</td><td>Larger = harder brute force</td></tr>
+        <tr><td>Number of rounds</td><td>More rounds = more diffusion</td></tr>
+        <tr><td>Round function F</td><td>More complex/non-linear = better confusion</td></tr>
+      </tbody>
+    </table></div>
+
+    <p><strong>Key elegance:</strong> F need not be invertible — decryption uses the same algorithm with subkeys in reverse order.</p>`
+  },
+  {
+    id: "m1q13", num: "Q.13",
+    title: "DES Algorithm with Round Structure",
+    body: `<p>DES (Data Encryption Standard) is a 16-round Feistel cipher standardised by NIST in 1977. It operates on 64-bit blocks using a 56-bit effective key.</p>
+
+    <p class="sub-h">Overall Structure</p>
+    <div class="code-block">64-bit plaintext
+  → Initial Permutation (IP)
+  → 16 Feistel Rounds (each using 48-bit subkey)
+  → 32-bit Swap (L₁₆ ↔ R₁₆)
+  → Inverse IP (IP⁻¹)
+  → 64-bit ciphertext</div>
+
+    <p class="sub-h">One DES Round</p>
+    <div class="code-block">R_{i-1} (32 bits)
+  → E-box Expansion    → 48 bits   (each 4-bit group → 6 bits, bits shared with neighbours)
+  → XOR with K_i       → 48 bits   (48-bit round subkey)
+  → 8 S-boxes          → 32 bits   (each: 6-bit in → 4-bit out, non-linear)
+  → P-box Permutation  → 32 bits   (fixed permutation)
+  = F(R_{i-1}, K_i)
+
+L_i = R_{i-1}
+R_i = L_{i-1} ⊕ F(R_{i-1}, K_i)</div>
+
+    <p class="sub-h">Key Schedule</p>
+    <ul>
+      <li>64-bit input key → discard 8 parity bits → 56-bit key (via PC-1 permutation).</li>
+      <li>56 bits split into two 28-bit halves C and D.</li>
+      <li>Each round: C and D shifted left by 1 or 2 positions → combined → PC-2 selects 48 bits as K_i.</li>
+    </ul>
+
+    <p class="sub-h">S-Boxes (Core Security)</p>
+    <p>8 S-boxes provide <strong>non-linearity (confusion)</strong>. Each takes 6 bits in, outputs 4 bits. The first and last input bits select the row; middle 4 bits select the column of a lookup table. Without S-boxes, DES would be a linear cipher — breakable with a small number of known plaintexts.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Component</th><th>Purpose</th><th>Security Role</th></tr></thead>
+      <tbody>
+        <tr><td>IP / IP⁻¹</td><td>Bit permutation</td><td>No security value — historical hardware</td></tr>
+        <tr><td>E-box expansion</td><td>32 → 48 bits</td><td>Spreads influence across S-boxes</td></tr>
+        <tr><td>S-boxes</td><td>6-bit → 4-bit lookup</td><td>Non-linearity / confusion</td></tr>
+        <tr><td>P-box</td><td>32-bit permutation</td><td>Diffusion</td></tr>
+      </tbody>
+    </table></div>`
+  },
+  {
+    id: "m1q14", num: "Q.14",
+    title: "Why DES Became Insecure",
+    body: `<p>DES was considered secure in 1977 but became insecure primarily due to its <strong>small key size</strong> and improvements in computing power.</p>
+
+    <p class="sub-h">Timeline of DES's Downfall</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Year</th><th>Event</th></tr></thead>
+      <tbody>
+        <tr><td>1977</td><td>DES standardised; NSA reduced Lucifer key from 112 to 56 bits</td></tr>
+        <tr><td>1993</td><td>Wiener showed DES crackable in 3.5 hours for $1M hardware</td></tr>
+        <tr><td>1997</td><td>RSA DES Challenge cracked in 96 days via distributed Internet</td></tr>
+        <tr><td>1998</td><td>EFF "Deep Crack" machine cracked DES in 56 hours for $250,000</td></tr>
+        <tr><td>1999</td><td>Deep Crack + distributed.net: cracked in 22 hours</td></tr>
+        <tr><td>2001</td><td>AES standardised to replace DES</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Technical Weaknesses</p>
+    <ul>
+      <li><strong>56-bit key space (2⁵⁶):</strong> Only ~7.2×10¹⁶ keys — brute-forceable with modern hardware in hours.</li>
+      <li><strong>64-bit block size:</strong> Birthday paradox — after 2³² blocks (~4 GB), CBC mode collisions leak information (SWEET32 attack).</li>
+      <li><strong>Complementation property:</strong> DES(K̄, P̄) = C̄ when DES(K, P) = C — halves the effective brute-force work (2⁵⁵ operations).</li>
+      <li><strong>Weak keys:</strong> 4 keys where all round subkeys are identical — trivially broken.</li>
+      <li><strong>Semi-weak keys:</strong> 12 pairs where K1 and K2 produce reciprocal ciphers (DES(K2, DES(K1, P)) = P).</li>
+    </ul>
+
+    <p>3DES was introduced as an interim fix; deprecated by NIST after 2023. AES-128 is the current standard with 2¹²⁸ key space — infeasible to brute force.</p>`
+  },
+  {
+    id: "m1q15", num: "Q.15",
+    title: "Triple DES (3DES)",
+    body: `<p>Triple DES applies DES three times to each data block to increase effective key length beyond single DES, while maintaining backward compatibility.</p>
+
+    <p class="sub-h">Standard Mode: EDE (Encrypt-Decrypt-Encrypt)</p>
+    <div class="code-block">Encryption: C = E_{K3}( D_{K2}( E_{K1}(P) ) )
+Decryption: P = D_{K1}( E_{K2}( D_{K3}(C) ) )
+
+Setting K1=K2=K3 reduces to single DES (backward compatible).</div>
+
+    <p class="sub-h">Key Variants</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Variant</th><th>Keys</th><th>Effective Key Bits</th><th>Security</th></tr></thead>
+      <tbody>
+        <tr><td>3-Key 3DES</td><td>K1 ≠ K2 ≠ K3 (all different)</td><td>168 bits</td><td>112-bit (meet-in-middle)</td></tr>
+        <tr><td>2-Key 3DES</td><td>K1 = K3 ≠ K2</td><td>112 bits</td><td>80-bit security</td></tr>
+        <tr><td>1-Key 3DES</td><td>K1 = K2 = K3</td><td>56 bits</td><td>Same as DES</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Why Not Use EEE (Encrypt-Encrypt-Encrypt)?</p>
+    <p>EDE was chosen because it maintains backward compatibility with single DES (set all keys equal). EEE provides no compatibility but the same security as EDE.</p>
+
+    <p class="sub-h">Meet-in-the-Middle Attack on Double DES</p>
+    <div class="code-block">Double DES: C = E_{K2}(E_{K1}(P))
+Attack: compute all E_{K1}(P) for all K1, and all D_{K2}(C) for all K2
+        find matching intermediate values → reduces 2¹¹² to 2⁵⁷ work</div>
+
+    <p class="sub-h">Why 3DES Was Deprecated</p>
+    <ul>
+      <li>64-bit block size — vulnerable to SWEET32 birthday attack after ~4 GB of data.</li>
+      <li>3× slower than single DES; ~9× slower than AES-128.</li>
+      <li>NIST deprecated 3-key 3DES in 2017; 2-key variant banned after 2015.</li>
+    </ul>`
+  },
+  {
+    id: "m1q16", num: "Q.16",
+    title: "AES Algorithm in Detail",
+    body: `<p>AES (Advanced Encryption Standard, 2001) is based on the Rijndael design by Joan Daemen and Vincent Rijmen. Unlike DES, AES uses a <strong>Substitution-Permutation Network (SPN)</strong>.</p>
+
+    <p class="sub-h">Parameters</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Key Size</th><th>Block Size</th><th>Rounds</th><th>Subkeys</th></tr></thead>
+      <tbody>
+        <tr><td>128 bits</td><td>128 bits</td><td>10</td><td>11 round keys</td></tr>
+        <tr><td>192 bits</td><td>128 bits</td><td>12</td><td>13 round keys</td></tr>
+        <tr><td>256 bits</td><td>128 bits</td><td>14</td><td>15 round keys</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">State Matrix</p>
+    <p>AES operates on a 4×4 matrix of bytes (128 bits = 16 bytes arranged column-major).</p>
+
+    <p class="sub-h">Round Structure</p>
+    <div class="code-block">Initial Round:
+  AddRoundKey   — XOR with original key
+
+Rounds 1 to N−1:
+  1. SubBytes    — non-linear S-box substitution (confusion)
+  2. ShiftRows   — cyclic row shifts (diffusion)
+  3. MixColumns  — GF(2⁸) column mixing (diffusion)
+  4. AddRoundKey — XOR with round subkey (key mixing)
+
+Final Round (round N):
+  1. SubBytes
+  2. ShiftRows
+  3. AddRoundKey
+  (MixColumns OMITTED — no security gain in final round)</div>
+
+    <p class="sub-h">Why SPN Over Feistel?</p>
+    <ul>
+      <li>All 128 bits are transformed every round (not just half as in Feistel).</li>
+      <li>Fewer rounds needed for equivalent diffusion.</li>
+      <li>Efficient hardware and software implementations (AES-NI CPU instruction).</li>
+    </ul>
+
+    <p><strong>Security:</strong> Best known attack (biclique) on AES-128 requires 2¹²⁶·¹ operations — negligibly better than brute force. Considered secure for the foreseeable future.</p>`
+  },
+  {
+    id: "m1q17", num: "Q.17",
+    title: "AES Transformations",
+    body: `<p>AES applies four distinct transformations per round to the 4×4 state matrix, each serving a specific cryptographic purpose.</p>
+
+    <p class="sub-h">1. SubBytes (Confusion)</p>
+    <p>Each of the 16 bytes in the state is replaced independently using a fixed 8-bit S-box lookup table derived from GF(2⁸) multiplicative inverses followed by an affine transformation. This is the <strong>only non-linear step</strong> — it prevents linear algebraic attacks.</p>
+
+    <p class="sub-h">2. ShiftRows (Diffusion)</p>
+    <div class="code-block">Row 0: no shift          [b00, b01, b02, b03]
+Row 1: shift left by 1  [b11, b12, b13, b10]
+Row 2: shift left by 2  [b22, b23, b20, b21]
+Row 3: shift left by 3  [b33, b30, b31, b32]</div>
+    <p>Ensures bytes from different columns are mixed in the subsequent MixColumns step, providing inter-column diffusion.</p>
+
+    <p class="sub-h">3. MixColumns (Diffusion)</p>
+    <p>Each 4-byte column is treated as a polynomial over GF(2⁸) and multiplied by a fixed matrix. Every input byte influences all four output bytes — maximum diffusion within each column. Omitted in the final round (inverse would cancel it out).</p>
+
+    <p class="sub-h">4. AddRoundKey (Key Mixing)</p>
+    <p>The 128-bit state is XORed bitwise with a 128-bit round subkey derived by the Key Schedule. This is the <strong>only step that introduces secret key material</strong> into the computation. Self-inverse (XOR twice = original).</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Step</th><th>Input → Output</th><th>Security Role</th><th>Invertible?</th></tr></thead>
+      <tbody>
+        <tr><td>SubBytes</td><td>Byte-wise S-box</td><td>Non-linearity / Confusion</td><td>Yes (inverse S-box)</td></tr>
+        <tr><td>ShiftRows</td><td>Row cyclic shifts</td><td>Inter-column diffusion</td><td>Yes (shift right)</td></tr>
+        <tr><td>MixColumns</td><td>GF(2⁸) matrix mult</td><td>Intra-column diffusion</td><td>Yes (inverse matrix)</td></tr>
+        <tr><td>AddRoundKey</td><td>XOR with subkey</td><td>Key mixing</td><td>Yes (XOR again)</td></tr>
+      </tbody>
+    </table></div>`
+  },
+  {
+    id: "m1q18", num: "Q.18",
+    title: "AES Key Expansion (Key Schedule)",
+    body: `<p>AES Key Expansion generates a set of round subkeys from the original cipher key. For AES-128, it expands a 128-bit key (4 words) into 44 words = 11 round keys × 128 bits.</p>
+
+    <p class="sub-h">Expansion Algorithm (AES-128, Nk=4, Nr=10)</p>
+    <div class="code-block">W[0..3]  = original key words (4 bytes each)
+
+For i = 4 to 43:
+  temp = W[i−1]
+  If (i mod 4 == 0):
+    temp = SubWord( RotWord(temp) ) ⊕ Rcon[i/4]
+  W[i] = W[i−4] ⊕ temp
+
+Round key r = {W[4r], W[4r+1], W[4r+2], W[4r+3]}</div>
+
+    <p class="sub-h">Operations Used</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Operation</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>RotWord</td><td>Cyclic left-shift of 4-byte word: [a,b,c,d] → [b,c,d,a]</td></tr>
+        <tr><td>SubWord</td><td>Apply AES S-box to each byte of the word</td></tr>
+        <tr><td>Rcon[i]</td><td>Round constant [2^{i−1}, 0, 0, 0] in GF(2⁸); prevents key symmetry</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Properties</p>
+    <ul>
+      <li>Knowing one round key does not easily reveal the original key (one-way property via S-box).</li>
+      <li>All 128 key bits affect every subsequent round key (full diffusion through Rcon and S-box).</li>
+      <li>1-bit change in the original key → approximately 50% of all round key bits change.</li>
+      <li>AES-192 and AES-256 use extended schedules with additional Rcon applications and more iterations.</li>
+    </ul>
+
+    <div class="rule-box"><p>The key schedule is designed so that there is no shortcut to finding a round key without knowing the full original key — preventing round-key attacks.</p></div>`
+  },
+  {
+    id: "m1q19", num: "Q.19",
+    title: "ECB and CBC Modes with Diagrams",
+    body: `<p>Block cipher modes of operation define how to securely encrypt messages longer than one block. Different modes have different security properties.</p>
+
+    <p class="sub-h">ECB — Electronic Codebook</p>
+    <div class="code-block">Encryption: C_i = E(K, P_i)
+Decryption: P_i = D(K, C_i)
+Each block encrypted independently with the same key.</div>
+
+    <div class="diagram-wrap"><div class="diagram-label">ECB Mode</div>
+    <svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:9px;">
+      <rect x="10"  y="10" width="70" height="28" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="45"  y="29" text-anchor="middle" fill="#fff">P₁</text>
+      <rect x="10"  y="60" width="70" height="28" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="45"  y="79" text-anchor="middle" fill="#aaa">E(K)</text>
+      <line x1="45" y1="38" x2="45" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a4)"/>
+      <line x1="45" y1="88" x2="45" y2="100" stroke="#555" stroke-width="1.5"/>
+      <text x="45"  y="100" text-anchor="middle" fill="#fff" font-size="8">C₁</text>
+
+      <rect x="130" y="10" width="70" height="28" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="165" y="29" text-anchor="middle" fill="#fff">P₂</text>
+      <rect x="130" y="60" width="70" height="28" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="165" y="79" text-anchor="middle" fill="#aaa">E(K)</text>
+      <line x1="165" y1="38" x2="165" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a4)"/>
+      <line x1="165" y1="88" x2="165" y2="100" stroke="#555" stroke-width="1.5"/>
+      <text x="165" y="100" text-anchor="middle" fill="#fff" font-size="8">C₂</text>
+
+      <text x="250" y="50" text-anchor="middle" fill="#f88" font-size="9">⚠ P₁=P₂ → C₁=C₂</text>
+      <defs><marker id="a4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs>
+    </svg></div>
+
+    <ul>
+      <li>Identical plaintext blocks → identical ciphertext blocks. Leaks patterns ("ECB penguin").</li>
+      <li>Parallelisable; no error propagation between blocks.</li>
+      <li><strong>Never use for multi-block messages.</strong> Acceptable only for single-block encryption (e.g., a key).</li>
+    </ul>
+
+    <p class="sub-h">CBC — Cipher Block Chaining</p>
+    <div class="code-block">Encryption: C_i = E(K, P_i ⊕ C_{i−1}),   C_0 = IV
+Decryption: P_i = D(K, C_i) ⊕ C_{i−1}</div>
+
+    <div class="diagram-wrap"><div class="diagram-label">CBC Mode</div>
+    <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:9px;">
+      <rect x="10"  y="10" width="50" height="26" rx="2" fill="#111" stroke="#444" stroke-width="1"/>
+      <text x="35"  y="28" text-anchor="middle" fill="#aaa">IV</text>
+      <circle cx="80" cy="60" r="12" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="80"  y="65" text-anchor="middle" fill="#fff" font-size="13">⊕</text>
+      <rect x="115" y="10" width="60" height="26" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="145" y="28" text-anchor="middle" fill="#fff">P₁</text>
+      <line x1="35" y1="36" x2="35" y2="60" stroke="#555" stroke-width="1.5"/>
+      <line x1="35" y1="60" x2="68" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a5)"/>
+      <line x1="145" y1="36" x2="145" y2="60" stroke="#555" stroke-width="1.5"/>
+      <line x1="145" y1="60" x2="92" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a5)"/>
+      <rect x="68"  y="80" width="80" height="26" rx="2" fill="#1a1a1a" stroke="#888" stroke-width="1.5"/>
+      <text x="108" y="98" text-anchor="middle" fill="#fff">E(K)</text>
+      <line x1="80" y1="72" x2="80" y2="80" stroke="#555" stroke-width="1.5" marker-end="url(#a5)"/>
+      <line x1="108" y1="106" x2="108" y2="120" stroke="#555" stroke-width="1.5"/>
+      <text x="108" y="120" text-anchor="middle" fill="#aaa" font-size="8">C₁ →</text>
+
+      <circle cx="280" cy="60" r="12" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="280" y="65" text-anchor="middle" fill="#fff" font-size="13">⊕</text>
+      <rect x="315" y="10" width="60" height="26" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="345" y="28" text-anchor="middle" fill="#fff">P₂</text>
+      <line x1="108" y1="120" x2="240" y2="120" stroke="#555" stroke-width="1" stroke-dasharray="4,2"/>
+      <line x1="240" y1="120" x2="240" y2="60" stroke="#555" stroke-width="1" stroke-dasharray="4,2"/>
+      <line x1="240" y1="60" x2="268" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a5)"/>
+      <line x1="345" y1="36" x2="345" y2="60" stroke="#555" stroke-width="1.5"/>
+      <line x1="345" y1="60" x2="292" y2="60" stroke="#555" stroke-width="1.5" marker-end="url(#a5)"/>
+      <rect x="268" y="80" width="80" height="26" rx="2" fill="#1a1a1a" stroke="#888" stroke-width="1.5"/>
+      <text x="308" y="98" text-anchor="middle" fill="#fff">E(K)</text>
+      <line x1="280" y1="72" x2="280" y2="80" stroke="#555" stroke-width="1.5" marker-end="url(#a5)"/>
+      <defs><marker id="a5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs>
+    </svg></div>
+
+    <ul>
+      <li>Identical plaintext blocks → different ciphertexts (previous ciphertext randomises each block).</li>
+      <li>IV must be random, unique, and unpredictable for each message.</li>
+      <li>Sequential encryption (not parallelisable); decryption is parallelisable.</li>
+      <li>A 1-bit error in C_i corrupts P_i entirely and 1 bit of P_{i+1} only.</li>
+    </ul>`
+  },
+  {
+    id: "m1q20", num: "Q.20",
+    title: "CFB, OFB, and CTR Modes Compared",
+    body: `<p>These three modes convert a block cipher into a stream cipher, eliminating the need for padding and enabling encryption of arbitrary-length messages.</p>
+
+    <p class="sub-h">CFB — Cipher Feedback</p>
+    <div class="code-block">C_i = P_i ⊕ E(K, C_{i−1})     C_0 = IV</div>
+    <ul>
+      <li>Block cipher used in <strong>encryption direction only</strong> for both encrypt and decrypt.</li>
+      <li>Self-synchronising: an error in C_i corrupts current and one subsequent block only.</li>
+      <li>Sequential encryption; decryption is parallelisable.</li>
+    </ul>
+
+    <p class="sub-h">OFB — Output Feedback</p>
+    <div class="code-block">O_i = E(K, O_{i−1})     O_0 = IV
+C_i = P_i ⊕ O_i</div>
+    <ul>
+      <li>Keystream generated independently of plaintext/ciphertext — can be <strong>precomputed</strong>.</li>
+      <li>A bit error in C_i corrupts only P_i — no error propagation beyond 1 bit.</li>
+      <li>IV must never be reused — keystream reuse allows XOR of plaintexts to be recovered.</li>
+    </ul>
+
+    <p class="sub-h">CTR — Counter Mode</p>
+    <div class="code-block">C_i = P_i ⊕ E(K, Nonce ‖ Counter_i)</div>
+    <ul>
+      <li>Fully parallelisable (both encrypt and decrypt).</li>
+      <li>Random access: any block decryptable independently without processing prior blocks.</li>
+      <li>Nonce must be unique per key — reuse is catastrophic (C1⊕C2 = P1⊕P2).</li>
+      <li>Preferred modern mode; used in AES-GCM (TLS 1.3).</li>
+    </ul>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Property</th><th>CFB</th><th>OFB</th><th>CTR</th></tr></thead>
+      <tbody>
+        <tr><td>Padding needed</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>Parallel encrypt</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Parallel decrypt</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Error propagation</td><td>2 blocks</td><td>1 bit only</td><td>1 bit only</td></tr>
+        <tr><td>Random access</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Precomputable KS</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>`
+  },
+  {
+    id: "m1q21", num: "Q.21",
+    title: "Shannon's Confusion and Diffusion",
+    body: `<p>In his landmark 1949 paper "Communication Theory of Secrecy Systems", Claude Shannon defined two fundamental properties that all secure block ciphers must exhibit.</p>
+
+    <p class="sub-h">Confusion</p>
+    <p>Makes the relationship between the <strong>key</strong> and the <strong>ciphertext</strong> as complex and involved as possible. An attacker studying the ciphertext should not be able to deduce any property of the key.</p>
+    <ul>
+      <li>Implemented via <strong>substitution</strong> operations: S-boxes in DES, SubBytes in AES.</li>
+      <li>Each ciphertext bit should depend on many key bits in a complex (non-linear) way.</li>
+      <li>Without confusion, linear algebraic attacks could recover the key.</li>
+    </ul>
+
+    <p class="sub-h">Diffusion</p>
+    <p>Spreads the influence of a single <strong>plaintext bit</strong> (or key bit) over many ciphertext bits. Eliminates statistical redundancy and structure of the plaintext.</p>
+    <ul>
+      <li>Implemented via <strong>permutation/transposition</strong>: P-boxes in DES, ShiftRows and MixColumns in AES.</li>
+      <li>Changing 1 plaintext bit should change ~50% of ciphertext bits (<strong>avalanche effect</strong>).</li>
+      <li>Without diffusion, statistical patterns of the plaintext survive into ciphertext.</li>
+    </ul>
+
+    <p class="sub-h">Why Both Are Needed</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Property</th><th>Alone</th><th>Combined</th></tr></thead>
+      <tbody>
+        <tr><td>Confusion only</td><td>S-box per byte → breakable byte-by-byte</td><td rowspan="2">Strong security: each ciphertext bit depends on all key and plaintext bits</td></tr>
+        <tr><td>Diffusion only</td><td>Linear → algebraically invertible</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rule-box"><p>All modern block ciphers iterate rounds of confusion (S-boxes) + diffusion (permutations). More rounds → more key/plaintext bits influence each ciphertext bit.</p></div>`
+  },
+  {
+    id: "m1q22", num: "Q.22",
+    title: "Avalanche Effect in DES",
+    body: `<p>The avalanche effect is a critical property of block ciphers: a <strong>small change in the input (1 bit) must cause a large, unpredictable change in the output (~50% of bits flip)</strong>. This prevents differential attacks from gaining partial information about the key.</p>
+
+    <p class="sub-h">Formal Definition</p>
+    <div class="rule-box"><p>If 1 input bit changes → fewer than ~50% of output bits change, the cipher leaks structural information and is susceptible to differential cryptanalysis.</p></div>
+
+    <p class="sub-h">How DES Achieves the Avalanche Effect</p>
+    <ol>
+      <li><strong>S-boxes (Confusion):</strong> A 1-bit change in the 6-bit S-box input changes at least 2 output bits. The DES S-boxes were explicitly designed satisfying this criterion.</li>
+      <li><strong>P-box (Diffusion):</strong> The 32-bit permutation after the S-boxes spreads each S-box output bit to inputs of <em>different</em> S-boxes in the next round — errors propagate.</li>
+      <li><strong>Feistel rounds:</strong> Each round doubles the number of affected bits, until saturation at ~50% after 5–6 rounds.</li>
+    </ol>
+
+    <p class="sub-h">Round-by-Round Propagation</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Round</th><th>Approx. Bits Changed (from 1-bit plaintext diff)</th></tr></thead>
+      <tbody>
+        <tr><td>0 (input)</td><td>1 bit</td></tr>
+        <tr><td>1</td><td>~5–6 bits</td></tr>
+        <tr><td>3</td><td>~20 bits</td></tr>
+        <tr><td>5</td><td>~32 bits (~50%)</td></tr>
+        <tr><td>16</td><td>~32 bits (stable at ~50%)</td></tr>
+      </tbody>
+    </table></div>
+
+    <p class="sub-h">Key Avalanche</p>
+    <p>Similarly, a 1-bit change in the key should also affect ~50% of the ciphertext bits. DES achieves this through its key schedule — each round subkey draws from different bits of the full key after shifting.</p>`
+  },
+  {
+    id: "m1q23", num: "Q.23",
+    title: "Pseudo-Random Generators and LFSR",
+    body: `<p>Stream ciphers require a <strong>Pseudo-Random Generator (PRG)</strong> — a deterministic algorithm that expands a short seed (the key) into a long keystream computationally indistinguishable from true randomness.</p>
+
+    <p class="sub-h">PRG Requirements</p>
+    <ul>
+      <li><strong>Efficiency:</strong> Fast to compute — suitable for real-time encryption.</li>
+      <li><strong>Security:</strong> Given any prefix of the keystream, the next bit must be computationally unpredictable (next-bit security).</li>
+      <li><strong>Long period:</strong> Must not repeat for the entire message lifetime.</li>
+      <li><strong>Uniform distribution:</strong> Output should be statistically indistinguishable from random.</li>
+    </ul>
+
+    <p class="sub-h">LFSR — Linear Feedback Shift Register</p>
+    <p>A hardware-efficient PRG: a shift register where the input bit is computed as a linear function (XOR) of selected register bits (taps).</p>
+    <div class="code-block">Example: 4-bit LFSR with taps at positions 4 and 3
+State:    [b₄, b₃, b₂, b₁]
+Output:   b₁
+Next input: b₄ ⊕ b₃
+Max period: 2ⁿ − 1 (for n-bit LFSR with primitive polynomial)</div>
+
+    <div class="diagram-wrap"><div class="diagram-label">4-Bit LFSR</div>
+    <svg viewBox="0 0 420 80" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+      <rect x="40"  y="25" width="60" height="30" rx="2" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="70"  y="45" text-anchor="middle" fill="#fff">b₄</text>
+      <rect x="120" y="25" width="60" height="30" rx="2" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="150" y="45" text-anchor="middle" fill="#fff">b₃</text>
+      <rect x="200" y="25" width="60" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="230" y="45" text-anchor="middle" fill="#fff">b₂</text>
+      <rect x="280" y="25" width="60" height="30" rx="2" fill="#111" stroke="#555" stroke-width="1.5"/>
+      <text x="310" y="45" text-anchor="middle" fill="#fff">b₁</text>
+      <line x1="100" y1="40" x2="120" y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#a6)"/>
+      <line x1="180" y1="40" x2="200" y2="40" stroke="#555" stroke-width="1.5" marker-end="url(#a6)"/>
+      <line x1="260" y1="40" x2="280" y2="40" stroke="#555" stroke-width="1.5" marker-end="url(#a6)"/>
+      <line x1="340" y1="40" x2="380" y2="40" stroke="#888" stroke-width="1.5"/>
+      <text x="390" y="44" fill="#aaa" font-size="9">Output</text>
+      <circle cx="20" cy="40" r="9" fill="#111" stroke="#888" stroke-width="1.5"/>
+      <text x="20" y="44" text-anchor="middle" fill="#fff" font-size="10">⊕</text>
+      <line x1="29" y1="40" x2="40" y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#a6)"/>
+      <line x1="70" y1="25" x2="70" y2="10" stroke="#888" stroke-width="1.5"/>
+      <line x1="70" y1="10" x2="20" y2="10" stroke="#888" stroke-width="1.5"/>
+      <line x1="20" y1="10" x2="20" y2="31" stroke="#888" stroke-width="1.5" marker-end="url(#a6)"/>
+      <line x1="150" y1="25" x2="150" y2="10" stroke="#888" stroke-width="1.5"/>
+      <line x1="150" y1="10" x2="20" y2="10" stroke="#888" stroke-width="1" stroke-dasharray="3,2"/>
+      <defs><marker id="a6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#555"/></marker></defs>
+    </svg></div>
+
+    <p class="sub-h">LFSR Security Problem</p>
+    <ul>
+      <li><strong>Linear structure:</strong> Given 2n output bits (n = LFSR length), the Berlekamp-Massey algorithm recovers the entire state and predicts all future output — making a single LFSR completely cryptographically insecure.</li>
+      <li><strong>Fix:</strong> Combine multiple LFSRs non-linearly (filter generator, Grain cipher), or use AES in CTR mode (current best practice).</li>
+    </ul>`
+  }
+];
+</script>
+<script>
+
+const mid1ShortAnswers = short_mid1;   // use your already defined array
+const mid1DetailedQuestions = detailed_mid1;
+
+// ─── Tab switching ──────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle(
+      'active',
+      (i === 0 && tab === 'mid1') || (i === 1 && tab === 'mid2')
+    );
+  });
+
+  document.getElementById('panel-mid1').classList.toggle('active', tab === 'mid1');
+  document.getElementById('panel-mid2').classList.toggle('active', tab === 'mid2');
+}
+
+// ─── Run after DOM loads ────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+
+  // ─── Render Mid 1 Part A ────────────────────────────────────────────────
+  const shortMid1Container = document.getElementById('short-mid1');
+  let currentUnit1 = null;
+
+  mid1ShortAnswers.forEach((item, i) => {
+    if (item.unit && item.unit !== currentUnit1) {
+      currentUnit1 = item.unit;
+
+      const ul = document.createElement('div');
+      ul.className = 'unit-label';
+      ul.textContent = item.unit;
+      shortMid1Container.appendChild(ul);
+    }
+
+    const el = document.createElement('div');
+    el.className = 'short-entry';
+    el.innerHTML = `
+      <div class="entry-head">
+        <span class="entry-num">Q.${String(i + 1).padStart(2, '0')}</span>
+        <span class="entry-term">${item.term}</span>
+        <span class="entry-marks">2 marks</span>
+      </div>
+      <div class="entry-body">${item.body}</div>
+    `;
+    shortMid1Container.appendChild(el);
+  });
+
+  // ─── Render Mid 1 Part B ────────────────────────────────────────────────
+  const detMid1Container = document.getElementById('detailed-mid1');
+
+  mid1DetailedQuestions.forEach(q => {
+    const el = document.createElement('div');
+    el.className = 'q-block';
+    el.id = q.id;
+
+    el.innerHTML = `
+      <div class="q-head">
+        <span class="q-num">${q.num}</span>
+        <span class="q-title">${q.title}</span>
+        <span class="q-marks">5 marks</span>
+      </div>
+      <div class="q-body">${q.body}</div>
+    `;
+
+    detMid1Container.appendChild(el);
+  });
+
+});
+</script>
+</body>
+</html>
