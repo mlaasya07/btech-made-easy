@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDA Exam Prep — JNTUH</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--bg4:#222222;--red:#e02020;--red2:#ff3333;--red3:#c01010;--red-dim:rgba(224,32,32,0.12);--red-glow:rgba(224,32,32,0.25);--green:#22c55e;--green-dim:rgba(34,197,94,0.1);--white:#f5f5f5;--white2:#cccccc;--white3:#888888;--border:rgba(255,255,255,0.08);--border-red:rgba(224,32,32,0.4)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Roboto Mono',monospace;min-height:100vh;overflow-x:hidden}
+.header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem}
+.header-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.logo{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);white-space:nowrap}.logo span{color:var(--red)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav-btn{background:none;border:none;color:var(--white3);font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;cursor:pointer;border-radius:4px;transition:all .2s;white-space:nowrap}
+.nav-btn:hover,.nav-btn.active{background:var(--red-dim);color:var(--red2)}
+.timer-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:6px 1.5rem;text-align:center;font-size:12px;letter-spacing:.06em}
+.timer-value{color:var(--green);font-size:15px;font-weight:500}.timer-value.warn{color:#f59e0b}.timer-value.danger{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.main{max-width:1300px;margin:0 auto;padding:1.5rem;position:relative;z-index:1}
+.page-title{margin-bottom:1.5rem}
+.page-title h1{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1.2;margin-bottom:4px}
+.page-title h1 em{font-style:italic;color:var(--red)}
+.page-title p{font-size:10px;color:var(--white3);letter-spacing:.08em;text-transform:uppercase}
+.div-line{height:1px;background:linear-gradient(90deg,var(--red),transparent);margin-bottom:1.5rem;opacity:.4}
+.section-tabs{display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap}
+.stab{flex:1;min-width:180px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;cursor:pointer;transition:all .25s;text-align:left}
+.stab:hover{border-color:var(--border-red);background:var(--bg3)}
+.stab.active{border-color:var(--red);background:var(--red-dim);box-shadow:0 0 20px var(--red-glow)}
+.stab-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--white3);margin-bottom:3px}
+.stab-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white)}
+.stab.active .stab-title{color:var(--red2)}.stab-marks{font-size:10px;color:var(--white3);margin-top:3px}
+.mode-tabs{display:flex;gap:8px;margin-bottom:1.5rem}
+.mtab{background:var(--bg2);border:1px solid var(--border);color:var(--white3);font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:7px 18px;cursor:pointer;border-radius:4px;transition:all .2s}
+.mtab:hover{color:var(--white);border-color:rgba(255,255,255,.2)}.mtab.active{background:var(--red);border-color:var(--red);color:#fff}
+.unit-filter{display:flex;gap:5px;margin-bottom:1.2rem;flex-wrap:wrap}
+.ufbtn{background:var(--bg3);border:1px solid var(--border);color:var(--white3);font-family:'Roboto Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;cursor:pointer;border-radius:3px;transition:all .15s}
+.ufbtn:hover{border-color:var(--border-red);color:var(--white)}.ufbtn.active{background:var(--red-dim);border-color:var(--red);color:var(--red2)}
+.cpanel{display:none}.cpanel.active{display:block}
+.stats-bar{display:flex;gap:12px;margin-bottom:1.2rem;flex-wrap:wrap}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:8px 14px;display:flex;flex-direction:column;gap:2px}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--red2)}.stat-l{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--white3)}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.fc{perspective:1000px;height:220px;cursor:pointer}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:8px;padding:1.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.fc-front{background:var(--bg2);border:1px solid var(--border)}.fc-front:hover{border-color:var(--border-red)}
+.fc-back{background:var(--bg3);border:1px solid var(--red);transform:rotateY(180deg)}
+.fc-tag{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.fc-q{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--white);line-height:1.5;flex:1;display:flex;align-items:center}
+.fc-hint{font-size:9px;color:var(--white3);letter-spacing:.06em}
+.fc-ans{font-size:10px;color:var(--white2);line-height:1.6;overflow-y:auto;flex:1}
+.fc-ans .formula{color:var(--red2);display:block;margin:3px 0;font-size:9px}
+.fc-unit{font-size:9px;color:var(--white3);letter-spacing:.1em;text-transform:uppercase}
+.fc-count{font-size:10px;color:var(--white3);text-align:center;margin-top:.8rem}
+.exam-wrap{max-width:820px;margin:0 auto}
+.exam-header{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:1.2rem}
+.exam-header h2{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.4rem}
+.exam-header p{font-size:10px;color:var(--white3);line-height:1.7}
+.exam-score-bar{display:flex;gap:16px;margin-top:.8rem;flex-wrap:wrap}
+.escore{text-align:center}
+.escore-n{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--red2)}
+.escore-l{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--white3)}
+.part-header{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin:1.5rem 0 .8rem;padding-bottom:.4rem;border-bottom:1px solid var(--border-red)}
+.parta-q{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;margin-bottom:10px;transition:all .2s}
+.parta-q:hover{border-color:var(--border-red)}
+.parta-meta{display:flex;justify-content:space-between;margin-bottom:.5rem}
+.parta-num{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.parta-marks{font-size:9px;color:var(--white3)}
+.parta-text{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--white);line-height:1.5;margin-bottom:.7rem}
+.parta-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.parta-opt{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:8px 12px;cursor:pointer;font-size:10px;color:var(--white2);transition:all .2s;text-align:left;line-height:1.4}
+.parta-opt:hover:not(.locked){border-color:rgba(255,255,255,.2);color:var(--white)}
+.parta-opt.selected{border-color:var(--red2);background:var(--red-dim);color:var(--white)}
+.parta-opt.correct{border-color:var(--green)!important;background:var(--green-dim)!important;color:#86efac!important}
+.parta-opt.wrong{border-color:var(--red)!important;background:var(--red-dim)!important;color:#fca5a5!important}
+.parta-opt.locked{cursor:default}
+.parta-explain{background:var(--bg3);border-left:3px solid var(--border-red);padding:8px 12px;margin-top:.4rem;font-size:10px;color:var(--white2);line-height:1.6;border-radius:0 4px 4px 0;display:none}
+.parta-explain.show{display:block}
+.parta-explain .why-wrong{color:#fca5a5;font-size:9px;margin-top:.3rem}
+.partb-q{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-bottom:16px}
+.partb-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.partb-num{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:500}
+.partb-marks{font-size:9px;color:var(--white3)}
+.pair-selector{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap}
+.pair-btn{background:var(--bg3);border:1px solid var(--border);color:var(--white3);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;cursor:pointer;border-radius:4px;transition:all .2s}
+.pair-btn:hover{border-color:var(--border-red);color:var(--white)}.pair-btn.active{background:var(--red-dim);border-color:var(--red);color:var(--red2)}
+.pair-questions{display:none}.pair-questions.active{display:block}
+.sub-q{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:10px}
+.sub-q-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.sub-q-text{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--white);line-height:1.5;margin-bottom:.5rem}
+.sub-opts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px}
+.sub-opt{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:7px 10px;cursor:pointer;font-size:10px;color:var(--white2);transition:all .2s;text-align:left}
+.sub-opt:hover:not(.locked){border-color:rgba(255,255,255,.2);color:var(--white)}
+.sub-opt.selected{border-color:var(--red2);background:var(--red-dim);color:var(--white)}
+.sub-opt.correct{border-color:var(--green)!important;background:var(--green-dim)!important;color:#86efac!important}
+.sub-opt.wrong{border-color:var(--red)!important;background:var(--red-dim)!important;color:#fca5a5!important}
+.sub-opt.locked{cursor:default}
+.sub-explain{background:rgba(0,0,0,.3);border-left:3px solid var(--border-red);padding:7px 10px;margin-top:5px;font-size:10px;color:var(--white2);line-height:1.6;border-radius:0 4px 4px 0;display:none}
+.sub-explain.show{display:block}
+.sub-explain .why-wrong{color:#fca5a5;font-size:9px;margin-top:.2rem}
+.mid-partb-info{background:var(--red-dim);border:1px solid var(--border-red);border-radius:6px;padding:8px 14px;margin-bottom:.8rem;font-size:10px;color:var(--red2)}
+.exam-actions{display:flex;gap:8px;margin-top:1.5rem;flex-wrap:wrap}
+.btn{font-family:'Roboto Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:9px 20px;border-radius:4px;cursor:pointer;transition:all .2s;border:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--white3)}.btn-outline:hover{border-color:var(--border-red);color:var(--white)}
+.result-panel{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-top:1.5rem;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-big{font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--red);line-height:1;text-align:center}
+.result-sub{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--white3);text-align:center;margin:.4rem 0 1.2rem}
+.result-breakdown{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.2rem}
+.rb{text-align:center}.rb-n{font-family:'Playfair Display',serif;font-size:1.8rem}.rb-l{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--white3)}
+.result-msg{text-align:center;font-size:12px;color:var(--white2);max-width:450px;margin:0 auto 1.2rem;line-height:1.7}
+.mistake-item{background:var(--bg3);border:1px solid rgba(224,32,32,.25);border-radius:8px;padding:.8rem 1rem;margin-bottom:8px}
+.mistake-q{font-family:'Playfair Display',serif;font-size:.9rem;color:var(--white);margin-bottom:.5rem}
+.mistake-row{font-size:10px;margin-bottom:3px}.m-you{color:#fca5a5}.m-correct{color:#86efac}
+.m-explain{color:var(--white3);line-height:1.5;margin-top:.2rem;font-size:10px}
+.m-why{color:#f59e0b;font-size:9px;margin-top:.2rem}
+.empty{text-align:center;padding:2.5rem;color:var(--white3);font-size:12px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--red3);border-radius:2px}
+@media(max-width:600px){.parta-opts,.sub-opts{grid-template-columns:1fr}.section-tabs{flex-direction:column}.fc-grid{grid-template-columns:1fr}.pair-selector{flex-direction:column}.header-inner{flex-wrap:wrap;height:auto;padding:8px 0}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">BDA <span>·</span> JNTUH</div>
+    <nav class="nav">
+      <button class="nav-btn active" id="navMid1" onclick="showSection('mid1')">Mid 1</button>
+      <button class="nav-btn" id="navMid2" onclick="showSection('mid2')">Mid 2</button>
+      <button class="nav-btn" id="navSem" onclick="showSection('sem')">Semester</button>
+    </nav>
+  </div>
+</div>
+<div class="timer-bar">
+  Timer &nbsp;|&nbsp; <span class="timer-value" id="timerDisplay">3:00:00</span>
+  &nbsp;|&nbsp; <button class="btn btn-outline" style="padding:2px 8px;font-size:9px" onclick="resetTimer()">Reset</button>
+  &nbsp;|&nbsp; <button class="btn btn-outline" style="padding:2px 8px;font-size:9px" onclick="setTimer(30)">30M</button>
+  &nbsp;|&nbsp; <button class="btn btn-outline" style="padding:2px 8px;font-size:9px" onclick="setTimer(180)">3H</button>
+</div>
+<div class="main">
+  <div class="page-title">
+    <h1>Big Data <em>Analytics</em></h1>
+    <p>JNTUH · 5 Units · Mid 1 · Mid 2 · Semester · Flashcards + Exam Mode</p>
+  </div>
+  <div class="div-line"></div>
+  <div class="section-tabs">
+    <div class="stab active" id="stab-mid1" onclick="showSection('mid1')">
+      <div class="stab-label">Section 1</div>
+      <div class="stab-title">Mid 1</div>
+      <div class="stab-marks">30M · Units 1, 2, Unit 3 (first half — MapReduce)</div>
+    </div>
+    <div class="stab" id="stab-mid2" onclick="showSection('mid2')">
+      <div class="stab-label">Section 2</div>
+      <div class="stab-title">Mid 2</div>
+      <div class="stab-marks">30M · Unit 3 (NoSQL), Unit 4 (MongoDB), Unit 5 (R)</div>
+    </div>
+    <div class="stab" id="stab-sem" onclick="showSection('sem')">
+      <div class="stab-label">Section 3</div>
+      <div class="stab-title">Semester</div>
+      <div class="stab-marks">60M · All 5 Units · Part A (10×1M) + Part B (5×10M)</div>
+    </div>
+  </div>
+
+  <div class="cpanel active" id="panel-mid1">
+    <div class="mode-tabs">
+      <button class="mtab active" onclick="setMode('mid1','flash')">Flashcards</button>
+      <button class="mtab" onclick="setMode('mid1','exam')">Exam Mode</button>
+    </div>
+    <div class="unit-filter" id="uf-mid1">
+      <button class="ufbtn active" onclick="filterUnit('mid1','all')">All</button>
+      <button class="ufbtn" onclick="filterUnit('mid1','1')">Unit I</button>
+      <button class="ufbtn" onclick="filterUnit('mid1','2')">Unit II</button>
+      <button class="ufbtn" onclick="filterUnit('mid1','3a')">Unit III-A</button>
+    </div>
+    <div class="stats-bar" id="stats-mid1"></div>
+    <div class="cpanel active" id="mid1-flash"><div class="fc-grid" id="fc-mid1"></div><div class="fc-count" id="fc-count-mid1"></div></div>
+    <div class="cpanel" id="mid1-exam"><div class="exam-wrap" id="mid1-exam-body"></div></div>
+  </div>
+
+  <div class="cpanel" id="panel-mid2">
+    <div class="mode-tabs">
+      <button class="mtab active" onclick="setMode('mid2','flash')">Flashcards</button>
+      <button class="mtab" onclick="setMode('mid2','exam')">Exam Mode</button>
+    </div>
+    <div class="unit-filter" id="uf-mid2">
+      <button class="ufbtn active" onclick="filterUnit('mid2','all')">All</button>
+      <button class="ufbtn" onclick="filterUnit('mid2','3b')">Unit III-B</button>
+      <button class="ufbtn" onclick="filterUnit('mid2','4')">Unit IV</button>
+      <button class="ufbtn" onclick="filterUnit('mid2','5')">Unit V</button>
+    </div>
+    <div class="stats-bar" id="stats-mid2"></div>
+    <div class="cpanel active" id="mid2-flash"><div class="fc-grid" id="fc-mid2"></div><div class="fc-count" id="fc-count-mid2"></div></div>
+    <div class="cpanel" id="mid2-exam"><div class="exam-wrap" id="mid2-exam-body"></div></div>
+  </div>
+
+  <div class="cpanel" id="panel-sem">
+    <div class="mode-tabs">
+      <button class="mtab active" onclick="setMode('sem','flash')">Flashcards</button>
+      <button class="mtab" onclick="setMode('sem','exam')">Exam Mode</button>
+    </div>
+    <div class="unit-filter" id="uf-sem">
+      <button class="ufbtn active" onclick="filterUnit('sem','all')">All</button>
+      <button class="ufbtn" onclick="filterUnit('sem','1')">Unit I</button>
+      <button class="ufbtn" onclick="filterUnit('sem','2')">Unit II</button>
+      <button class="ufbtn" onclick="filterUnit('sem','3a')">III-A</button>
+      <button class="ufbtn" onclick="filterUnit('sem','3b')">III-B</button>
+      <button class="ufbtn" onclick="filterUnit('sem','4')">Unit IV</button>
+      <button class="ufbtn" onclick="filterUnit('sem','5')">Unit V</button>
+    </div>
+    <div class="stats-bar" id="stats-sem"></div>
+    <div class="cpanel active" id="sem-flash"><div class="fc-grid" id="fc-sem"></div><div class="fc-count" id="fc-count-sem"></div></div>
+    <div class="cpanel" id="sem-exam"><div class="exam-wrap" id="sem-exam-body"></div></div>
+  </div>
+</div>
+
+<script>
+let timerSecs=3*60*60,timerInterval=null;
+function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{timerSecs--;updateTimerDisplay();if(timerSecs<=0){clearInterval(timerInterval);alert('Time is up!');}},1000);}
+function updateTimerDisplay(){const h=Math.floor(timerSecs/3600),m=Math.floor((timerSecs%3600)/60),s=timerSecs%60;const el=document.getElementById('timerDisplay');el.textContent=`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;el.className='timer-value'+(timerSecs<600?' danger':timerSecs<1800?' warn':'');}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerSecs=3*60*60;updateTimerDisplay();}
+function setTimer(mins){clearInterval(timerInterval);timerInterval=null;timerSecs=mins*60;updateTimerDisplay();startTimer();}
+
+const FLASHCARDS=[
+// UNIT 1 
+{u:'1',tag:'Definition',q:'What is Structured Data? Give examples.',a:'Highly organized data stored in predefined rows/columns format. Managed using RDBMS and SQL queries.\nExamples: Customer records (Name, Email, Address), financial transactions, employee HR data, inventory management.',f:'Structured → SQL → RDBMS → High accuracy, Limited flexibility'},
+{u:'1',tag:'Definition',q:'What is Unstructured Data? Give examples.',a:'Data with no predefined schema or format. Requires NLP, Image Recognition or AI/ML for analysis.\nExamples: Emails, chat logs, social media posts, video/audio files, sensor data from IoT devices.',f:'~80% of world\'s data is unstructured'},
+{u:'1',tag:'Definition',q:'What is Semi-Structured Data? Give examples.',a:'Data with partial organization via tags/metadata but no rigid schema. Bridges structured and unstructured.\nExamples: JSON, XML, YAML, log files, email headers, HTML. Used in APIs and NoSQL databases.',f:'Semi-structured = tags + flexibility (JSON, XML)'},
+{u:'1',tag:'Comparison',q:'Compare Structured vs Unstructured vs Semi-structured data.',a:'Structured: fixed schema, SQL, RDBMS, easy to analyze, low volume. Unstructured: no schema, AI/ML needed, rich info, ~80% of data. Semi-structured: partial schema via tags, JSON/XML, flexible, used in NoSQL and APIs.',f:'Structured(SQL) → Semi(JSON/XML) → Unstructured(AI needed)'},
+{u:'1',tag:'Definition',q:'What is Big Data? Define with examples.',a:'Data that cannot be organized, analyzed or visualized by traditional methods due to its massive Volume, Velocity, and Variety.\nExamples: Google processes 20 PB/day, Facebook 2.5 PB user data + 15 TB/day, CERN LHC 15 PB/year.',f:'Big Data = too big/fast/varied for traditional DB'},
+{u:'1',tag:'Definition',q:'Explain the 5 V\'s (and 7 V\'s) of Big Data.',a:'Volume: massive size (PB scale). Velocity: speed of generation and processing. Variety: structured+semi+unstructured. Veracity: data quality and accuracy. Value: business usefulness.\nAdditional: Variability (changing meaning over time), Visualization (making it understandable).',f:'Core 4: Volume, Velocity, Variety, Veracity'},
+{u:'1',tag:'Comparison',q:'Distinguish Traditional BI vs Big Data Analytics across key dimensions.',a:'Data Volume: GB-TB vs PB+. Data Type: structured only vs all types. Processing: batch only vs real-time+batch. Analytics: descriptive/diagnostic vs predictive/prescriptive. Infrastructure: centralized DW vs distributed. Cost: expensive licenses vs open-source. Scalability: vertical vs horizontal.',f:'BI=what happened | BDA=why+what will happen+what to do'},
+{u:'1',tag:'Concept',q:'What is the Coexistence of Big Data and Data Warehouse?',a:'Data Warehouses (DWH) handle structured historical data for reporting/BI. Big Data platforms handle unstructured, real-time, high-volume data for ML and predictive analytics. They coexist: DWH for compliance+reporting, Hadoop/Spark for exploration+ML. Data Lakes complement DWH.',f:'DWH + Hadoop/Spark = best of both worlds'},
+{u:'1',tag:'Classification',q:'Name and explain the 4 Types of Analytics.',a:'Descriptive: What happened? — dashboards, KPIs, reports. Diagnostic: Why did it happen? — drill-down, root cause analysis, correlation. Predictive: What will happen? — ML models, regression, forecasting. Prescriptive: What should we do? — optimization, decision automation, AI recommendations.',f:'Complexity: Descriptive→Diagnostic→Predictive→Prescriptive'},
+{u:'1',tag:'Definition',q:'What is Descriptive Analytics? Tools and examples.',a:'Answers "What happened?" using historical data. Methods: aggregation, data mining, reporting. Tools: Tableau, Power BI, Excel, SQL, SAS. Examples: Monthly sales reports, website traffic dashboards, COVID case count charts, social media engagement summaries.',f:'Descriptive = rearview mirror (what happened)'},
+{u:'1',tag:'Definition',q:'What is Diagnostic Analytics? Tools and examples.',a:'Answers "Why did it happen?" by identifying root causes and correlations. Techniques: drill-down analysis, data discovery, data mining, correlation analysis. Tools: SAS, Python (Pandas, NumPy), R (ggplot2, dplyr), Apache Spark. Examples: Customer churn analysis, healthcare diagnostics.',f:'Diagnostic = investigate the cause of trends/anomalies'},
+{u:'1',tag:'Definition',q:'What is Predictive Analytics? Tools and examples.',a:'Answers "What will happen?" using ML, statistical modeling and forecasting. Uses: AI/ML algorithms (regression, decision trees, time-series). Tools: Python (scikit-learn), R, TensorFlow. Examples: Credit score prediction, demand forecasting, fraud detection, stock price prediction.',f:'Predictive = forecasting future using historical patterns'},
+{u:'1',tag:'Definition',q:'What is Prescriptive Analytics? Examples.',a:'Answers "What should we do?" — goes beyond prediction to recommend optimal actions using optimization algorithms and AI. Examples: GPS routing (optimal route), supply chain optimization, dynamic pricing (airlines/Uber), personalized treatment plans in healthcare.',f:'Prescriptive = recommend the best course of action'},
+{u:'1',tag:'Concept',q:'What are the Greatest Challenges Preventing Big Data Adoption?',a:'1. Data Storage & Management at scale. 2. Real-time processing speed. 3. Data Quality and Veracity (cleaning noisy data). 4. Security and Privacy (GDPR, HIPAA). 5. Integration of diverse data sources. 6. Cost of infrastructure. 7. Lack of skilled talent (data scientists). 8. Organizational culture resistance.',f:'Technical + Organizational + Regulatory challenges'},
+{u:'1',tag:'Definition',q:'What is Data Science? Key terminologies.',a:'Interdisciplinary field combining statistics, CS, and domain expertise to extract insights from data. Key terminologies: Data Mining (finding patterns), Machine Learning (automated learning), ETL (Extract-Transform-Load), Data Lake (raw storage), Data Warehouse (structured storage), Feature Engineering, Model Training/Validation.',f:'Data Science = Statistics + CS + Domain Expertise'},
+{u:'1',tag:'Concept',q:'Explain Big Data Value Chain.',a:'Collection → Ingestion → Discovery & Cleansing → Integration → Analysis → Delivery.\nCollection: multi-source data. Ingestion: loading onto single store. Cleansing: understanding format+cleaning. Integration: entity resolution+indexing. Analysis: ML+statistics. Delivery: visualization+real-time querying.',f:'Each step needs standardized approaches'},
+
+// UNIT 2 (Hadoop)
+{u:'2',tag:'Definition',q:'What is Hadoop? Key features.',a:'Open-source Apache framework for distributed storage and processing of large datasets. Written in Java. Key features: scalable (commodity hardware), fault-tolerant (data replication), distributed processing, handles structured+unstructured data, cost-effective (open-source), HDFS+MapReduce+YARN core.',f:'Hadoop = HDFS + MapReduce + YARN'},
+{u:'2',tag:'History',q:'Briefly trace the History of Hadoop.',a:'2003: Google GFS paper published. 2004: Google MapReduce paper. 2006: Doug Cutting joins Yahoo, Hadoop splits from Nutch. Apr 2007: Yahoo on 1000-node cluster. Jan 2008: Top-level Apache project. 2012: Hadoop 2.0 with YARN. 2017: Hadoop 3.0 with erasure coding, GPU support.',f:'Google papers (2003-04) → Nutch → Yahoo → Apache'},
+{u:'2',tag:'Comparison',q:'Compare RDBMS vs Hadoop across key dimensions.',a:'Data Type: structured only vs all types. Schema: schema-on-write vs schema-on-read. Scaling: vertical (expensive) vs horizontal (commodity HW). Processing: ACID transactions vs batch/streaming. Cost: high licenses vs open-source. Best for: OLTP/reporting vs Big Data analytics/ML.',f:'RDBMS=structured+ACID | Hadoop=all types+scale'},
+{u:'2',tag:'Definition',q:'What are the Key Advantages of Hadoop?',a:'1. Scalability: add nodes without downtime. 2. Fault Tolerance: 3x replication by default. 3. Cost-effective: commodity hardware + open-source. 4. Flexibility: handles structured, semi, unstructured. 5. Data Locality: processes data where it\'s stored. 6. Parallel processing: divide-and-conquer across nodes.',f:'Scale + Fault Tolerance + Flexibility = Hadoop advantages'},
+{u:'2',tag:'Concept',q:'What are the Distributed Computing Challenges Hadoop solves?',a:'1. Partial failure: Hadoop masks node failures, reassigns tasks. 2. Scalability: add nodes for more capacity. 3. Data bottleneck: data locality (compute where data lives). 4. Coordination: YARN manages resources. 5. Complexity: MapReduce abstraction hides network programming.',f:'Hadoop: move compute to data, not data to compute'},
+{u:'2',tag:'Definition',q:'Explain HDFS Architecture — NameNode and DataNodes.',a:'NameNode (Master): stores metadata — file names, locations, permissions, block mappings. Does NOT store actual data. Single point of metadata. DataNodes (Workers): store actual 128MB data blocks. Handle read/write operations. Report block status to NameNode via heartbeats.',f:'NameNode=brain(metadata) | DataNode=muscle(data)'},
+{u:'2',tag:'Definition',q:'Explain HDFS Block Size and Replication.',a:'Default block size: 128MB (or 256MB). Large blocks reduce NameNode metadata overhead. Each block is replicated 3 times by default across different DataNodes (rack-aware). Ensures fault tolerance — if 1-2 nodes fail, data still available.',f:'Block=128MB | Replication=3 | Rack-aware placement'},
+{u:'2',tag:'Concept',q:'What is Rack Awareness in HDFS?',a:'HDFS places replicas across different racks to ensure fault tolerance. Default strategy: 1st replica on same node as writer, 2nd replica on different rack, 3rd replica on same rack as 2nd but different node. Benefits: reduces network traffic, survives rack failures, improves data availability.',f:'Rack failure ≠ data loss due to cross-rack replication'},
+{u:'2',tag:'Process',q:'Explain the HDFS Read Operation step by step.',a:'1. Client calls open() on DistributedFileSystem. 2. DFS calls NameNode via RPC to get block locations. 3. DFS returns FSDataInputStream wrapping DFSInputStream. 4. Client calls read() — data streams from nearest DataNode. 5. If error on one DataNode, DFSInputStream tries next closest DataNode automatically.',f:'Client→NameNode(metadata)→DataNode(data)→Client'},
+{u:'2',tag:'Process',q:'Explain the HDFS Write Operation step by step.',a:'1. Client calls create() on DistributedFileSystem. 2. DFS makes RPC to NameNode to create file entry. 3. DFS returns FSDataOutputStream. 4. Data split into packets, streamed through pipeline of 3 DataNodes. 5. Ack queue tracks acknowledgments from each DataNode. 6. Client calls close() — flushes remaining packets, notifies NameNode.',f:'Data pipeline: Client→DN1→DN2→DN3 (3 replicas)'},
+{u:'2',tag:'Definition',q:'What is YARN? Explain its components.',a:'YARN = Yet Another Resource Negotiator. Manages cluster resources and job scheduling. Components: ResourceManager (master — allocates CPU/memory cluster-wide), NodeManager (worker — manages resources on each node), ApplicationMaster (per-job — negotiates resources, monitors tasks), Container (unit of resource allocation).',f:'YARN = ResourceManager + NodeManager + ApplicationMaster'},
+{u:'2',tag:'Process',q:'Explain YARN Job Submission workflow.',a:'1. Client submits job to ResourceManager. 2. RM assigns ApplicationMaster in a container. 3. AM registers with RM. 4. AM requests containers from RM for tasks. 5. AM tells NodeManagers to launch containers. 6. Tasks execute in containers. 7. Client monitors via RM/AM. 8. AM deregisters when job completes.',f:'RM allocates → AM coordinates → NM executes'},
+{u:'2',tag:'Definition',q:'What are the Two Schedulers in YARN?',a:'Capacity Scheduler: divides cluster into queues with guaranteed capacity. Organizations share cluster with predictable performance. Each queue gets minimum resources. Fair Scheduler: all jobs get equal share of resources over time. Small jobs complete quickly, large jobs use remaining capacity. Netflix, Twitter use Fair Scheduler.',f:'Capacity=predictable per-team | Fair=equal sharing'},
+{u:'2',tag:'Definition',q:'What is MapReduce? Explain with Word Count example.',a:'Programming model for parallel processing. Two phases: Map (split input into key-value pairs, process locally) and Reduce (aggregate results by key). Word Count: Map emits (word, 1) for each word. Shuffle groups all 1s by word. Reduce sums all values per word to get final count.',f:'Input → Map(k,v) → Shuffle/Sort → Reduce(k,sum) → Output'},
+{u:'2',tag:'Concept',q:'Explain MapReduce Fault Tolerance mechanism.',a:'Master (ApplicationMaster) monitors all tasks. If a task fails: AM detects missing heartbeat, re-schedules task on a different node. Restarting one task does not affect others. If a node fails mid-job, its tasks are reassigned. AM can run speculative execution — duplicate slow tasks to avoid straggler nodes.',f:'Heartbeat missing → task re-scheduled on different node'},
+{u:'2',tag:'Features',q:'What are the Features of Hadoop YARN?',a:'1. High compatibility: MapReduce apps run without modification. 2. Better cluster utilization: dynamic, efficient resource allocation. 3. Scalability: handles growing node count seamlessly. 4. Multi-tenancy: multiple engines (Spark, MapReduce, Tez) share same cluster. 5. Fault recovery: RM restart with work-preserving failover.',f:'YARN enables Hadoop to support multiple computation engines'},
+
+// UNIT 3A (MapReduce Programming)
+{u:'3a',tag:'Definition',q:'What is the Mapper in MapReduce? Explain its role.',a:'Mapper processes each input record independently and emits zero or more key-value pairs. Input: (key, value) from InputFormat (usually line offset + line content). Output: intermediate (key, value) pairs. Mapper runs in parallel on each data split. Example: Word Count mapper emits (word, 1) for each word.',f:'Mapper: (k1,v1) → list of (k2,v2) — parallel, stateless'},
+{u:'3a',tag:'Definition',q:'What is the Reducer in MapReduce? Explain its role.',a:'Reducer processes all values for a single key (after shuffle/sort). Input: (key, list_of_values). Output: zero or more final (key, value) pairs. Usually one output per input key. Example: Word Count reducer sums all 1s for each word. Reducers run in parallel for different keys.',f:'Reducer: (k2, list<v2>) → list of (k3,v3)'},
+{u:'3a',tag:'Definition',q:'What is the Combiner in MapReduce? Why is it used?',a:'The "Mini-Reducer". Runs locally on the Mapper node to pre-aggregate data before it is sent over the network to the Reducer. Reduces network traffic and I/O. Use only when the operation is associative and commutative (e.g., Sum, Min, Max). Not suitable for Average.',f:'Combiner = Local Reducer = Network Optimization'},
+{u:'3a',tag:'Definition',q:'What is the Partitioner in MapReduce?',a:'Determines which Reducer will receive a specific (key, value) pair. By default, HashPartitioner uses (key.hashCode() % numReducers). Ensures all values for the same key go to the same reducer. Custom partitioners can be used for logic like routing by zip code or range.',f:'Partitioner: (k,v) → Reducer ID'},
+{u:'3a',tag:'Process',q:'Explain the Shuffle and Sort phase in MapReduce.',a:'The bridge between Map and Reduce. 1. Map outputs written to local disk. 2. Partitioning occurs. 3. Data is sorted by key. 4. Reducers "pull" their partitions from mappers (shuffling). 5. Reducers merge sorted streams for final input. Crucial for grouping values for a single key.',f:'Shuffle=Move data | Sort=Group by Key'},
+{u:'3a',tag:'Coding',q:'How do you configure a MapReduce job in Java?',a:'Using the Job class: Job job = Job.getInstance(conf, "Name"); job.setJarByClass(MyDriver.class); job.setMapperClass(MyMapper.class); job.setReducerClass(MyReducer.class); job.setOutputKeyClass(Text.class); job.setOutputValueClass(IntWritable.class); FileInputFormat.addInputPath(job, in); FileOutputFormat.setOutputPath(job, out);',f:'Driver class configures the pipeline'},
+
+// UNIT 3B (NoSQL)
+{u:'3b',tag:'Definition',q:'What is NoSQL? Key characteristics.',a:'"Not Only SQL". Non-tabular databases for large-scale, high-velocity data. Features: dynamic schema, horizontal scaling (sharding), handles unstructured data, no complex JOINs, high availability, BASE instead of ACID properties.',f:'NoSQL = Dynamic Schema + Scalability + BASE'},
+{u:'3b',tag:'Comparison',q:'Compare SQL vs NoSQL.',a:'SQL: rigid schema, ACID, vertical scaling, fixed tables/rows, optimized for reporting/transactions. NoSQL: flexible schema, BASE, horizontal scaling, various models (document/graph/etc), optimized for performance/volume/unstructured data.',f:'SQL=Relational | NoSQL=Distributed'},
+{u:'3b',tag:'Definition',q:'Explain CAP Theorem in NoSQL.',a:'A distributed system can only provide 2 out of 3: Consistency (all nodes see same data), Availability (system always responds), Partition Tolerance (survives network failures). Examples: MongoDB (CP), Cassandra (AP), RDBMS (CA). NoSQL usually prioritizes P.',f:'CAP: Consistency, Availability, Partition Tolerance'},
+{u:'3b',tag:'Definition',q:'What are the 4 Types of NoSQL Databases?',a:'1. Key-Value: simple (hash maps), Redis/Riak. 2. Document: semi-structured (JSON/BSON), MongoDB/CouchDB. 3. Column-Family: high-write (wide column), Cassandra/HBase. 4. Graph: connected data (nodes/edges), Neo4j/Giraph.',f:'Models: Key-Value, Document, Column, Graph'},
+{u:'3b',tag:'Definition',q:'What is ACID vs BASE?',a:'ACID: Atomicity, Consistency, Isolation, Durability (Guarantees data integrity). BASE: Basically Available, Soft-state, Eventually Consistent (Guarantees high performance and availability, allowing data to be temporarily inconsistent).',f:'ACID=Accuracy | BASE=Performance/Scale'},
+
+// UNIT 4 (MongoDB)
+{u:'4',tag:'Definition',q:'What is MongoDB? Core features.',a:'Source-available, cross-platform, document-oriented NoSQL database. Stores data as BSON (binary JSON). Features: Dynamic schema, Rich MQL query language, High availability (Replica Sets), Horizontal scaling (Sharding), Secondary indexing, Aggregation framework.',f:'Document store + BSON + flexible schema + scale'},
+{u:'4',tag:'Comparison',q:'Map MongoDB terminology to RDBMS equivalents.',a:'Database → Database. Collection → Table. Document → Row/Record. Field → Column. _id → Primary Key. Embedded Document → JOIN (denormalized). Index → Index. $lookup → JOIN. Replica Set → Replication. Shard → Partition. Mongod → MySQL Server. Mongo Shell → SQL CLI.',f:'Collection=Table | Document=Row | Field=Column | _id=PK'},
+{u:'4',tag:'Architecture',q:'Explain MongoDB Architecture components.',a:'Cluster: one or more servers working together. Replica Set: 3+ nodes — 1 Primary (reads+writes) + 2+ Secondaries (replicas). Automatic failover if primary fails. Shards: horizontal partitioning — each shard holds subset of data. Shard key determines routing. Database: logical grouping of collections. Collection: group of documents (no fixed schema). Document: BSON object, max 16 MB.',f:'Replica Set=HA | Sharding=scale out | Collection=flexible table'},
+{u:'4',tag:'Data Types',q:'Name all Scalar Data Types in MongoDB.',a:'String: UTF-8, most common (names, emails). Integer: Int32 or Int64 — use NumberLong() for large. Double: 64-bit float — default numeric literal. Decimal128: NumberDecimal() for financial precision. Boolean: true/false. Null: explicit absence of value. ObjectId: 12-byte unique _id (timestamp+machine+process+counter). Date: ISODate() milliseconds since Unix epoch.',f:'_id: ObjectId("64a1f2b3c4d5...") — auto-generated unique ID'},
+{u:'4',tag:'Data Types',q:'Name Complex/Embedded Data Types in MongoDB.',a:'Array: ordered list of values — ["a","b","c"] or [1,2,3]. Embedded Document: nested objects within a document — {addr:{city:"Hyd"}}. JavaScript: stores JS code snippets. Binary: for files/images (GridFS for large). Max document size: 16 MB.',f:'BSON allows nested documents and arrays'},
+{u:'4',tag:'CRUD',q:'How do you INSERT data in MongoDB? (Syntax)',a:'db.collection.insertOne({name:"A", age:20})\ndb.collection.insertMany([{name:"B"}, {name:"C"}])\nDocuments must have unique _id. If not provided, MongoDB generates an ObjectId.',f:'insertOne() / insertMany()'},
+{u:'4',tag:'CRUD',q:'How do you READ data in MongoDB? (Syntax)',a:'Basic: db.students.find({branch:"CSE"})\nProjection (Select fields): db.students.find({branch:"CSE"}, {name:1, _id:0})\nFind One: db.students.findOne({_id:1})\nMethods: .pretty() (formatting), .countDocuments() (count).',f:'find(query, projection)'},
+{u:'4',tag:'MQL',q:'Explain MongoDB Comparison Operators.',a:'$eq (equal), $ne (not equal), $gt (greater than), $gte (>=), $lt (less than), $lte (<=), $in (in array), $nin (not in array).\nExample: {age: {$gte: 18, $lte: 25}} matches age between 18 and 25.',f:'{field: {$op: val}}'},
+{u:'4',tag:'MQL',q:'Explain MongoDB Logical Operators.',a:'$and: matches all conditions. $or: matches at least one. $not: inverts condition. $nor: matches none.\nExample: {$or: [{branch:"CSE"}, {cgpa:{$gt:9}}]}',f:'{$and: [{cond1}, {cond2}]}'},
+{u:'4',tag:'MQL',q:'Explain MongoDB Element and Array Operators.',a:'Element: $exists (field presence), $type (data type check).\nArray: $all (contains all specified), $size (exact array length), $elemMatch (matches embedded docs in array).\nExample: {hobbies: {$all: ["Cricket","Coding"]}}',f:'$exists, $type, $elemMatch, $size, $all\nRegex: {name: /^Ra/i}\nExample: db.students.find({cgpa:{$gte:8.0}, branch:{$in:["CSE","IT"]}})'},
+{u:'4',tag:'MQL',q:'Explain MongoDB Cursor methods — sort, limit, skip, count.',a:'Sort: .sort({cgpa:-1}) — 1=ASC, -1=DESC\nLimit: .limit(10) — return at most 10\nSkip: .skip(20) — skip first 20 (pagination)\nCount: .countDocuments({branch:"CSE"}) — count matching\nChain: db.students.find({}).sort({cgpa:-1}).skip(0).limit(10)',f:'Methods chained to find()'},
+{u:'4',tag:'CRUD',q:'How do you UPDATE data in MongoDB? (Syntax)',a:'updateOne: db.col.updateOne({id:1}, {$set:{name:"New"}})\nupdateMany: db.col.updateMany({cgpa:{$lt:5}}, {$set:{status:"Fail"}})\nOperators: $set (change field), $inc (increment), $push (add to array), $rename, $unset (remove field).',f:'update(filter, updateOp)'},
+{u:'4',tag:'CRUD',q:'How do you DELETE data in MongoDB? (Syntax)',a:'deleteOne: db.col.deleteOne({_id: 101})\ndeleteMany: db.col.deleteMany({status: "Inactive"})\nReturns: deletedCount.',f:'deleteOne() / deleteMany()'},
+
+// UNIT 5 (R)
+{u:'5',tag:'Definition',q:'What is R? Key features.',a:'Open-source language and environment for statistical computing and graphics. Features: Extensive package ecosystem (CRAN), highly extensible, excellent visualization (ggplot2), handles large datasets in-memory, interpreted language, cross-platform.',f:'R = Stats + Programming + Visualization'},
+{u:'5',tag:'Data Types',q:'What are the 5 Atomic Data Types in R?',a:'1. Numeric: decimal values (10.5, 33). 2. Integer: whole numbers (add L: 2L, 50L). 3. Complex: imaginary parts (3+2i). 4. Logical: TRUE/FALSE (or T/F). 5. Character: strings ("Hello", \'R\').',f:'Numeric, Integer, Complex, Logical, Character'},
+{u:'5',tag:'Data Structure',q:'Explain Vectors in R.',a:'Basic 1D data structure holding elements of SAME type. Created using c() function. Indexing starts at 1. Vectorized operations: x + 2 adds 2 to all elements.',f:'c(1, 2, 3) — homogenous, 1D'},
+{u:'5',tag:'Data Structure',q:'Explain Lists in R.',a:'1D data structure holding elements of DIFFERENT types (heterogenous). Can contain vectors, matrices, other lists. Created using list(). Access using [[]] for content or [] for sublist.',f:'list(name="A", age=20) — heterogenous'},
+{u:'5',tag:'Data Structure',q:'Explain Matrices and Arrays in R.',a:'Matrix: 2D data structure, same data type. Created with matrix(data, nrow, ncol). Array: N-dimensional data structure, same type. Created with array(data, dim=c(rows, cols, depth)).',f:'Matrix(2D) | Array(ND) — homogenous'},
+{u:'5',tag:'Data Structure',q:'Explain Data Frames in R.',a:'Table-like 2D structure. Can hold columns of DIFFERENT types (heterogenous). Most common for data analysis. Created using data.frame(). Each column is a vector of same length.',f:'data.frame() = SQL Table = Heterogenous 2D'},
+{u:'5',tag:'Data Structure',q:'Explain Factors in R.',a:'Special data type to store categorical data with predefined "levels". Useful for statistical modeling. Created using factor(). Can be ordered (e.g., Low, Med, High).',f:'Factor = Categorical data + Levels'},
+{u:'5',tag:'Operators',q:'List Arithmetic and Relational operators in R.',a:'Arithmetic: +, -, *, /, ^ (power), %% (modulo), %/% (integer division). Relational: ==, !=, >, <, >=, <=.',f:'Standard operators; index starts at 1'},
+{u:'5',tag:'Control Flow',q:'Explain Conditional Statements in R.',a:'if (condition) { ... } else { ... }\nVectorized version: ifelse(vector > 5, "Pass", "Fail")',f:'if-else and vectorized ifelse()'},
+{u:'5',tag:'Control Flow',q:'Explain Loops in R.',a:'for: for (i in 1:10) { print(i) }\nwhile: while (condition) { ... }\nrepeat: infinite loop, use break to exit.',f:'for, while, repeat loops'},
+{u:'5',tag:'Functions',q:'How do you define a Function in R?',a:'myFunc <- function(a, b) {\n  result <- a + b\n  return(result)\n}\nSupports default arguments: function(a, b=10).',f:'func_name <- function(params) { body }'},
+{u:'5',tag:'I/O',q:'How to read and write CSV files in R?',a:'Read: myData <- read.csv("file.csv", header=TRUE)\nWrite: write.csv(myData, "output.csv", row.names=FALSE)',f:'read.csv() / write.csv()'}
+];
+
+const SEM_PARTA=[
+ {id:'sa1',u:'1',q:'Which of the following is an example of semi-structured data?',opts:['Customer database row','A JSON configuration file','A JPEG image','An Excel spreadsheet'],ans:1,exp:'JSON and XML are semi-structured — they have tags or metadata but no rigid schema like a database.',wr:['Relational database rows are structured','Images are unstructured data','Spreadsheets are typically structured data']},
+ {id:'sa2',u:'1',q:'The "Veracity" dimension of Big Data refers to:',opts:['The speed of data generation','The physical size of data','The trustworthiness and accuracy of data','The diverse formats of data'],ans:2,exp:'Veracity deals with noise, abnormalities, and reliability of data. Volume=size, Velocity=speed, Variety=formats.',wr:['Velocity is the speed of generation','Volume is the size','Variety is the diversity of data']},
+ {id:'sa3',u:'2',q:'In HDFS, the default replication factor is:',opts:['1','2','3','5'],ans:2,exp:'HDFS replicates each block 3 times across different nodes for fault tolerance. One node failure still leaves 2 copies.',wr:['1 means no redundancy','2 is less than default','5 is possible but not default']},
+ {id:'sa4',u:'2',q:'The HDFS NameNode stores:',opts:['Actual data blocks','User login credentials','Metadata (filenames, block locations)','MapReduce code'],ans:2,exp:'NameNode is the master; it stores metadata like the directory tree and which DataNodes contain specific blocks.',wr:['DataNodes store the actual data blocks','Hadoop handles authentication differently','Code is distributed but not stored in NameNode metadata']},
+ {id:'sa5',u:'2',q:'YARN stands for:',opts:['Yet Another Resource Negotiator','Yielding All Remote Nodes','Young Analytics Resource Network','Your Array Resource Node'],ans:0,exp:'YARN (Yet Another Resource Negotiator) is the resource management layer introduced in Hadoop 2.0.',wr:['Incorrect acronym','Incorrect acronym','Incorrect acronym']},
+ {id:'sa6',u:'3a',q:'The bridge between the Map and Reduce phases is called:',opts:['Ingestion','ETL','Shuffle and Sort','Data Loading'],ans:2,exp:'Shuffle and Sort moves intermediate data from Mappers to Reducers and groups it by key.',wr:['Ingestion is the initial data collection','ETL is Extract-Transform-Load','Loading is a generic term']},
+ {id:'sa7',u:'3b',q:'CAP Theorem states that a distributed system can only guarantee:',opts:['Consistency and Cost','Speed and Scale','Two out of Consistency, Availability, Partition Tolerance','Privacy and Security'],ans:2,exp:'A distributed system can achieve at most two of the three: Consistency, Availability, and Partition Tolerance.',wr:['Cost is not part of CAP','Speed/Scale are properties, not the core CAP constraints','Privacy/Security are external to CAP']},
+ {id:'sa8',u:'3b',q:'NewSQL databases aim to provide:',opts:['NoSQL flexibility without any ACID','ACID properties with horizontal scalability','Better performance than traditional SQL only vertically','Graph-based query processing'],ans:1,exp:'NewSQL combines the best of both worlds: ACID transactions (like SQL) + horizontal scalability on commodity hardware (like NoSQL). Examples: VoltDB, CockroachDB, Google Spanner.',wr:['NewSQL maintains ACID — it does not abandon ACID properties','NewSQL scales horizontally, not just vertically like traditional RDBMS','NewSQL is not specifically about graph processing']},
+ {id:'sa9',u:'4',q:'BSON in MongoDB stands for:',opts:['Big Simple Object Notation','Binary JSON','Basic Schema Object Node','Balanced Serialized Object Notation'],ans:1,exp:'BSON = Binary JSON. MongoDB stores documents internally as BSON, which is a binary-encoded serialization of JSON-like documents. BSON supports additional data types (ObjectId, Date, Binary) beyond JSON.',wr:['Not a real expansion','BSON is the binary form of JSON used internally by MongoDB','Not a real term','Not a real MongoDB term']},
+ {id:'sa10',u:'4',q:'The MongoDB aggregation stage $group is equivalent to SQL\'s:',opts:['WHERE clause','JOIN operation','GROUP BY clause','ORDER BY clause'],ans:2,exp:'$group in aggregation pipeline groups documents by a specified field and can apply aggregate functions ($sum, $avg, $max, $min, $count). Equivalent to SQL\'s GROUP BY with aggregate functions.',wr:['$match is equivalent to SQL WHERE clause','$lookup is equivalent to SQL JOIN','$sort is equivalent to SQL ORDER BY']},
+ {id:'sa11',u:'5',q:'Which R data structure is 2D and can hold multiple data types?',opts:['Vector','Matrix','Data Frame','Array'],ans:2,exp:'Data Frames are table-like structures where each column can have a different type (Numeric, Factor, Char). Vectors and Matrices must be homogenous.',wr:['Vectors are 1D and must be homogenous','Matrices are 2D but must be homogenous','Arrays are ND but must be homogenous']},
+ {id:'sa12',u:'5',q:'The index of the first element in an R vector is:',opts:['0','1','-1','Depends on settings'],ans:1,exp:'Unlike C or Python (0-indexed), R uses 1-based indexing for all data structures.',wr:['0 is used in Python/Java/C','-1 is used for negative indexing in R (removal)','Index base is fixed at 1 in R']},
+ {id:'sa13',u:'1',q:'All are steps in the Big Data Value Chain EXCEPT:',opts:['Collection','Ingestion','Discovery and Cleansing','Data Monetization'],ans:3,exp:'Big Data Value Chain: Collection → Ingestion → Discovery & Cleansing → Integration → Analysis → Delivery. Data Monetization is a business outcome, not a step in the technical value chain.',wr:['Collection is the first step — gathering multi-source data','Ingestion is loading data onto a single data store','Discovery & Cleansing is understanding format and cleaning data']},
+ {id:'sa14',u:'2',q:'The NameNode in HDFS is a single point of failure for:',opts:['Data storage','Metadata management','MapReduce execution','Network routing'],ans:1,exp:'The NameNode is the single master for metadata. If it fails, the filesystem becomes inaccessible (though data on DataNodes is safe). Hadoop 2+ supports Standby NameNode (High Availability) to address this.',wr:['Data storage is distributed across many DataNodes — no single point of failure','MapReduce is managed by YARN ResourceManager/ApplicationMaster','Network routing is managed by the network infrastructure, not Hadoop'],},
+ {id:'sa15',u:'4',q:'db.students.find({}).sort({cgpa:-1}).limit(5) returns:',opts:['5 students with lowest CGPA','5 students with highest CGPA','All students sorted descending with a limit','5 random students'],ans:1,exp:'-1 in sort means descending order. Combined with limit(5), this returns the top 5 students by CGPA (highest first). 1 would sort ascending (lowest first).',wr:['sort({cgpa:1}).limit(5) would return the 5 lowest CGPA students','It returns exactly 5 documents, not all','limit(5) restricts to the top 5 after sorting, not random ones']},
+ {id:'sa16',u:'3b',q:'Which of these is primarily a Graph Database?',opts:['MongoDB','Redis','Cassandra','Neo4j'],ans:3,exp:'Neo4j is the industry leader for graph databases, focusing on nodes and relationships (edges).',wr:['MongoDB is a Document store','Redis is a Key-Value store','Cassandra is a Wide-Column store']},
+ {id:'sa17',u:'1',q:'Diagnostic Analytics answers which question?',opts:['What happened?','What will happen?','Why did it happen?','What should we do?'],ans:2,exp:'Diagnostic analytics looks for root causes. Descriptive=What, Predictive=What will, Prescriptive=What should.',wr:['"What happened?" is Descriptive','"What will happen?" is Predictive','"What should we do?" is Prescriptive']},
+ {id:'sa18',u:'2',q:'MapReduce: Which component handles the final aggregation of data?',opts:['Mapper','Combiner','Reducer','Partitioner'],ans:2,exp:'The Reducer processes grouped values for a specific key and produces the final aggregated result.',wr:['Mapper does initial processing','Combiner does local pre-aggregation','Partitioner determines which reducer gets which key']},
+ {id:'sa19',u:'5',q:'The function used to create a plot in R is:',opts:['draw()','graph()','plot()','chart()'],ans:2,exp:'plot() is the generic base function for plotting in R.',wr:['draw() is not a base plotting function','graph() is not standard','chart() is used in some specific packages but plot() is the R base']},
+ {id:'sa20',u:'4',q:'MongoDB is primarily which type of system in CAP?',opts:['CA','CP','AP','All of the above'],ans:1,exp:'MongoDB is primarily CP — it prioritizes Consistency over Availability when network partitions occur. Write operations require acknowledgment from primary. Read concern options allow tuning this behavior.',wr:['CA is impossible in distributed systems with real network partitions','Correct — MongoDB is CP by default','AP systems (like Cassandra) prioritize availability — MongoDB\'s default write concern requires primary ack']},
+];
+
+const MID1_PARTA=SEM_PARTA.filter(q=>['1','2','3a'].includes(q.u));
+const MID2_PARTA=SEM_PARTA.filter(q=>['3b','4','5'].includes(q.u));
+
+const MID1_PARTB=[
+ {id:'m1b1',qnum:1,label:'Q1 (Unit I)',
+  a:{q:'(a) Explain the classification of Digital Data with examples and a comparison of advantages/disadvantages.',
+     opts:['Structured (RDBMS, easy queries, rigid schema), Unstructured (AI/ML needed, 80% of data, rich info), Semi-structured (JSON/XML, flexible tags). Each has distinct storage and processing requirements.','All digital data is structured','Only binary and text data types exist','Unstructured data cannot be stored digitally'],
+     ans:0,exp:'Three types: Structured (Tables, SQL), Semi-structured (JSON, XML), Unstructured (Text, Images). Unstructured makes up ~80% of enterprise data.'},
+  b:{q:'(b) Define Big Data and explain the 5 V\'s (Volume, Velocity, Variety, Veracity, Value) with real-world examples.',
+     opts:['Volume(size), Velocity(speed), Variety(types), Veracity(quality), Value(usefulness). E.g., Facebook, Google Search, IoT logs.','Big Data is just very large files','The V\'s only apply to relational databases','Velocity refers to the physical speed of the hard drive'],
+     ans:0,exp:'Volume(PB/EB), Velocity(Streaming/Real-time), Variety(Mixed formats), Veracity(Noise/Uncertainty), Value(Business Insight).'}
+ },
+ {id:'m1b2',qnum:2,label:'Q2 (Unit I)',
+  a:{q:'(a) Distinguish between Traditional BI and Big Data Analytics across 6 key dimensions.',
+     opts:['Volume(GB vs PB), Data(Structured vs All), Process(Batch vs All), Analytics(History vs Future), HW(Centralized vs Distributed), Scale(Vertical vs Horizontal).','BI is for Big Data, Analytics is for Small Data','There is no difference between BI and BDA','BI uses R, BDA uses SQL only'],
+     ans:0,exp:'Key shift: BI looks at past structured records (Reporting); BDA looks at diverse data to predict future (ML/AI). Scaling moves from expensive monolithic servers to commodity clusters.'},
+  b:{q:'(b) Explain the 4 types of Analytics: Descriptive, Diagnostic, Predictive, and Prescriptive with one example each.',
+     opts:['Descriptive(What), Diagnostic(Why), Predictive(Will), Prescriptive(Should). Examples: Sales reports, Churn analysis, Stock forecasting, GPS routing.','Analytics only includes reports and graphs','Predictive analytics is just another word for guessing','Prescriptive analytics is only for healthcare'],
+     ans:0,exp:'Complexity increases from Descriptive (simplest) to Prescriptive (most complex/valuable).'}
+ },
+ {id:'m1b3',qnum:3,label:'Q3 (Unit II)',
+  a:{q:'(a) Explain HDFS Architecture. Describe the roles of NameNode and DataNode in detail.',
+     opts:['NameNode: Master, manages metadata, single brain. DataNode: Slave, stores actual 128MB blocks, handles read/write. Heartbeats maintain status.','NameNode stores all user files, DataNode is for backup','DataNode is the master, NameNode is the slave','They both store the same information'],
+     ans:0,exp:'NameNode keeps the file system image and block map. DataNodes perform the actual I/O. Metadata is tiny compared to data, so NameNode can manage thousands of DataNodes.'},
+  b:{q:'(b) Explain HDFS Replication strategy. How does Rack Awareness ensure fault tolerance?',
+     opts:['Default 3 replicas: 1st on same node, 2nd on different rack, 3rd on same rack as 2nd but different node. This survives rack failures.','Replication factor must always be 1','Rack awareness means putting all data in the same rack','Replication is done manually by the user'],
+     ans:0,exp:'Rack awareness prevents total data loss if a whole rack switch fails or a power outage occurs on one rack.'}
+ },
+ {id:'m1b4',qnum:4,label:'Q4 (Unit II+IIIa)',
+  a:{q:'(a) Explain the YARN Architecture. Define ResourceManager, NodeManager, and ApplicationMaster.',
+     opts:['RM: Cluster master (scheduler+apps manager). NM: Per-node slave (monitor containers). AM: Per-job master (negotiate resources, monitor tasks).','YARN is only for storage, not resource management','RM and NM are identical services','AM is the same as the NameNode'],
+     ans:0,exp:'YARN decoupled MapReduce from resource management, allowing multiple engines (Spark, Hive, etc.) to run on the same Hadoop cluster.'},
+  b:{q:'(b) Explain the MapReduce workflow using the Word Count example. Draw the conceptual flow.',
+     opts:['Split → Map(emit k,v) → Shuffle/Sort(group keys) → Reduce(sum values) → Output. Example: "Hello" becomes ("Hello", 1).','MapReduce only works for sorting numbers','Word Count requires 10 reducers at minimum','Shuffle/Sort is the first step in the workflow'],
+     ans:0,exp:'Key steps: InputFormat → Mapper → Combiner (optional) → Partitioner → Shuffle/Sort → Reducer → OutputFormat.'}
+ },
+ {id:'m1b5',qnum:5,label:'Q5 (Unit II+I)',
+  a:{q:'(a) Compare RDBMS vs Hadoop across 6 dimensions with use cases.',
+     opts:['Data(structured vs all types), Schema(write vs read), Scale(vertical vs horizontal), ACID(yes vs BASE), Cost(expensive vs open-source), Use case(OLTP/reporting vs Big Data analytics/ML)','RDBMS and Hadoop are identical systems','Hadoop replaced RDBMS completely','RDBMS is better for Big Data than Hadoop'],
+     ans:0,exp:'RDBMS: structured data, schema-on-write, vertical scaling (expensive HW), full ACID, high license costs, best for OLTP+reporting (banking, ERP). Hadoop: all data types, schema-on-read (flexible), horizontal scaling (commodity HW), BASE properties, open-source, best for batch analytics+ML+unstructured data (log analysis, sentiment analysis).'},
+  b:{q:'(b) Define Data Science and explain the steps in the Big Data Value Chain.',
+     opts:['Collection(multi-source), Ingestion(loading), Cleansing(cleaning), Integration(entity resolution), Analysis(ML), Delivery(viz).','Data Science is just another name for SQL programming','The value chain starts with data deletion','Value chain only has 2 steps: collection and analysis'],
+     ans:0,exp:'The Big Data Value Chain represents the flow of information from raw sources to actionable insights. Each stage adds value by refining or transforming the data.'}
+ },
+ {id:'m1b6',qnum:6,label:'Q6 (Unit IIIa)',
+  a:{q:'(a) Explain Mapper, Reducer, Combiner, and Partitioner in MapReduce with their signatures.',
+     opts:['Mapper: (K1,V1)->list(K2,V2). Reducer: (K2,list(V2))->list(K3,V3). Combiner: Local Reducer (optional). Partitioner: (K2,V2)->ReducerID.','They all have the same function signature','Combiner is mandatory for every job','Reducer runs before the Mapper'],
+     ans:0,exp:'Mapper is parallel and stateless. Partitioner ensures keys map to specific reducers. Reducer merges values for a single key.'},
+  b:{q:'(b) Explain MapReduce Fault Tolerance. What happens if a Task or a Node fails during execution?',
+     opts:['ApplicationMaster detects failed task (via heartbeats) and re-schedules it on a different node. Speculative execution runs duplicates for slow tasks.','If one task fails, the entire job is deleted','Hadoop has no fault tolerance for jobs','Users must restart failed tasks manually'],
+     ans:0,exp:'Failure is expected at scale. Hadoop handles it by retrying tasks on different nodes. After 4 retries (default), the task is considered failed.'}
+ }
+];
+
+const MID2_PARTB=[
+ {id:'m2b1',qnum:1,label:'Q1 (Unit III-B)',
+  a:{q:'(a) Explain the 4 types of NoSQL databases with examples, structure, and use cases.',
+     opts:['Document(MongoDB-JSON docs, e-commerce), Key-Value(Redis-hash map, caching), Column-Family(Cassandra-column groups, IoT/time-series), Graph(Neo4j-nodes+edges, social networks)','All NoSQL databases use the same data model','NoSQL databases can only store text','Column-Family and Document stores are the same'],
+     ans:0,exp:'Document: JSON/BSON docs, flexible schema, rich queries — MongoDB, CouchDB (e-commerce, CMS). Key-Value: simple (key, value) pairs, very fast — Redis, Riak (caching, sessions). Column-Family: data stored in columns, optimized for writes — Cassandra, HBase (IoT, logs). Graph: nodes/edges, optimized for relationships — Neo4j (social graphs, fraud detection).'},
+  b:{q:'(b) Explain CAP Theorem and ACID vs BASE properties in detail.',
+     opts:['CAP: Consistency, Availability, Partition Tolerance (Choose 2). ACID: Atomicity, Consistency, Isolation, Durability. BASE: Basically Available, Soft-state, Eventually Consistent.','CAP only applies to standalone SQL databases','BASE properties are stricter than ACID','Consistency is impossible in any database'],
+     ans:0,exp:'ACID (SQL) prioritizes consistency/integrity for financial data. BASE (NoSQL) prioritizes performance/availability for massive-scale web data where slight delays in consistency are acceptable.'}
+ },
+ {id:'m2b2',qnum:2,label:'Q2 (Unit IV)',
+  a:{q:'(a) Explain MongoDB Architecture — Cluster, Replica Sets, and Sharding.',
+     opts:['Replica Set: 3+ nodes (1 Primary + 2 Secondaries) for High Availability/Auto-failover. Sharding: Horizontal partitioning by shard key to scale across servers.','MongoDB only runs on a single server','Sharding and replication are the same thing','Primary node only stores metadata'],
+     ans:0,exp:'Replica sets ensure "High Availability" (survive node failure). Sharding ensures "Scalability" (survive data volume growth).'}
+  ,
+  b:{q:'(b) Map MongoDB terminology to RDBMS equivalents and explain BSON data types.',
+     opts:['DB->DB, Collection->Table, Document->Row, Field->Column, _id->PK. BSON: Binary JSON, supports ObjectId, ISODate, Array, Embedded Doc.','MongoDB documents must follow a fixed schema like SQL','BSON stands for Big Simple Object Node','MongoDB cannot store dates or arrays'],
+     ans:0,exp:'MongoDB is schema-less; documents in a collection can have different fields. BSON extends JSON to include binary types and dates needed for databases.'}
+ },
+ {id:'m2b3',qnum:3,label:'Q3 (Unit IV)',
+  a:{q:'(a) Explain the MongoDB Data Model. Contrast Scalar vs Complex data types with examples.',
+     opts:['Scalar: String, Int, Double, Boolean, ObjectId, Date, Null. Complex: Array ([1,2]), Embedded Document ({a:1}). BSON is the storage format.','MongoDB only supports strings','Arrays are not allowed in MongoDB','Complex types can only be 1 level deep'],
+     ans:0,exp:'Scalar types are single values. Complex types allow nesting (JSON-like hierarchy). Max document size is 16MB.'},
+  b:{q:'(b) Contrast Embedding vs Referencing (DBRefs) in MongoDB. When to use which?',
+     opts:['Embedding: One document inside another (1:1, 1:few, for performance/atomic updates). Referencing: Storing _id of another doc (1:Many, Many:Many, to avoid duplication).','Embedding is always better than referencing','Referencing is only for relational databases','Referencing is faster for all query types'],
+     ans:0,exp:'Embedding is best for data that is read together (denormalization). Referencing is best for large datasets or data that changes frequently (normalization).'}
+ },
+ {id:'m2b4',qnum:4,label:'Q4 (Unit IV)',
+  a:{q:'(a) Explain MongoDB CRUD operations with syntax — insertOne, find with filter+projection, updateOne with $set, deleteOne.',
+     opts:['insertOne({doc}), find({filter},{projection}), updateOne({filter},{$set:{field:val}}), deleteOne({filter}). Each returns acknowledgment with affected count/id.','MongoDB uses SQL for CRUD operations','find() returns a single document only','$set replaces the entire document'],
+     ans:0,exp:'Insert: db.col.insertOne({name:"Alice",cgpa:9.0}) → {acknowledged:true,insertedId:ObjectId(...)}. Read: db.col.find({branch:"CSE"},{name:1,_id:0}) → projection controls fields. Update: db.col.updateOne({name:"Alice"},{$set:{cgpa:9.5}}) → only modifies cgpa. Delete: db.col.deleteOne({name:"Alice"}) → removes first matching document.'},
+  b:{q:'(b) Explain MongoDB Query Operators — comparison, logical, element, array operators with examples.',
+     opts:['Comparison($gt,$gte,$lt,$lte,$eq,$ne,$in,$nin), Logical($and,$or,$not,$nor), Element($exists,$type), Array($all,$size,$elemMatch).','Only $gt and $lt exist in MongoDB','Query operators cannot be combined','Logical operators only work on numeric fields'],
+     ans:0,exp:'Comparison: {age:{$gt:20}}. Logical: {$or:[{br:"CSE"},{br:"IT"}]}. Element: {hobbies:{$exists:true}}. Array: {scores:{$size:3}}.'}
+ },
+ {id:'m2b5',qnum:5,label:'Q5 (Unit V)',
+  a:{q:'(a) What is R? Explain the 5 Atomic data types and the 5 key Data Structures in R.',
+     opts:['Types: Numeric, Integer, Complex, Logical, Character. Structures: Vector, List, Matrix, Array, Data Frame.','R is only for data storage','Atomic types include JSON and XML','Data structures are only 1D in R'],
+     ans:0,exp:'Atomic types are the building blocks. Structures: Vector/Matrix/Array are homogenous (1 type); List/DataFrame are heterogenous (mixed types). index starts at 1.'},
+  b:{q:'(b) Explain R control flow structures (if-else, for, while, repeat) and how to define a function.',
+     opts:['if(cond){}, for(i in x){}, while(cond){}, repeat{break}. function: myfn <- function(a, b=5) { return(a+b) }.','R only has if-else, no loops','Functions must always return a numeric value','Loops in R are 0-indexed'],
+     ans:0,exp:'Control flow is standard. ifelse() is the vectorized version of if-else. Functions are first-class objects (can be assigned to variables).'}
+ },
+ {id:'m2b6',qnum:6,label:'Q6 (Unit V)',
+  a:{q:'(a) Explain Data Frames and Factors in R — creation, manipulation, ordered factors, and apply family.',
+     opts:['DataFrame: data.frame(), df$col, df[cond,], merge(), read.csv(). Factor: factor(x, levels, ordered=TRUE), levels(), table(). Apply: apply(matrix,1,func), lapply(list,func), sapply(simplified).','Data frames can only have numeric columns','Factors and character vectors are identical in R','apply() only works on vectors'],
+     ans:0,exp:'Data Frame: df<-data.frame(name=c("A","B"),score=c(85,92)); subset: df[df$score>90,]; add column: df$grade<-"A"; sort: df[order(df$score),]; merge(df1,df2,by="id"). Factor: f<-factor(c("Low","Med","High"),levels=c("Low","Med","High"),ordered=T). Apply: apply(mat,1,mean) gets row means.'},
+  b:{q:'(b) Explain R operators (arithmetic, relational, logical), I/O operations, and math functions.',
+     opts:['Arithmetic(+,-,*,/,^,%%,%/%); Relational(==,!=,>,<,>=,<=); Logical(&,|,!,&&,||); I/O(read.csv,write.csv,readLines,print,cat); Math(abs,sqrt,exp,log,floor,ceiling,round,sum,mean,sd).','R has no I/O operations','& and && are identical in R','log() in R only computes log base 10'],
+     ans:0,exp:'Operators: 5%%2=1 (mod), 5%/%2=2 (int div). Logical: & is vectorized (element-wise), && is short-circuit (scalar). Math: abs(-5)=5; sqrt(16)=4; exp(1)=e; log(10)(natural); log10(10)=1; floor(3.9)=3. I/O: read.csv("f.csv"); print(x); cat("Val:",x).'}
+ }
+];
+
+const SEM_PARTB=[
+ {id:'sb1',qnum:1,label:'Q1',
+  pairAB:{
+   a:{q:'1a) Explain the Classification of Digital Data — Structured, Unstructured, Semi-structured. Compare advantages, disadvantages, examples, and storage technologies.',
+      opts:['Structured(RDBMS,SQL,rigid schema,banking), Unstructured(NLP/AI,no schema,~80%,social media), Semi-structured(JSON/XML,tags,APIs,logs).','All data is structured','Only text and images exist','Data cannot be semi-structured'],
+      ans:0,exp:'Structured: High integrity, SQL. Unstructured: High volume/insight, Needs ML. Semi: Flexible, web-native.'},
+   b:{q:'1b) Define Big Data. Explain 5 V\'s and the shift from Traditional BI to Big Data Analytics across 6 dimensions.',
+      opts:['Volume, Velocity, Variety, Veracity, Value. BI(Small/Batch/Static) -> BDA(Big/Real-time/Predictive). Scale: Vertical -> Horizontal.','Big Data is just a marketing term','There is no difference between BI and BDA','Velocity means network speed only'],
+      ans:0,exp:'Key shift: BI looks at past records; BDA predicts future using diverse data at massive scale.'}
+  },
+  pairCD:{
+   c:{q:'1c) Explain the Big Data Value Chain steps and the 4 types of Analytics (Descriptive to Prescriptive) with examples.',
+      opts:['Value Chain: Collection->Ingestion->Cleansing->Integration->Analysis->Delivery. Analytics: Descriptive(What), Diagnostic(Why), Predictive(Will), Prescriptive(Should).','Data monetisation is a value chain step','Analytics only includes reports','The value chain has no cleansing step'],
+      ans:0,exp:'Analytics maturity grows from explaining the past to recommending optimal future actions.'},
+   d:{q:'1d) Explain Data Science, its terminologies (Data Lake, DWH), and challenges in Big Data adoption.',
+      opts:['Data Science: Stats+CS+Domain. Data Lake: Raw storage. DWH: Structured. Challenges: Quality, Privacy, Talent, Cost, Real-time processing.','Data Lake and DWH are the same','There are no challenges in Big Data','Data Science is only about cleaning data'],
+      ans:0,exp:'Data Lake (Unstructured/Raw) vs DWH (Structured/Processed). Challenges are technical, regulatory, and organizational.'}
+  }
+ },
+ {id:'sb2',qnum:2,label:'Q2',
+  pairAB:{
+   a:{q:'2a) Explain HDFS Architecture. Describe the roles of NameNode, DataNodes, Secondary NameNode, and Rack Awareness.',
+      opts:['NameNode(Metadata), DataNode(Data), SecondaryNN(Checkpoints), Rack Awareness(Fault tolerance across racks).','Secondary NameNode is a backup for NameNode failure','DataNodes store metadata','NameNode is used for calculations'],
+      ans:0,exp:'Secondary NameNode merges EditLogs/FsImage; it is NOT a live hot-standby (that is Standby NameNode).'},
+   b:{q:'2b) Explain the HDFS Read and Write workflows in detail with step-by-step procedure.',
+      opts:['Read: Client->NN(loc)->DN(stream). Write: Client->NN(create)->DN1->DN2->DN3(pipeline)->Ack.','Write operation happens on NameNode only','Read operation doesn\'t involve NameNode','Writing is done in parallel to all DataNodes directly'],
+      ans:0,exp:'HDFS uses a pipeline for writing replicas to ensure all copies are written before success acknowledgement.'}
+  },
+  pairCD:{
+   c:{q:'2c) Explain YARN Architecture. Compare YARN with MapReduce v1. Describe ResourceManager and NodeManager.',
+      opts:['YARN: RM+NM+AM. Decouples resource management from computation. MRv1: JobTracker+TaskTracker (Overloaded). YARN scales better.','YARN is only for MapReduce','RM and NM are identical','MRv1 is better for large clusters than YARN'],
+      ans:0,exp:'YARN allows Spark, Flink, and MapReduce to share resources. RM is the global scheduler; NM is the per-node worker.'},
+   d:{q:'2d) Define MapReduce. Explain Word Count workflow and the roles of Mapper, Reducer, Combiner, and Partitioner.',
+      opts:['Map(k1,v1)->list(k2,v2), Shuffle/Sort, Reduce(k2,list(v2))->list(k3,v3). Combiner(Local Reducer), Partitioner(Routes keys to reducers).','Mapper sorts the data','Combiner is mandatory','Partitioner is the same as Reducer'],
+      ans:0,exp:'Combiner is a "mini-reducer" for network optimization. Partitioner uses hash(key)%numReducers by default.'}
+  }
+ },
+ {id:'sb3',qnum:3,label:'Q3',
+  pairAB:{
+   a:{q:'3a) Contrast SQL vs NoSQL. Explain the characteristics of NoSQL and the CAP Theorem with examples.',
+      opts:['SQL: ACID, schema-on-write. NoSQL: BASE, schema-on-read, horizontal scale. CAP: Consistency, Availability, Partition Tolerance (Choose 2).','SQL is horizontal, NoSQL is vertical','CAP theorem only for SQL','NoSQL always provides ACID'],
+      ans:0,exp:'SQL (CA) prioritizes integrity. NoSQL (CP/AP) prioritizes scale/speed.'},
+   b:{q:'3b) Explain the 4 types of NoSQL Databases (Key-Value, Document, Column-Family, Graph) with examples and use cases.',
+      opts:['Key-Value(Redis-cache), Document(MongoDB-web), Column(Cassandra-IoT), Graph(Neo4j-social).','MongoDB is a graph database','Redis stores data in columns','All NoSQL databases use tables'],
+      ans:0,exp:'Matching the data model to the use case is the core benefit of NoSQL (Polyglot Persistence).'}
+  },
+  pairCD:{
+   c:{q:'3c) Contrast ACID vs BASE properties. Explain NewSQL and its objective.',
+      opts:['ACID: Atomicity, Consistency, Isolation, Durability. BASE: Basically Available, Soft-state, Eventually Consistent. NewSQL: SQL power + NoSQL scale.','ACID and BASE are identical','NewSQL is only for graph data','BASE is more consistent than ACID'],
+      ans:0,exp:'NewSQL (e.g., CockroachDB, Spanner) provides horizontal scale with full ACID transactions.'},
+   d:{q:'3d) Explain HDFS Federation and High Availability (HA). How do they solve NameNode limitations?',
+      opts:['HA: Active/Standby NameNodes (Quorum Journal/Shared storage) for no downtime. Federation: Multiple independent NameNodes for metadata scaling.','HA uses 10 DataNodes as masters','Federation is the same as replication','HA is only for the DataNode'],
+      ans:0,exp:'HA prevents single point of failure (downtime). Federation prevents NameNode bottleneck (scaling limits).'}
+  }
+ },
+ {id:'sb4',qnum:4,label:'Q4',
+  pairAB:{
+   a:{q:'4a) Explain MongoDB Architecture and Terminologies. Compare MongoDB vs RDBMS. Describe BSON data types.',
+      opts:['Cluster, Replica Set(HA), Shards(Scale). terms: Col=Table, Doc=Row. BSON: Binary JSON with ObjectId, ISODate, Array.','MongoDB is a relational database','Documents must have a fixed schema','ObjectId is a 4-byte random string'],
+      ans:0,exp:'MongoDB offers horizontal scale and flexible schemas. ObjectId is 12-bytes: timestamp + machine + process + counter.'},
+   b:{q:'4b) Explain MongoDB CRUD operations with syntax — INSERT, FIND (with projection), UPDATE (with operators), DELETE.',
+      opts:['insertOne/Many, find({filter},{proj}), updateOne/Many({filter},{$set/$inc/$push}), deleteOne/Many. Projection: {f:1,_id:0}.','Update replaces the whole document by default in updateOne','find() only returns IDs','Delete requires a password'],
+      ans:0,exp:'Projection: 1=include, 0=exclude. $set modifies only specific fields; without it, the whole document is replaced.'}
+  },
+  pairCD:{
+   c:{q:'4c) Explain MongoDB Query Operators — Comparison ($gt,$in), Logical ($or,$and), Element ($exists), and Array ($all,$size,$elemMatch).',
+      opts:['Comparison({age:{$gt:20}}), Logical({$or:[{a:1},{b:1}]}), Element({f:{$exists:true}}), Array({tags:{$size:2}}).','Logical operators only work on strings','Array operators cannot be used with nested documents','Element operators are used for sorting'],
+      ans:0,exp:'MQL provides rich filtering for complex nested data structures.'},
+   d:{q:'4d) Explain MongoDB Cursor methods — sort, limit, skip, countDocuments. Contrast Embedding vs Referencing (DBRefs).',
+      opts:['Sort(±1), Limit(n), Skip(n), countDocuments(). Embedding(1:1, denormalized, fast). Referencing(1:Many, normalized, no duplicates).','Skip(n) skips first n documents — used for pagination','Embedding is only for small documents','Sorting only works on the _id field'],
+      ans:0,exp:'Embedding is better for performance (single read). Referencing is better to avoid data duplication across multiple documents.'}
+  }
+ },
+ {id:'sb5',qnum:5,label:'Q5',
+  pairAB:{
+   a:{q:'5a) What is R? Explain 5 Atomic data types and 5 Data structures (Vector, List, Matrix, Array, Data Frame).',
+      opts:['Numeric, Int, Complex, Logic, Char. Vector(homo-1D), Matrix(homo-2D), List(hetero-1D), DataFrame(hetero-2D), Array(homo-ND).','Data frames are 1D homogenous structures','Lists can only contain numbers','Matrices are heterogenous structures'],
+      ans:0,exp:'Vectors and Matrices are for math (same type). Lists and DataFrames are for data management (mixed types).'},
+   b:{q:'5b) Explain R control flow (if-else, loops) and Function definition with default parameters and return value.',
+      opts:['if-else, ifelse(vec), for(i in x), while, repeat{break}. function: fn <- function(x, y=10) { return(x+y) }.','R only has for-loops, no while','Functions cannot have default arguments','ifelse is only for character data'],
+      ans:0,exp:'ifelse() is essential for "R-style" vectorized code, avoiding slow loops.'}
+  },
+  pairCD:{
+   c:{q:'5c) Explain Data Frames and Factors in detail. Describe creation, indexing, manipulation, and the apply() family.',
+      opts:['DF: data.frame(), df$col, df[row,col]. Factor: factor(levels, ordered=T). apply(X, MARGIN, FUN), lapply(list), sapply.','apply() MARGIN 1 is for columns','Factors are same as character vectors','Data frames must have same data type in all columns'],
+      ans:0,exp:'MARGIN: 1=Rows, 2=Columns. apply() is more efficient than for-loops on matrices/dataframes.'},
+   d:{q:'5d) Explain R Operators (Arithmetic, Relational, Logical), I/O (read.csv, write.csv), and Mathematical functions.',
+      opts:['Arith(+,-,*,/,^,%%,%/%), Rel(==,!=,>,<), Logic(&,|,!,&&,||), I/O(read.csv,print,cat), Math(sqrt,log,exp,round,sum,mean,sd).','%/% is for float division','&& and & are exactly the same','log() is base 10 by default'],
+      ans:0,exp:'& (element-wise logical) vs && (scalar short-circuit). %/% is integer division; %% is modulo.'}
+  }
+ }
+];
+
+let state={
+ section:'mid1',
+ mid1:{mode:'flash',unit:'all'},
+ mid2:{mode:'flash',unit:'all'},
+ sem:{mode:'flash',unit:'all'},
+ mid1Exam:{partA:{},partB:{},shown:false,partBAttempts:new Set(),submitted:false,mistakes:[]},
+ mid2Exam:{partA:{},partB:{},shown:false,partBAttempts:new Set(),submitted:false,mistakes:[]},
+ semExam:{partA:{},partB:{},pairSelections:{},shown:false,submitted:false,mistakes:[]}
+};
+
+const MID1_UNITS=['1','2','3a'];
+const MID2_UNITS=['3b','4','5'];
+const SEM_UNITS=['1','2','3a','3b','4','5'];
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function showSection(s){
+ state.section=s;
+ ['mid1','mid2','sem'].forEach(id=>{
+  document.getElementById('nav'+id.charAt(0).toUpperCase()+id.slice(1)).classList.remove('active');
+  document.getElementById('stab-'+id).classList.remove('active');
+  document.getElementById('panel-'+id).classList.remove('active');
+ });
+ document.getElementById('nav'+s.charAt(0).toUpperCase()+s.slice(1)).classList.add('active');
+ document.getElementById('stab-'+s).classList.add('active');
+ document.getElementById('panel-'+s).classList.add('active');
+ render();
+}
+
+function setMode(sec,m){state[sec].mode=m;render();}
+function filterUnit(sec,u){state[sec].unit=u;render();}
+
+function render(){
+ const sec=state.section;
+ const mode=state[sec].mode;
+ const unit=state[sec].unit;
+ 
+ if(mode==='flash'){
+  document.getElementById(sec+'-flash').classList.add('active');
+  document.getElementById(sec+'-exam').classList.remove('active');
+  renderFlash(sec,unit);
+ } else {
+  document.getElementById(sec+'-flash').classList.remove('active');
+  document.getElementById(sec+'-exam').classList.add('active');
+  if(!state[sec+'Exam'].shown) buildExam(sec);
+ }
+ updateStats(sec);
+}
+
+function renderFlash(sec,unit){
+ const grid=document.getElementById('fc-'+sec);
+ const countEl=document.getElementById('fc-count-'+sec);
+ let data=FLASHCARDS;
+ if(sec==='mid1') data=data.filter(f=>MID1_UNITS.includes(f.u));
+ if(sec==='mid2') data=data.filter(f=>MID2_UNITS.includes(f.u));
+ if(unit!=='all') data=data.filter(f=>f.u===unit);
+ 
+ if(data.length===0){
+  grid.innerHTML='<div class="empty">No flashcards found for this unit.</div>';
+  countEl.textContent='';
+  return;
+ }
+ 
+ grid.innerHTML=data.map((f,i)=>`
+  <div class="fc" onclick="this.classList.toggle('flipped')">
+   <div class="fc-inner">
+    <div class="fc-front">
+     <div><div class="fc-tag">${f.tag}</div><div class="fc-q">${f.q}</div></div>
+     <div class="fc-hint">Click to flip</div>
+    </div>
+    <div class="fc-back">
+     <div class="fc-ans">${f.a.replace(/\n/g,'<br>')}</div>
+     <div>
+       ${f.f?`<div class="fc-ans" style="margin-top:8px"><span class="formula">💡 Key: ${f.f}</span></div>`:''}
+       <div class="fc-unit">Unit ${f.u.toUpperCase()}</div>
+     </div>
+    </div>
+   </div>
+  </div>
+ `).join('');
+ countEl.textContent=`Total Flashcards: ${data.length}`;
+}
+
+function updateStats(sec){
+ const stats=document.getElementById('stats-'+sec);
+ const units=sec==='mid1'?MID1_UNITS:sec==='mid2'?MID2_UNITS:SEM_UNITS;
+ let data=FLASHCARDS;
+ if(sec==='mid1') data=data.filter(f=>MID1_UNITS.includes(f.u));
+ if(sec==='mid2') data=data.filter(f=>MID2_UNITS.includes(f.u));
+
+ stats.innerHTML=`
+  <div class="stat"><div class="stat-n">${units.length}</div><div class="stat-l">Units</div></div>
+  <div class="stat"><div class="stat-n">${data.length}</div><div class="stat-l">Flashcards</div></div>
+  <div class="stat"><div class="stat-n">${sec==='sem'?'60':'30'}</div><div class="stat-l">Exam Marks</div></div>
+ `;
+}
+
+function buildExam(sec){
+ if(sec==='sem') return buildSemExam();
+ const st=state[sec+'Exam'];
+ st.partA={}; st.partB={}; st.shown=true; st.submitted=false; st.partBAttempts=new Set(); st.mistakes=[];
+ const partAQs=shuffle(sec==='mid1'?MID1_PARTA:MID2_PARTA).slice(0,5);
+ const partBQs=shuffle(sec==='mid1'?MID1_PARTB:MID2_PARTB);
+ 
+ let html=`
+  <div class="exam-header">
+   <h2>${sec.toUpperCase()} Mock Examination — 30 Marks</h2>
+   <p>Part A: All 5 questions (2M each = 10M) · Part B: 6 questions, attempt any 4 (a+b sub-parts, 5M each = 20M)</p>
+   <div class="exam-score-bar">
+    <div class="escore"><div class="escore-n" id="${sec}-score-a">—</div><div class="escore-l">Part A /10</div></div>
+    <div class="escore"><div class="escore-n" id="${sec}-score-b">—</div><div class="escore-l">Part B /20</div></div>
+    <div class="escore"><div class="escore-n" id="${sec}-score-total">—/30</div><div class="escore-l">Total</div></div>
+   </div>
+  </div>
+  <div class="part-header">PART A — 5 × 2 Marks = 10 Marks</div>`;
+ 
+ partAQs.forEach((q,i)=>{
+  st.partA[q.id]=null;
+  html+=`<div class="parta-q">
+   <div class="parta-meta"><div class="parta-num">Q${i+1} · Unit ${q.u.toUpperCase()}</div><div class="parta-marks">2 Marks</div></div>
+   <div class="parta-text">${q.q}</div>
+   <div class="parta-opts">${q.opts.map((o,j)=>`<button class="parta-opt" id="${sec}-pa-${q.id}-${j}" onclick="selectMidPartA('${sec}','${q.id}',${j})">${o}</button>`).join('')}</div>
+   <div class="parta-explain" id="${sec}-exp-${q.id}"></div>
+  </div>`;
+ });
+ 
+ html+=`<div class="part-header">PART B — Attempt ANY 4 of 6 Questions × 5 Marks each = 20 Marks</div>
+  <div class="mid-partb-info" id="${sec}-attempt-info">✦ Attempted: 0/4</div>`;
+ 
+ partBQs.forEach(q=>{
+  st.partB[q.id]={a:null,b:null,selected:false};
+  html+=`<div class="partb-q" id="${sec}-pbq-${q.id}">
+   <div class="partb-meta"><div class="partb-num">${q.label}</div><div class="partb-marks">5M + 5M</div></div>
+   <div style="margin-bottom:10px">
+    <button class="pair-btn" id="${sec}-sel-${q.id}" onclick="toggleMidPartB('${sec}','${q.id}')">+ Select this question</button>
+   </div>
+   <div id="${sec}-pb-content-${q.id}" style="display:none">
+    <div class="sub-q"><div class="sub-q-label">Part (a)</div><div class="sub-q-text">${q.a.q}</div>
+    <div class="sub-opts">${q.a.opts.map((o,j)=>`<button class="sub-opt" id="${sec}-sa-${q.id}-${j}" onclick="selectMidSubQ('${sec}','${q.id}','a',${j})">${o}</button>`).join('')}</div>
+    <div class="sub-explain" id="${sec}-sea-${q.id}"></div></div>
+    <div class="sub-q"><div class="sub-q-label">Part (b)</div><div class="sub-q-text">${q.b.q}</div>
+    <div class="sub-opts">${q.b.opts.map((o,j)=>`<button class="sub-opt" id="${sec}-sb-${q.id}-${j}" onclick="selectMidSubQ('${sec}','${q.id}','b',${j})">${o}</button>`).join('')}</div>
+    <div class="sub-explain" id="${sec}-seb-${q.id}"></div></div>
+   </div>
+  </div>`;
+ });
+ 
+ html+=`<div class="exam-actions"><button class="btn btn-red" id="${sec}-submit-btn" onclick="submitMidExam('${sec}')">Submit Exam</button><button class="btn btn-outline" onclick="buildExam('${sec}')">Reset / New Exam</button></div>
+  <div id="${sec}-result"></div>`;
+ document.getElementById(sec+'-exam-body').innerHTML=html;
+ startTimer();
+}
+
+function selectMidPartA(sec,qid,idx){
+ if(state[sec+'Exam'].submitted)return;
+ state[sec+'Exam'].partA[qid]=idx;
+ [0,1,2,3].forEach(i=>{
+  const el=document.getElementById(`${sec}-pa-${qid}-${i}`);
+  if(el) el.classList.remove('selected');
+ });
+ document.getElementById(`${sec}-pa-${qid}-${idx}`).classList.add('selected');
+}
+
+function toggleMidPartB(sec,qid){
+ if(state[sec+'Exam'].submitted)return;
+ const st=state[sec+'Exam'];
+ const isSel=st.partB[qid].selected;
+ if(!isSel && st.partBAttempts.size>=4){alert("You can only attempt 4 questions in Part B.");return;}
+ st.partB[qid].selected=!isSel;
+ if(st.partB[qid].selected) st.partBAttempts.add(qid); else st.partBAttempts.delete(qid);
+ 
+ const btn=document.getElementById(`${sec}-sel-${qid}`);
+ const content=document.getElementById(`${sec}-pb-content-${qid}`);
+ const qbox=document.getElementById(`${sec}-pbq-${qid}`);
+ if(st.partB[qid].selected){
+  btn.textContent="✓ Selected — Click to remove"; btn.classList.add('active'); content.style.display='block'; qbox.style.borderColor='var(--red)';
+ } else {
+  btn.textContent="+ Select this question"; btn.classList.remove('active'); content.style.display='none'; qbox.style.borderColor='var(--border)';
+ }
+ document.getElementById(`${sec}-attempt-info`).textContent=`✦ Attempted: ${st.partBAttempts.size}/4`;
+}
+
+function selectMidSubQ(sec,qid,part,idx){
+ if(state[sec+'Exam'].submitted)return;
+ state[sec+'Exam'].partB[qid][part]=idx;
+ [0,1,2,3].forEach(i=>{
+  const el=document.getElementById(`${sec}-s${part}-${qid}-${i}`);
+  if(el) el.classList.remove('selected');
+ });
+ document.getElementById(`${sec}-s${part}-${qid}-${idx}`).classList.add('selected');
+}
+
+function submitMidExam(sec){
+ const st=state[sec+'Exam'];
+ if(st.partBAttempts.size<4 && !confirm("You have attempted fewer than 4 questions in Part B. Submit anyway?")) return;
+ st.submitted=true;
+ document.getElementById(sec+'-submit-btn').style.display='none';
+ 
+ let scoreA=0,scoreB=0;
+ const partAQs=sec==='mid1'?MID1_PARTA:MID2_PARTA;
+ for(let qid in st.partA){
+  const q=partAQs.find(x=>x.id===qid);
+  const chosen=st.partA[qid];
+  const correct=chosen===q.ans;
+  if(correct) scoreA+=2; else st.mistakes.push({q:q.q,you:q.opts[chosen],correct:q.opts[q.ans],exp:q.exp,why:q.wr?q.wr[chosen]:null});
+  q.opts.forEach((_,j)=>{
+   const el=document.getElementById(`${sec}-pa-${qid}-${j}`);
+   if(el){ el.classList.add('locked'); if(j===q.ans) el.classList.add('correct'); else if(j===chosen) el.classList.add('wrong'); }
+  });
+  if(!correct){ const ex=document.getElementById(`${sec}-exp-${qid}`); ex.classList.add('show'); ex.innerHTML=`<strong>Correct:</strong> ${q.opts[q.ans]}<br>${q.exp}${q.wr&&q.wr[chosen]?`<div class="why-wrong">Why wrong: ${q.wr[chosen]}</div>`:''}`; }
+ }
+ 
+ const partBQs=sec==='mid1'?MID1_PARTB:MID2_PARTB;
+ st.partBAttempts.forEach(qid=>{
+  const q=partBQs.find(x=>x.id===qid);
+  ['a','b'].forEach(p=>{
+   const chosen=st.partB[qid][p];
+   const correct=chosen===q[p].ans;
+   if(correct) scoreB+=2.5; else if(chosen!==null) st.mistakes.push({q:`(${p.toUpperCase()}) ${q[p].q}`,you:q[p].opts[chosen],correct:q[p].opts[q[p].ans],exp:q[p].exp,why:q[p].wr?q[p].wr[chosen]:null});
+   q[p].opts.forEach((_,j)=>{
+    const el=document.getElementById(`${sec}-s${p}-${qid}-${j}`);
+    if(el){ el.classList.add('locked'); if(j===q[p].ans) el.classList.add('correct'); else if(j===chosen) el.classList.add('wrong'); }
+   });
+   if(!correct && chosen!==null){ const ex=document.getElementById(`${sec}-se${p}-${qid}`); ex.classList.add('show'); ex.innerHTML=`<strong>Correct:</strong> ${q[p].opts[q[p].ans]}<br>${q[p].exp}${q[p].wr&&q[p].wr[chosen]?`<div class="why-wrong">Why wrong: ${q[p].wr[chosen]}</div>`:''}`; }
+  });
+ });
+ 
+ scoreB=Math.min(20,scoreB);
+ const total=scoreA+scoreB;
+ const pct=Math.round((total/30)*100);
+ document.getElementById(`${sec}-score-a`).textContent=scoreA;
+ document.getElementById(`${sec}-score-b`).textContent=scoreB;
+ document.getElementById(`${sec}-score-total`).textContent=total+'/30';
+ 
+ const msg=pct>=80?'Outstanding! You\'re ready for the exam.':pct>=60?'Good work — review mistakes below.':pct>=40?'Keep practising. Use flashcards for weak units.':'Start with flashcards, then retake.';
+ renderResult(sec,pct,scoreA,scoreB,total,'/30',msg,st.mistakes);
+}
+
+function buildSemExam(){
+ const st=state.semExam;
+ st.partA={};st.partB={};st.pairSelections={};st.shown=true;st.submitted=false;st.mistakes=[];
+ const partAQs=shuffle(SEM_PARTA).slice(0,10);
+ const partBQs=shuffle(SEM_PARTB);
+ let html=`
+  <div class="exam-header">
+   <h2>Semester Examination — 60 Marks</h2>
+   <p>Part A: All 10 questions (1M each = 10M) · Part B: All 5 questions, each with 2 pairs. Choose ONE pair per question (a+b OR c+d). 10M per question = 50M.</p>
+   <div class="exam-score-bar">
+    <div class="escore"><div class="escore-n" id="sem-score-a">—</div><div class="escore-l">Part A /10</div></div>
+    <div class="escore"><div class="escore-n" id="sem-score-b">—</div><div class="escore-l">Part B /50</div></div>
+    <div class="escore"><div class="escore-n" id="sem-score-total">—/60</div><div class="escore-l">Total</div></div>
+   </div>
+  </div>
+  <div class="part-header">PART A — 10 × 1 Mark = 10 Marks (Attempt All)</div>`;
+ 
+ partAQs.forEach((q,i)=>{
+  st.partA[q.id]=null;
+  html+=`<div class="parta-q">
+   <div class="parta-meta"><div class="parta-num">Q${i+1} · Unit ${q.u.toUpperCase()}</div><div class="parta-marks">1 Mark</div></div>
+   <div class="parta-text">${q.q}</div>
+   <div class="parta-opts">${q.opts.map((o,j)=>`<button class="parta-opt" id="sem-pa-${q.id}-${j}" onclick="selectSemPartA('${q.id}',${j})">${o}</button>`).join('')}</div>
+   <div class="parta-explain" id="sem-exp-${q.id}"></div>
+  </div>`;
+ });
+ 
+ html+=`<div class="part-header">PART B — 5 × 10 Marks = 50 Marks (Attempt ONE pair per question)</div>`;
+ 
+ partBQs.forEach((q,i)=>{
+  st.partB[q.id]={pairAB:{a:null,b:null},pairCD:{c:null,d:null}};
+  st.pairSelections[q.id]=null;
+  html+=`<div class="partb-q">
+   <div class="partb-meta"><div class="partb-num">QUESTION ${i+1}</div><div class="partb-marks">10 Marks</div></div>
+   <div class="pair-selector">
+    <button class="pair-btn" id="sem-sel-${q.id}-AB" onclick="selectSemPair('${q.id}','AB')">Pair (a + b)</button>
+    <button class="pair-btn" id="sem-sel-${q.id}-CD" onclick="selectSemPair('${q.id}','CD')">Pair (c + d)</button>
+   </div>
+   <div id="sem-pair-AB-${q.id}" class="pair-questions">
+    <div class="sub-q"><div class="sub-q-label">(a) 5M</div><div class="sub-q-text">${q.pairAB.a.q}</div>
+    <div class="sub-opts">${q.pairAB.a.opts.map((o,j)=>`<button class="sub-opt" id="sem-sa-${q.id}-${j}" onclick="selectSemSubQ('${q.id}','AB','a',${j})">${o}</button>`).join('')}</div>
+    <div class="sub-explain" id="sem-ea-${q.id}"></div></div>
+    <div class="sub-q"><div class="sub-q-label">(b) 5M</div><div class="sub-q-text">${q.pairAB.b.q}</div>
+    <div class="sub-opts">${q.pairAB.b.opts.map((o,j)=>`<button class="sub-opt" id="sem-sb-${q.id}-${j}" onclick="selectSemSubQ('${q.id}','AB','b',${j})">${o}</button>`).join('')}</div>
+    <div class="sub-explain" id="sem-eb-${q.id}"></div></div>
+   </div>
+   <div id="sem-pair-CD-${q.id}" class="pair-questions">
+    <div class="sub-q"><div class="sub-q-label">(c) 5M</div><div class="sub-q-text">${q.pairCD.c.q}</div>
+    <div class="sub-opts">${q.pairCD.c.opts.map((o,j)=>`<button class="sub-opt" id="sem-sc-${q.id}-${j}" onclick="selectSemSubQ('${q.id}','CD','c',${j})">${o}</button>`).join('')}</div>
+    <div class="sub-explain" id="sem-ec-${q.id}"></div></div>
+    <div class="sub-q"><div class="sub-q-label">(d) 5M</div><div class="sub-q-text">${q.pairCD.d.q}</div>
+    <div class="sub-opts">${q.pairCD.d.opts.map((o,j)=>`<button class="sub-opt" id="sem-sd-${q.id}-${j}" onclick="selectSemSubQ('${q.id}','CD','d',${j})">${o}</button>`).join('')}</div>
+    <div class="sub-explain" id="sem-ed-${q.id}"></div></div>
+   </div>
+  </div>`;
+ });
+ 
+ html+=`<div class="exam-actions"><button class="btn btn-red" id="sem-submit-btn" onclick="submitSemExam()">Submit Semester Exam</button><button class="btn btn-outline" onclick="buildSemExam()">Reset Exam</button></div>
+  <div id="sem-result"></div>`;
+ document.getElementById('sem-exam-body').innerHTML=html;
+ startTimer();
+}
+
+function selectSemPartA(qid,idx){
+ if(state.semExam.submitted)return;
+ state.semExam.partA[qid]=idx;
+ [0,1,2,3].forEach(i=>{const el=document.getElementById(`sem-pa-${qid}-${i}`); if(el) el.classList.remove('selected');});
+ document.getElementById(`sem-pa-${qid}-${idx}`).classList.add('selected');
+}
+
+function selectSemPair(qid,pair){
+ if(state.semExam.submitted)return;
+ state.semExam.pairSelections[qid]=pair;
+ document.getElementById(`sem-sel-${qid}-AB`).classList.remove('active');
+ document.getElementById(`sem-sel-${qid}-CD`).classList.remove('active');
+ document.getElementById(`sem-sel-${qid}-${pair}`).classList.add('active');
+ document.getElementById(`sem-pair-AB-${qid}`).classList.remove('active');
+ document.getElementById(`sem-pair-CD-${qid}`).classList.remove('active');
+ document.getElementById(`sem-pair-${pair}-${qid}`).classList.add('active');
+}
+
+function selectSemSubQ(qid,pair,part,idx){
+ if(state.semExam.submitted)return;
+ state.semExam.partB[qid]['pair'+pair][part]=idx;
+ [0,1,2,3].forEach(i=>{const el=document.getElementById(`sem-s${part}-${qid}-${i}`); if(el) el.classList.remove('selected');});
+ document.getElementById(`sem-s${part}-${qid}-${idx}`).classList.add('selected');
+}
+
+function submitSemExam(){
+ const st=state.semExam;
+ let complete=true;
+ for(let qid in st.pairSelections) if(!st.pairSelections[qid]) complete=false;
+ if(!complete && !confirm("You haven't selected a pair for every Part B question. Submit anyway?")) return;
+ 
+ st.submitted=true;
+ document.getElementById('sem-submit-btn').style.display='none';
+ let scoreA=0,scoreB=0;
+ 
+ for(let qid in st.partA){
+  const q=SEM_PARTA.find(x=>x.id===qid);
+  const chosen=st.partA[qid];
+  const correct=chosen===q.ans;
+  if(correct) scoreA+=1; else if(chosen!==null) st.mistakes.push({q:q.q,you:q.opts[chosen],correct:q.opts[q.ans],exp:q.exp,why:q.wr?q.wr[chosen]:null});
+  q.opts.forEach((_,j)=>{
+   const el=document.getElementById(`sem-pa-${qid}-${j}`);
+   if(el){el.classList.add('locked'); if(j===q.ans) el.classList.add('correct'); else if(j===chosen) el.classList.add('wrong');}
+  });
+  if(!correct && chosen!==null){ const ex=document.getElementById(`sem-exp-${qid}`); ex.classList.add('show'); ex.innerHTML=`<strong>Correct:</strong> ${q.opts[q.ans]}<br>${q.exp}${q.wr&&q.wr[chosen]?`<div class="why-wrong">Why wrong: ${q.wr[chosen]}</div>`:''}`; }
+ }
+ 
+ SEM_PARTB.forEach(q=>{
+  const pair=st.pairSelections[q.id];
+  if(!pair)return;
+  const pairObj=pair==='AB'?q.pairAB:q.pairCD;
+  const pKey='pair'+pair;
+  const parts=pair==='AB'?['a','b']:['c','d'];
+  parts.forEach(part=>{
+   const chosen=st.partB[q.id][pKey][part];
+   const subQ=pairObj[part];
+   const correct=chosen===subQ.ans;
+   if(correct)scoreB+=5; else if(chosen!==null) st.mistakes.push({q:subQ.q,you:subQ.opts[chosen],correct:subQ.opts[subQ.ans],exp:subQ.exp,why:subQ.wr?subQ.wr[chosen]:null});
+   subQ.opts.forEach((_,j)=>{const el=document.getElementById('sem-s'+part+'-'+q.id+'-'+j);if(el){el.classList.add('locked');if(j===subQ.ans)el.classList.add('correct');else if(j===chosen)el.classList.add('wrong');}});
+   if(!correct && chosen!==null){ const ex=document.getElementById('sem-e'+part+'-'+q.id); ex.classList.add('show'); ex.innerHTML=`<strong>Correct:</strong> ${subQ.opts[subQ.ans]}<br>${subQ.exp}${subQ.wr&&subQ.wr[chosen]?`<div class="why-wrong">Why wrong: ${subQ.wr[chosen]}</div>`:''}`;}
+  });
+ });
+ 
+ const total=scoreA+scoreB;
+ const pct=Math.round((total/60)*100);
+ document.getElementById('sem-score-a').textContent=scoreA;
+ document.getElementById('sem-score-b').textContent=scoreB;
+ document.getElementById('sem-score-total').textContent=total+'/60';
+ renderResult('sem',pct,scoreA,scoreB,total,'/60','Keep studying!',st.mistakes);
+}
+
+function renderResult(sec,pct,scoreA,scoreB,total,maxStr,msg,mistakes){
+  let mistakeHTML='';
+  if(mistakes.length>0){
+    mistakeHTML='<div class="part-header" style="margin-top:2rem">Review Mistakes</div>';
+    mistakes.forEach(m=>{
+      mistakeHTML+=`<div class="mistake-item">
+        <div class="mistake-q">${m.q}</div>
+        <div class="mistake-row"><span class="m-you">Your answer: ${m.you||'None'}</span></div>
+        <div class="mistake-row"><span class="m-correct">Correct: ${m.correct}</span></div>
+        <div class="m-explain">${m.exp}</div>
+        ${m.why?`<div class="m-why">Why wrong: ${m.why}</div>`:''}
+      </div>`;
+    });
+  } else {
+    mistakeHTML='<div style="text-align:center;padding:1rem;color:var(--green)">🎉 Perfect score!</div>';
+  }
+  document.getElementById(sec+'-result').innerHTML=`
+  <div class="result-panel">
+    <div class="result-big">${pct}%</div>
+    <div class="result-sub">Score: ${total}${maxStr}</div>
+    <div class="result-breakdown">
+      <div class="rb"><div class="rb-n" style="color:var(--green)">${scoreA}</div><div class="rb-l">Part A</div></div>
+      <div class="rb"><div class="rb-n" style="color:var(--red2)">${scoreB}</div><div class="rb-l">Part B</div></div>
+      <div class="rb"><div class="rb-n">${total}${maxStr}</div><div class="rb-l">Total</div></div>
+    </div>
+    <div class="result-msg">${msg}</div>
+    ${mistakeHTML}
+    <div class="exam-actions" style="justify-content:center;margin-top:1.5rem">
+      <button class="btn btn-red" onclick="buildExam('${sec}')">New Random Exam</button>
+      <button class="btn btn-outline" onclick="setMode('${sec}','flash')">Review Flashcards</button>
+    </div>
+  </div>`;
+  document.getElementById(sec+'-result').scrollIntoView();
+}
+
+updateTimerDisplay();
+render();
+</script>
+</body>
+</html>
