@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATCD — Exam Explained</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #18181f;
+  --border: #1e1e2a;
+  --border2: #2a2a3a;
+  --text: #d8d8e8;
+  --text2: #9090a8;
+  --text3: #5a5a70;
+  --white: #f0f0fc;
+  --accent: #7c6af7;
+  --accent2: #a594ff;
+  --green: #4ecb71;
+  --green2: #2a5c38;
+  --green3: #0d2018;
+  --yellow: #f5c842;
+  --yellow2: #3a3010;
+  --red: #f05a5a;
+  --red2: #3a1010;
+  --blue: #5ac8f5;
+  --blue2: #0d2535;
+  --orange: #f5924e;
+  --orange2: #3a2010;
+  --pink: #f57be8;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Syne', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--serif);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* ─── LAYOUT ─── */
+.shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 280px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+  z-index: 100;
+}
+nav::-webkit-scrollbar { width: 4px; }
+nav::-webkit-scrollbar-track { background: transparent; }
+nav::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.nav-header {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 6px;
+}
+.nav-title {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+.nav-sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+.nav-unit {
+  padding: 14px 20px 6px;
+}
+.nav-unit-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.nav-unit-label.u1 { color: var(--green); border-color: var(--green2); }
+.nav-unit-label.u2 { color: var(--yellow); border-color: #4a4010; }
+.nav-unit-label.u3 { color: var(--blue); border-color: #0d2535; }
+.nav-unit-label.u4 { color: var(--orange); border-color: var(--orange2); }
+.nav-unit-label.u5 { color: var(--pink); border-color: #3a1030; }
+
+.nav-link {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  text-decoration: none;
+  padding: 5px 8px;
+  border-radius: 3px;
+  margin-bottom: 1px;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--border);
+  color: var(--white);
+}
+.nav-link .num { color: var(--accent); margin-right: 6px; }
+
+/* ─── MAIN CONTENT ─── */
+main {
+  margin-left: 280px;
+  padding: 0;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 64px 60px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 50%, #0a0a0f 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(124,106,247,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: var(--sans);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+.hero h1 span { color: var(--accent2); }
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text2);
+  max-width: 560px;
+  font-style: italic;
+  line-height: 1.7;
+}
+.hero-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.pill {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  color: var(--text3);
+}
+.pill.p1 { border-color: var(--green2); color: var(--green); background: var(--green3); }
+.pill.p2 { border-color: #4a4010; color: var(--yellow); background: var(--yellow2); }
+.pill.p3 { border-color: #0d2535; color: var(--blue); background: var(--blue2); }
+.pill.p4 { border-color: var(--orange2); color: var(--orange); background: #1a1208; }
+.pill.p5 { border-color: #3a1030; color: var(--pink); background: #150a12; }
+
+/* ─── CONTENT WRAPPER ─── */
+.content {
+  padding: 0 64px 100px;
+  max-width: 900px;
+}
+
+/* ─── UNIT HEADER ─── */
+.unit-header {
+  padding: 56px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.unit-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.u1 .unit-dot { background: var(--green); }
+.u2 .unit-dot { background: var(--yellow); }
+.u3 .unit-dot { background: var(--blue); }
+.u4 .unit-dot { background: var(--orange); }
+.u5 .unit-dot { background: var(--pink); }
+
+.unit-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.u1 .unit-label { color: var(--green); }
+.u2 .unit-label { color: var(--yellow); }
+.u3 .unit-label { color: var(--blue); }
+.u4 .unit-label { color: var(--orange); }
+.u5 .unit-label { color: var(--pink); }
+
+.unit-name {
+  font-family: var(--sans);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-top: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── TOPIC CARD ─── */
+.topic {
+  margin: 36px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.topic-head {
+  padding: 20px 24px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.topic-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+.topic-title-wrap { flex: 1; }
+.topic-badge {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+.badge-2m { background: var(--green3); color: var(--green); border: 1px solid var(--green2); }
+.badge-5m { background: #1a1020; color: var(--accent2); border: 1px solid #3a2060; }
+.topic-title {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+.topic-body { padding: 24px; }
+
+/* ─── ANALOGY BOX ─── */
+.analogy {
+  background: #0f0f1a;
+  border: 1px solid #252535;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 0 0 20px;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--text2);
+}
+.analogy strong { color: var(--accent2); font-style: normal; }
+.analogy-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-style: normal;
+}
+
+/* ─── SECTION HEADERS ─── */
+.sh {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── PROSE ─── */
+p { font-size: 0.97rem; color: var(--text); margin-bottom: 12px; line-height: 1.75; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--white); font-weight: 600; }
+em { color: var(--text2); }
+code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--accent2);
+}
+
+/* ─── CODE BLOCK ─── */
+pre {
+  background: #07070d;
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--border2);
+  border-radius: 0 4px 4px 0;
+  padding: 16px 20px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: #aaa;
+  overflow-x: auto;
+  margin: 14px 0;
+  white-space: pre;
+}
+pre .kw { color: var(--accent2); }
+pre .cm { color: var(--text3); }
+pre .str { color: var(--green); }
+pre .num { color: var(--yellow); }
+pre .hl { color: var(--white); font-weight: 600; }
+pre .red { color: var(--red); }
+pre .grn { color: var(--green); }
+
+/* ─── TABLES ─── */
+.table-wrap { overflow-x: auto; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text2);
+  padding: 8px 12px;
+  text-align: left;
+  border-top: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+  background: var(--surface2);
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+  line-height: 1.55;
+}
+td:first-child { font-family: var(--mono); font-size: 0.8rem; color: var(--white); font-weight: 500; }
+tr:last-child td { border-bottom: 1px solid var(--border2); }
+
+/* ─── KEYTERM ─── */
+.keyterms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.kt {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  background: var(--surface2);
+}
+.kt.accent { border-color: #3a2a80; color: var(--accent2); background: #14102a; }
+.kt.green { border-color: var(--green2); color: var(--green); background: var(--green3); }
+.kt.yellow { border-color: #4a4010; color: var(--yellow); background: var(--yellow2); }
+.kt.red { border-color: #4a1010; color: var(--red); background: var(--red2); }
+.kt.blue { border-color: #0d2535; color: var(--blue); background: var(--blue2); }
+
+/* ─── EXAM TIPS ─── */
+.exam-tip {
+  background: #0d1a10;
+  border: 1px solid var(--green2);
+  border-left: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+.exam-tip-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.exam-tip p { color: #88cc99; font-size: 0.9rem; margin-bottom: 6px; }
+.exam-tip strong { color: var(--green); }
+
+/* ─── REMEMBER BOX ─── */
+.remember {
+  background: var(--yellow2);
+  border: 1px solid #5a4a10;
+  border-left: 3px solid var(--yellow);
+  border-radius: 4px;
+  padding: 12px 18px;
+  margin: 16px 0;
+  font-size: 0.88rem;
+}
+.remember-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+.remember p { color: #e8c870; font-size: 0.88rem; margin: 0; }
+
+/* ─── WARN BOX ─── */
+.warn {
+  background: var(--red2);
+  border: 1px solid #5a1010;
+  border-left: 3px solid var(--red);
+  border-radius: 4px;
+  padding: 12px 18px;
+  margin: 16px 0;
+}
+.warn-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.warn p { color: #e88080; font-size: 0.88rem; margin: 0; }
+
+/* ─── DIAGRAMS ─── */
+.diagram-wrap {
+  margin: 18px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.diagram-wrap svg { display: block; max-width: 100%; height: auto; }
+.diagram-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+/* ─── COMPARE GRID ─── */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.compare-box {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+.compare-box .compare-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.compare-box.green .compare-title { color: var(--green); border-color: var(--green2); }
+.compare-box.yellow .compare-title { color: var(--yellow); }
+.compare-box.blue .compare-title { color: var(--blue); }
+.compare-box.red .compare-title { color: var(--red); }
+.compare-box ul { padding-left: 16px; }
+.compare-box li { font-size: 0.84rem; color: var(--text2); line-height: 1.6; margin-bottom: 3px; }
+.compare-box li strong { color: var(--white); }
+
+/* ─── STEPS ─── */
+.steps { margin: 12px 0; }
+.step {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.step-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--border2);
+  color: var(--accent2);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body { font-size: 0.9rem; color: var(--text); line-height: 1.6; }
+.step-body strong { color: var(--white); }
+
+/* ─── DEFINITION LIST ─── */
+dl { margin: 12px 0; }
+dt { font-family: var(--mono); font-size: 0.82rem; color: var(--accent2); margin-top: 10px; }
+dd { font-size: 0.88rem; color: var(--text); margin-left: 20px; line-height: 1.6; }
+
+/* ─── DIVIDER ─── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+/* ─── QUICK REF ─── */
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.qr-box {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 16px;
+}
+.qr-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.qr-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.qr-item:last-child { border-bottom: none; }
+.qr-item .k { font-family: var(--mono); color: var(--accent2); font-size: 0.76rem; }
+.qr-item .v { color: var(--text2); text-align: right; font-size: 0.76rem; }
+
+/* ─── HIERARCHY VIZ ─── */
+.hierarchy {
+  margin: 16px 0;
+}
+.h-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.84rem;
+}
+.h-bar {
+  height: 28px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.h-label { color: var(--text2); font-size: 0.8rem; }
+
+/* ─── FORMULA ─── */
+.formula {
+  background: #07070d;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 14px 20px;
+  margin: 14px 0;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent2);
+  line-height: 2;
+}
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  nav { position: static; width: 100%; height: auto; }
+  main { margin-left: 0; }
+  .content { padding: 0 20px 60px; }
+  .hero { padding: 40px 20px 36px; }
+  .compare { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ─────────── SIDEBAR ─────────── -->
+<nav>
+  <div class="nav-header">
+    <div class="nav-logo">xams · exam key</div>
+    <div class="nav-title">ATCD Explained</div>
+    <div class="nav-sub">Automata Theory & Compiler Design</div>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-label u1">Unit I — Finite Automata</div>
+    <a href="#q01" class="nav-link"><span class="num">01</span> Alphabet, String, Language</a>
+    <a href="#q02" class="nav-link"><span class="num">02</span> DFA Definition</a>
+    <a href="#q03" class="nav-link"><span class="num">03</span> NFA vs DFA</a>
+    <a href="#q04" class="nav-link"><span class="num">04</span> ε-closure &amp; ε-NFA</a>
+    <a href="#q05" class="nav-link"><span class="num">05</span> Subset Construction</a>
+    <a href="#q06" class="nav-link"><span class="num">06</span> Regular Language</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-label u2">Unit II — RegEx &amp; CFG</div>
+    <a href="#q07" class="nav-link"><span class="num">07</span> Regular Expressions</a>
+    <a href="#q08" class="nav-link"><span class="num">08</span> Algebraic Laws</a>
+    <a href="#q09" class="nav-link"><span class="num">09</span> Pumping Lemma</a>
+    <a href="#q10" class="nav-link"><span class="num">10</span> {0ⁿ1ⁿ} not Regular</a>
+    <a href="#q11" class="nav-link"><span class="num">11</span> CFG Definition</a>
+    <a href="#q12" class="nav-link"><span class="num">12</span> Derivations &amp; Ambiguity</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-label u3">Unit III — PDA &amp; TM</div>
+    <a href="#q13" class="nav-link"><span class="num">13</span> Pushdown Automaton</a>
+    <a href="#q14" class="nav-link"><span class="num">14</span> Acceptance Modes</a>
+    <a href="#q15" class="nav-link"><span class="num">15</span> Turing Machine</a>
+    <a href="#q16" class="nav-link"><span class="num">16</span> Halting Problem</a>
+    <a href="#q17" class="nav-link"><span class="num">17</span> Recursive vs RE</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-label u4">Unit IV — Compiler</div>
+    <a href="#q18" class="nav-link"><span class="num">18</span> Compiler Phases</a>
+    <a href="#q19" class="nav-link"><span class="num">19</span> Token, Lexeme, Pattern</a>
+    <a href="#q20" class="nav-link"><span class="num">20</span> Input Buffering</a>
+    <a href="#q21" class="nav-link"><span class="num">21</span> Lex Tool</a>
+    <a href="#q22" class="nav-link"><span class="num">22</span> Top-Down vs Bottom-Up</a>
+    <a href="#q23" class="nav-link"><span class="num">23</span> LR Parser: SLR/LALR/CLR</a>
+  </div>
+
+  <div class="nav-unit">
+    <div class="nav-unit-label u5">Unit V — SDD &amp; Runtime</div>
+    <a href="#q24" class="nav-link"><span class="num">24</span> SDD &amp; Attributes</a>
+    <a href="#q25" class="nav-link"><span class="num">25</span> Three-Address Code</a>
+    <a href="#q26" class="nav-link"><span class="num">26</span> Activation Record</a>
+    <a href="#q27" class="nav-link"><span class="num">27</span> Stack vs Heap</a>
+    <a href="#q28" class="nav-link"><span class="num">28</span> Garbage Collection</a>
+    <a href="#qref" class="nav-link"><span class="num">★</span> Quick Reference</a>
+  </div>
+</nav>
+
+<!-- ─────────── MAIN ─────────── -->
+<main>
+<div class="hero">
+  <div class="hero-tag">Automata Theory &amp; Compiler Design</div>
+  <h1>Everything Explained<br><span>for Your Exam</span></h1>
+  <p class="hero-desc">Every topic — broken down with plain-English analogies, diagrams, worked examples, and exact phrases to write. Built for tomorrow.</p>
+  <div class="hero-pills">
+    <span class="pill p1">Unit I · Finite Automata</span>
+    <span class="pill p2">Unit II · RegEx &amp; CFG</span>
+    <span class="pill p3">Unit III · PDA &amp; TM</span>
+    <span class="pill p4">Unit IV · Compiler</span>
+    <span class="pill p5">Unit V · SDD &amp; Runtime</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════
+     UNIT I
+══════════════════════════════════════════════ -->
+<div class="unit-header u1">
+  <div class="unit-dot"></div>
+  <div class="unit-label">Unit I</div>
+</div>
+<div class="unit-name">Finite Automata — DFA, NFA, ε-NFA</div>
+
+<!-- Q01 -->
+<div class="topic" id="q01">
+  <div class="topic-head">
+    <div class="topic-num">Q.01</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Alphabet, String, Language &amp; Problem</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      Think of it like texting. Your <strong>alphabet</strong> = the keys on your phone keyboard (just 0 and 1 here). A <strong>string</strong> = anything you type ("0110"). A <strong>language</strong> = the autocomplete dictionary — only "valid" strings. A <strong>problem</strong> = a yes/no question about a string; the strings that answer "yes" form the language.
+    </div>
+    <div class="sh">Key Definitions</div>
+    <dl>
+      <dt>[Σ] Alphabet</dt>
+      <dd>A <strong>finite, non-empty set of symbols</strong>. E.g., Σ = {0,1} or Σ = {a,b,…,z}.</dd>
+      <dt>[ε] Empty String</dt>
+      <dd>String of <strong>length 0</strong>. Think of it as typing nothing.</dd>
+      <dt>[Σ*] Kleene Closure</dt>
+      <dd><strong>ALL possible strings</strong> over Σ, including ε. Infinite set.</dd>
+      <dt>[Σ+] Positive Closure</dt>
+      <dd>Σ* minus ε — all <strong>non-empty</strong> strings.</dd>
+      <dt>[Language L ⊆ Σ*]</dt>
+      <dd>Any subset of Σ*. May be finite or infinite.</dd>
+      <dt>[Problem = Language]</dt>
+      <dd>A problem is the set of "yes"-strings. Deciding a problem = recognizing a language.</dd>
+    </dl>
+    <div class="sh">Notation Table</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Notation</th><th>Meaning</th><th>Example (Σ={0,1})</th></tr></thead>
+      <tbody>
+        <tr><td>Σ*</td><td>All strings including ε</td><td>ε, 0, 1, 00, 01, 10, 11, …</td></tr>
+        <tr><td>Σ+</td><td>All non-empty strings</td><td>0, 1, 00, 01, 10, 11, …</td></tr>
+        <tr><td>Σ²</td><td>All length-2 strings</td><td>00, 01, 10, 11</td></tr>
+        <tr><td>Σⁿ</td><td>All length-n strings</td><td>2ⁿ strings total (binary)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Σ* is everything. L is a chosen subset of it. Problem = Language = the "yes" answers.</p></div>
+  </div>
+</div>
+
+<!-- Q02 -->
+<div class="topic" id="q02">
+  <div class="topic-head">
+    <div class="topic-num">Q.02</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">DFA — Definition &amp; Language</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A DFA is a <strong>vending machine</strong>. You press buttons one at a time (input symbols). The machine moves from one room to another (states) — <em>exactly ONE room per button press, no guessing</em>. If you end in a special "winner" room (final state), the string is accepted.
+    </div>
+    <div class="sh">Formal Definition — 5-tuple</div>
+    <div class="formula">M = (Q, Σ, δ, q₀, F)<br>
+δ: Q × Σ → Q   (TOTAL function — always exactly one next state)</div>
+    <div class="sh">Components</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Symbol</th><th>What It Is</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Q</td><td>Finite set of states</td><td>{q₀, q₁, q₂}</td></tr>
+        <tr><td>Σ</td><td>Input alphabet</td><td>{0, 1}</td></tr>
+        <tr><td>δ: Q×Σ→Q</td><td>Transition function (total)</td><td>δ(q₀, 0) = q₁</td></tr>
+        <tr><td>q₀ ∈ Q</td><td>Start state</td><td>Arrow → pointing to it</td></tr>
+        <tr><td>F ⊆ Q</td><td>Accepting (final) states</td><td>Double circle in diagram</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">DFA for "w contains substring 01"</div>
+    <div class="diagram-wrap"><div class="diagram-label">DFA — L = {w | w contains 01}</div>
+    <svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:11px;">
+      <defs><marker id="d2a" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7c6af7"/></marker></defs>
+      <circle cx="70"  cy="60" r="26" fill="#0f0f18" stroke="#5a5a70" stroke-width="1.5"/>
+      <text x="70"  y="57" text-anchor="middle" fill="#9090a8" font-size="10">q₀</text>
+      <text x="70"  y="70" text-anchor="middle" fill="#5a5a70" font-size="8">start</text>
+      <circle cx="220" cy="60" r="26" fill="#0f0f18" stroke="#5a5a70" stroke-width="1.5"/>
+      <text x="220" y="57" text-anchor="middle" fill="#9090a8" font-size="10">q₁</text>
+      <text x="220" y="70" text-anchor="middle" fill="#5a5a70" font-size="8">saw 0</text>
+      <circle cx="380" cy="60" r="26" fill="#0f0f18" stroke="#a594ff" stroke-width="2"/>
+      <circle cx="380" cy="60" r="21" fill="none" stroke="#a594ff" stroke-width="1"/>
+      <text x="380" y="57" text-anchor="middle" fill="#a594ff" font-size="10">q₂</text>
+      <text x="380" y="70" text-anchor="middle" fill="#7c6af7" font-size="8">saw 01 ✓</text>
+      <!-- start arrow -->
+      <line x1="10" y1="60" x2="42" y2="60" stroke="#7c6af7" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <!-- q0 → q1 on 0 -->
+      <line x1="96" y1="60" x2="192" y2="60" stroke="#7c6af7" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <text x="143" y="52" text-anchor="middle" fill="#7c6af7" font-size="9">0</text>
+      <!-- q1 → q2 on 1 -->
+      <line x1="246" y1="60" x2="352" y2="60" stroke="#7c6af7" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <text x="299" y="52" text-anchor="middle" fill="#7c6af7" font-size="9">1</text>
+      <!-- q0 self on 1 -->
+      <path d="M58,34 A30,30 0 1,1 82,34" fill="none" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <text x="70" y="10" text-anchor="middle" fill="#5a5a70" font-size="9">1</text>
+      <!-- q1 self on 0 -->
+      <path d="M208,34 A30,30 0 1,1 232,34" fill="none" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <text x="220" y="10" text-anchor="middle" fill="#5a5a70" font-size="9">0</text>
+      <!-- q2 self on 0,1 -->
+      <path d="M368,34 A30,30 0 1,1 392,34" fill="none" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <text x="385" y="8" text-anchor="middle" fill="#a594ff" font-size="9">0,1</text>
+      <!-- q1 → q0 on 1? No! q1 →q2 on 1 above. q1 → q0 on ... no, back edge  -->
+      <path d="M220,86 Q140,118 94,78" fill="none" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#d2a)"/>
+      <text x="155" y="115" text-anchor="middle" fill="#5a5a70" font-size="8">1→back</text>
+    </svg></div>
+    <div class="sh">Transition Table</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>State</th><th>On 0</th><th>On 1</th><th>Final?</th></tr></thead>
+      <tbody>
+        <tr><td>→ q₀</td><td>q₁</td><td>q₀</td><td>No</td></tr>
+        <tr><td>q₁</td><td>q₁</td><td>q₂</td><td>No</td></tr>
+        <tr><td>* q₂</td><td>q₂</td><td>q₂</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Trace w = 1001:</strong> q₀ →¹ q₀ →⁰ q₁ →⁰ q₁ →¹ q₂ ∈ F → <strong>Accepted ✓</strong></p>
+    <div class="remember"><div class="remember-label">Remember</div><p>DFA = deterministic = <strong>exactly 1 next state always</strong>. δ is TOTAL (never undefined).</p></div>
+  </div>
+</div>
+
+<!-- Q03 -->
+<div class="topic" id="q03">
+  <div class="topic-head">
+    <div class="topic-num">Q.03</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">NFA — Definition &amp; DFA Comparison</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      An NFA is like a maze where you <strong>clone yourself at every fork</strong>. At each step, every clone takes every possible path. If <em>any</em> clone reaches the exit (final state), you win — string accepted. The DFA is a maze with only ONE path at each fork.
+    </div>
+    <div class="sh">Key Difference</div>
+    <div class="formula">DFA: δ: Q × Σ → Q   (one state)<br>NFA: δ: Q × Σ → 2^Q  (a SET of states — could be ∅)</div>
+    <div class="sh">DFA vs NFA</div>
+    <div class="compare">
+      <div class="compare-box green">
+        <div class="compare-title">DFA</div>
+        <ul>
+          <li><strong>Exactly 1</strong> transition per (state, input)</li>
+          <li>No ε-transitions</li>
+          <li>Unique computation path</li>
+          <li>Harder to design</li>
+        </ul>
+      </div>
+      <div class="compare-box yellow">
+        <div class="compare-title">NFA</div>
+        <ul>
+          <li><strong>0, 1, or many</strong> transitions per (state, input)</li>
+          <li>ε-transitions allowed (in ε-NFA)</li>
+          <li>Many possible paths; any can accept</li>
+          <li>Easier to design for patterns</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn"><div class="warn-label">Critical — Same Power!</div><p>Despite the difference, <strong>NFA ≡ DFA ≡ ε-NFA</strong> in power. All accept exactly the Regular Languages. NFAs are just easier to design.</p></div>
+    <div class="exam-tip"><div class="exam-tip-label">Write in Exam</div><p>"An NFA is a 5-tuple (Q, Σ, δ, q₀, F) where <strong>δ: Q×Σ → 2^Q</strong> returns a SET. A string is accepted if <strong>at least one</strong> computation path ends in F. Despite this, NFA and DFA are equivalent — both accept exactly the regular languages."</p></div>
+  </div>
+</div>
+
+<!-- Q04 -->
+<div class="topic" id="q04">
+  <div class="topic-head">
+    <div class="topic-num">Q.04</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">ε-NFA &amp; ε-closure</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      An ε-transition is a <strong>free teleport</strong> — you move to another state without consuming any input character. <strong>ECLOSE(q)</strong> = all rooms you can reach using only free teleports from room q (always includes q itself).
+    </div>
+    <div class="formula">ECLOSE(q) = {q} ∪ {all states reachable via ε-transitions from q}</div>
+    <div class="sh">Two-Step Simulation Rule</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Apply the real transition</strong> — read the input symbol, get a set of destination states.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Take ε-closure</strong> of all destination states — add any states reachable by free teleports.</div></div>
+    </div>
+    <div class="sh">ε-NFA Example — L = {ε} ∪ {strings ending in 01}</div>
+    <div class="diagram-wrap"><div class="diagram-label">ε-NFA with states q'₀, q₀, q₁, q₂</div>
+    <svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:11px;">
+      <defs><marker id="ea" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5ac8f5"/></marker></defs>
+      <circle cx="60"  cy="60" r="24" fill="#0d1a1a" stroke="#5ac8f5" stroke-width="2"/>
+      <circle cx="60"  cy="60" r="19" fill="none" stroke="#5ac8f5" stroke-width="1"/>
+      <text x="60"  y="64" text-anchor="middle" fill="#5ac8f5" font-size="9">q'₀</text>
+      <circle cx="180" cy="60" r="24" fill="#0f0f18" stroke="#5a5a70" stroke-width="1.5"/>
+      <text x="180" y="64" text-anchor="middle" fill="#9090a8" font-size="10">q₀</text>
+      <circle cx="300" cy="60" r="24" fill="#0f0f18" stroke="#5a5a70" stroke-width="1.5"/>
+      <text x="300" y="64" text-anchor="middle" fill="#9090a8" font-size="10">q₁</text>
+      <circle cx="400" cy="60" r="24" fill="#0d1a1a" stroke="#5ac8f5" stroke-width="2"/>
+      <circle cx="400" cy="60" r="19" fill="none" stroke="#5ac8f5" stroke-width="1"/>
+      <text x="400" y="64" text-anchor="middle" fill="#5ac8f5" font-size="10">q₂</text>
+      <line x1="5" y1="60" x2="34" y2="60" stroke="#5ac8f5" stroke-width="1.5" marker-end="url(#ea)"/>
+      <line x1="84" y1="60" x2="154" y2="60" stroke="#5ac8f5" stroke-width="1.5" marker-end="url(#ea)" stroke-dasharray="4,3"/>
+      <text x="119" y="51" text-anchor="middle" fill="#5ac8f5" font-size="9">ε (free)</text>
+      <line x1="204" y1="60" x2="274" y2="60" stroke="#9090a8" stroke-width="1.5" marker-end="url(#ea)"/>
+      <text x="239" y="51" text-anchor="middle" fill="#9090a8" font-size="9">0</text>
+      <line x1="324" y1="60" x2="374" y2="60" stroke="#9090a8" stroke-width="1.5" marker-end="url(#ea)"/>
+      <text x="349" y="51" text-anchor="middle" fill="#9090a8" font-size="9">1</text>
+      <path d="M168,36 A30,30 0 1,1 192,36" fill="none" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#ea)"/>
+      <text x="180" y="14" text-anchor="middle" fill="#5a5a70" font-size="9">0,1</text>
+    </svg></div>
+    <div class="sh">ECLOSE Table</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>State</th><th>ECLOSE</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>q'₀</td><td>{q'₀, q₀}</td><td>q'₀ has ε-edge to q₀</td></tr>
+        <tr><td>q₀</td><td>{q₀}</td><td>No ε-edges from q₀</td></tr>
+        <tr><td>q₁</td><td>{q₁}</td><td>No ε-edges</td></tr>
+        <tr><td>q₂</td><td>{q₂}</td><td>No ε-edges</td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>ε = free teleport. ECLOSE = all rooms reachable by free teleports. <strong>Always include q itself in ECLOSE(q).</strong></p></div>
+  </div>
+</div>
+
+<!-- Q05 -->
+<div class="topic" id="q05">
+  <div class="topic-head">
+    <div class="topic-num">Q.05</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">NFA → DFA Subset Construction</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      Instead of tracking ONE marble (DFA), the NFA tracks a <strong>cloud of marbles</strong>. Subset construction converts the cloud into a single super-marble. Each DFA state = one possible cloud-configuration.
+    </div>
+    <div class="sh">Algorithm Steps</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">DFA start = <strong>ECLOSE(q₀)</strong> of the NFA</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">For each DFA state S and each input a:<br><code>δ_D(S, a) = ECLOSE( ∪{δ_N(p, a) | p ∈ S} )</code></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">A DFA state is <strong>final</strong> if it contains any NFA final state</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Repeat until no new DFA states appear</div></div>
+    </div>
+    <div class="sh">Example Conversion Table</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>DFA State</th><th>NFA States</th><th>On 0</th><th>On 1</th><th>Final?</th></tr></thead>
+      <tbody>
+        <tr><td>→ A</td><td>{q₀}</td><td>B = {q₀,q₁}</td><td>A</td><td>No</td></tr>
+        <tr><td>B</td><td>{q₀,q₁}</td><td>B</td><td>C = {q₀,q₂}</td><td>No</td></tr>
+        <tr><td>* C</td><td>{q₀,q₂}</td><td>B</td><td>A</td><td>Yes (q₂∈F)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><div class="warn-label">Worst Case</div><p>n NFA states can produce up to <strong>2ⁿ DFA states</strong>. In practice, usually far fewer are reachable.</p></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>NFA→DFA = track all possible NFA positions as <strong>one DFA state</strong>. Start = ECLOSE(q₀).</p></div>
+  </div>
+</div>
+
+<!-- Q06 -->
+<div class="topic" id="q06">
+  <div class="topic-head">
+    <div class="topic-num">Q.06</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Regular Language — Kleene's Theorem &amp; Hierarchy</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="sh">Chomsky Hierarchy</div>
+    <div class="hierarchy">
+      <div class="h-row"><div class="h-bar" style="width:400px;background:#150a00;border:1px solid #6a4010;color:#f5924e;">Type 0 — Recursively Enumerable → Turing Machine</div></div>
+      <div class="h-row"><div class="h-bar" style="width:340px;background:#0a1520;border:1px solid #0d4060;color:#5ac8f5;">Type 1 — Context-Sensitive → Linear Bounded Automaton</div></div>
+      <div class="h-row"><div class="h-bar" style="width:280px;background:#0a150a;border:1px solid #1a4a1a;color:#4ecb71;">Type 2 — Context-Free → Pushdown Automaton</div></div>
+      <div class="h-row"><div class="h-bar" style="width:220px;background:#14102a;border:1px solid #3a2060;color:#a594ff;">Type 3 — Regular → DFA / NFA (smallest class)</div></div>
+    </div>
+    <div class="sh">Kleene's Theorem</div>
+    <p><strong>L is regular ⟺ L has a regular expression ⟺ L is accepted by a DFA.</strong><br>All three (DFA, NFA, ε-NFA, RegEx) describe the <em>same</em> class of languages.</p>
+    <div class="sh">Closed Under</div>
+    <div class="keyterms">
+      <span class="kt green">Union</span>
+      <span class="kt green">Intersection</span>
+      <span class="kt green">Complement</span>
+      <span class="kt green">Concatenation</span>
+      <span class="kt green">Kleene Star</span>
+      <span class="kt green">Reversal</span>
+    </div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Regular = simplest. DFA ≡ NFA ≡ RegEx. They all describe the same class. Type 3 = bottommost rung of Chomsky hierarchy.</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT II
+══════════════════════════════════════════════ -->
+<div class="unit-header u2">
+  <div class="unit-dot"></div>
+  <div class="unit-label">Unit II</div>
+</div>
+<div class="unit-name">Regular Expressions, Pumping Lemma, CFG</div>
+
+<!-- Q07 -->
+<div class="topic" id="q07">
+  <div class="topic-head">
+    <div class="topic-num">Q.07</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Regular Expressions — Operations &amp; Precedence</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A regular expression is a <strong>recipe for a language</strong>. <code>+</code> = "or", concatenation = "followed by", <code>*</code> = "zero or more". Like a regex in grep — <code>(a+b)*01</code> means "any string ending in 01".
+    </div>
+    <div class="sh">Three Operations</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Operation</th><th>Notation</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Union</td><td>R + S</td><td>Strings in R or S</td><td>a+b = {a, b}</td></tr>
+        <tr><td>Concatenation</td><td>RS</td><td>String from R followed by string from S</td><td>ab = {ab}</td></tr>
+        <tr><td>Kleene Star</td><td>R*</td><td>Zero or more repetitions of R</td><td>a* = {ε, a, aa, aaa, …}</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">Precedence (highest → lowest)</div>
+    <div class="keyterms">
+      <span class="kt accent">1st: * (star)</span>
+      <span class="kt">2nd: Concatenation</span>
+      <span class="kt">3rd: + (union)</span>
+    </div>
+    <p>Memory trick: like arithmetic — <strong>star is like exponentiation, concat like multiplication, + like addition</strong>.</p>
+    <div class="sh">Common Regular Expressions</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Language</th><th>Regular Expression</th></tr></thead>
+      <tbody>
+        <tr><td>All binary strings</td><td>(0+1)*</td></tr>
+        <tr><td>Strings ending in 01</td><td>(0+1)*01</td></tr>
+        <tr><td>Strings containing 11</td><td>(0+1)*11(0+1)*</td></tr>
+        <tr><td>Exactly three 1s</td><td>0*10*10*10*</td></tr>
+        <tr><td>Length multiple of 3</td><td>((0+1)(0+1)(0+1))*</td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Precedence: <strong>* → concat → +</strong> (Star, Concatenation, Plus — decreasing)</p></div>
+  </div>
+</div>
+
+<!-- Q08 -->
+<div class="topic" id="q08">
+  <div class="topic-head">
+    <div class="topic-num">Q.08</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Algebraic Laws for Regular Expressions</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="sh">Key Laws Table</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Law</th><th>Statement</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Commutativity</td><td>L + M = M + L</td><td>Order in union doesn't matter</td></tr>
+        <tr><td>Identity for +</td><td>L + ∅ = L</td><td>∅ is neutral for union</td></tr>
+        <tr><td>Annihilator for ·</td><td>∅ · L = ∅</td><td>∅ kills concatenation</td></tr>
+        <tr><td>Identity for ·</td><td>ε · L = L</td><td>ε is neutral for concat</td></tr>
+        <tr><td>Distributivity</td><td>L(M+N) = LM + LN</td><td>Like algebra</td></tr>
+        <tr><td>Idempotent</td><td>L + L = L</td><td>NOT L · L! Union of same = same</td></tr>
+        <tr><td>Star of star</td><td>(L*)* = L*</td><td>Repeating closure = closure</td></tr>
+        <tr><td>Star expansion</td><td>ε + L · L* = L*</td><td>Useful for proofs</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><div class="warn-label">Common Confusion</div><p><strong>∅</strong> = empty language (no strings at all) ≠ <strong>ε</strong> = empty string (one string of length 0). ∅ kills concatenation. ε is identity for concatenation.</p></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>∅ = zero (kills). ε = one (does nothing). L+L = L (idempotent). (L*)* = L* (star of star).</p></div>
+  </div>
+</div>
+
+<!-- Q09 -->
+<div class="topic" id="q09">
+  <div class="topic-head">
+    <div class="topic-num">Q.09</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Pumping Lemma for Regular Languages</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      If a language is regular, it's like a rubber band — you can <strong>stretch</strong> (pump) any long-enough string by repeating a middle part, and the result still belongs to the language. If stretching breaks the language, it was NOT regular.
+    </div>
+    <div class="sh">The Lemma (Write Word for Word)</div>
+    <div class="formula">If L is regular with pumping length n, then every w ∈ L with |w| ≥ n<br>can be written as w = xyz such that:<br>  (1) |xy| ≤ n<br>  (2) |y| ≥ 1<br>  (3) xy^k z ∈ L for all k ≥ 0</div>
+    <div class="sh">Visual — String Decomposition</div>
+    <div class="diagram-wrap"><div class="diagram-label">Pumping decomposition w = xyz</div>
+    <svg viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;">
+      <rect x="10" y="20" width="120" height="32" rx="3" fill="#0d2018" stroke="#2a5c38"/>
+      <text x="70" y="40" text-anchor="middle" fill="#4ecb71" font-size="11">x</text>
+      <rect x="130" y="20" width="100" height="32" rx="3" fill="#1a0d0d" stroke="#5a1010" stroke-width="2"/>
+      <text x="180" y="40" text-anchor="middle" fill="#f05a5a" font-size="11">y  (pump this)</text>
+      <rect x="230" y="20" width="200" height="32" rx="3" fill="#0d0d1a" stroke="#1e1e3a"/>
+      <text x="330" y="40" text-anchor="middle" fill="#9090a8" font-size="11">z</text>
+      <!-- brace |xy| ≤ n -->
+      <line x1="10" y1="58" x2="230" y2="58" stroke="#5a5a70" stroke-width="1"/>
+      <line x1="10" y1="58" x2="10" y2="53" stroke="#5a5a70" stroke-width="1"/>
+      <line x1="230" y1="58" x2="230" y2="53" stroke="#5a5a70" stroke-width="1"/>
+      <text x="120" y="73" text-anchor="middle" fill="#5a5a70" font-size="9">|xy| ≤ n</text>
+      <!-- brace |y| ≥ 1 -->
+      <line x1="130" y1="16" x2="230" y2="16" stroke="#f05a5a" stroke-width="1"/>
+      <line x1="130" y1="16" x2="130" y2="20" stroke="#f05a5a" stroke-width="1"/>
+      <line x1="230" y1="16" x2="230" y2="20" stroke="#f05a5a" stroke-width="1"/>
+      <text x="180" y="12" text-anchor="middle" fill="#f05a5a" font-size="9">|y| ≥ 1</text>
+    </svg></div>
+    <div class="warn"><div class="warn-label">It's a Proof of NON-regularity</div><p>Pumping lemma tells you what MUST be true if L is regular. If you find a string where it fails, <strong>L is definitely not regular</strong>. Passing the lemma doesn't prove regularity.</p></div>
+    <div class="remember"><div class="remember-label">Proof Template</div><p>Assume → Choose w → Any split → Find k → Contradiction → Not regular ∎</p></div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="topic" id="q10">
+  <div class="topic-head">
+    <div class="topic-num">Q.10</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Prove L = {0ⁿ1ⁿ | n ≥ 0} is NOT Regular</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Why Intuitively</div>
+      This language needs you to <strong>count</strong> — equal numbers of 0s and 1s. A DFA has FINITE memory and can't count arbitrarily high. So it can't decide this for all n. The pumping lemma makes this rigorous.
+    </div>
+    <div class="sh">Full Proof (5-Step Template)</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Assume</strong> L is regular with pumping length n.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Choose</strong> w = 0ⁿ1ⁿ. |w| = 2n ≥ n, so pumping applies.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">For <strong>any split</strong>: since |xy| ≤ n, x and y lie entirely in the first n zeros. So <code>y = 0^k</code> for some k ≥ 1 (y contains only zeros).</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Pump up</strong> (k=2): xy²z = 0^(n+k) 1^n. Since k ≥ 1, there are MORE zeros than ones → ∉ L. <strong>Contradiction!</strong></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Both conditions fail → L is <strong>NOT regular</strong>. ∎</div></div>
+    </div>
+    <div class="sh">Visual Proof</div>
+    <div class="diagram-wrap"><div class="diagram-label">Pumping — adding zeros breaks the balance</div>
+    <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:10px;">
+      <text x="10" y="22" fill="#5a5a70" font-size="9">Original w = xyz</text>
+      <rect x="10" y="28" width="100" height="26" rx="2" fill="#0d2018" stroke="#2a5c38"/>
+      <text x="60" y="45" text-anchor="middle" fill="#4ecb71" font-size="10">x = 0ˢ</text>
+      <rect x="110" y="28" width="80" height="26" rx="2" fill="#1a0d0d" stroke="#f05a5a" stroke-width="2"/>
+      <text x="150" y="45" text-anchor="middle" fill="#f05a5a" font-size="10">y = 0^k</text>
+      <rect x="190" y="28" width="180" height="26" rx="2" fill="#0d0d1a" stroke="#3a3060"/>
+      <text x="280" y="45" text-anchor="middle" fill="#7c6af7" font-size="10">z = 0^(n-s-k) 1^n</text>
+      <text x="10" y="80" fill="#5a5a70" font-size="9">Pumped xy²z</text>
+      <rect x="10" y="86" width="100" height="26" rx="2" fill="#0d2018" stroke="#2a5c38"/>
+      <text x="60" y="103" text-anchor="middle" fill="#4ecb71" font-size="10">x = 0ˢ</text>
+      <rect x="110" y="86" width="80" height="26" rx="2" fill="#1a0d0d" stroke="#f05a5a" stroke-width="2"/>
+      <text x="150" y="103" text-anchor="middle" fill="#f05a5a" font-size="10">y = 0^k</text>
+      <rect x="190" y="86" width="80" height="26" rx="2" fill="#1a0d0d" stroke="#f05a5a" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="230" y="103" text-anchor="middle" fill="#f5924e" font-size="10">y again!</text>
+      <rect x="270" y="86" width="180" height="26" rx="2" fill="#0d0d1a" stroke="#3a3060"/>
+      <text x="360" y="103" text-anchor="middle" fill="#7c6af7" font-size="10">z = 0^(n-s-k) 1^n</text>
+      <text x="10" y="132" fill="#f05a5a" font-size="9">Result: 0^(n+k) 1^n — more 0s than 1s → ∉ L → contradiction ∎</text>
+    </svg></div>
+    <div class="sh">Additional Proofs Summary</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Language</th><th>Choose w</th><th>y must be…</th><th>Contradiction</th></tr></thead>
+      <tbody>
+        <tr><td>{0ⁿ1ⁿ}</td><td>0ⁿ1ⁿ</td><td>0^k (in 0s block)</td><td>Pump up: too many 0s</td></tr>
+        <tr><td>{aⁱbʲ | i>j}</td><td>a^(n+1)bⁿ</td><td>a^k (in a block)</td><td>Pump down: counts equal</td></tr>
+        <tr><td>{ww | w ∈ {a,b}*}</td><td>aⁿbⁿaⁿbⁿ</td><td>a^k (first block)</td><td>Pump up: first half ≠ second half</td></tr>
+      </tbody>
+    </table></div>
+    <div class="exam-tip"><div class="exam-tip-label">Exam Format</div><p>Always use exact structure: <strong>Assume → Choose w → Any split → Find k → Contradiction</strong>. Never let y cross the 0-1 boundary (because |xy| ≤ n forces y into the 0s).</p></div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="topic" id="q11">
+  <div class="topic-head">
+    <div class="topic-num">Q.11</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Context-Free Grammar (CFG)</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A CFG is a <strong>recipe book</strong>. Each recipe (production rule) says "replace placeholder X with Y". You keep replacing until only real symbols (terminals) remain. CFGs handle things DFAs CAN'T — like balanced brackets or nested structures.
+    </div>
+    <div class="formula">G = (V, T, P, S)<br>V = variables (non-terminals)  |  T = terminals<br>P = productions (A → α)        |  S = start symbol</div>
+    <div class="sh">Example Grammar — Arithmetic</div>
+    <pre>E → E + T  |  T
+T → T * F  |  F
+F → ( E )  |  <span class="hl">id</span></pre>
+    <p>This grammar generates all arithmetic expressions with + and *. It's also <strong>unambiguous</strong> — * has higher precedence because T is at a deeper level than E.</p>
+    <div class="remember"><div class="remember-label">Remember</div><p>CFG has 4 parts: <strong>V (variables), T (terminals), P (productions), S (start)</strong>. CFLs are Chomsky Type-2. PDAs accept them.</p></div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="topic" id="q12">
+  <div class="topic-head">
+    <div class="topic-num">Q.12</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Derivations, Parse Trees &amp; Ambiguity</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A <strong>leftmost derivation</strong> is like a newspaper editor who always fixes the leftmost typo first. A <strong>rightmost derivation</strong> fixes the rightmost first. A <strong>parse tree</strong> is the family tree of the derivation — same structure regardless of order.
+    </div>
+    <div class="sh">Leftmost Derivation of id + id * id</div>
+    <pre>E ⇒ <span class="hl">E</span>+T ⇒ <span class="hl">T</span>+T ⇒ <span class="hl">F</span>+T ⇒ id+<span class="hl">T</span> ⇒ id+<span class="hl">T</span>*F ⇒ id+<span class="hl">F</span>*F ⇒ id+id*<span class="hl">F</span> ⇒ id+id*id</pre>
+    <div class="sh">Parse Tree for id + id * id</div>
+    <div class="diagram-wrap"><div class="diagram-label">Parse tree — * binds tighter than +</div>
+    <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:10px;">
+      <defs><marker id="ptr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5a5a70"/></marker></defs>
+      <!-- Root E -->
+      <rect x="210" y="10" width="70" height="26" rx="3" fill="#14102a" stroke="#7c6af7" stroke-width="1.5"/>
+      <text x="245" y="27" text-anchor="middle" fill="#a594ff" font-size="11">E</text>
+      <!-- E, +, T row -->
+      <rect x="80" y="60" width="60" height="26" rx="3" fill="#111" stroke="#5a5a70"/>
+      <text x="110" y="77" text-anchor="middle" fill="#9090a8" font-size="11">E</text>
+      <text x="245" y="82" text-anchor="middle" fill="#5a5a70" font-size="13">+</text>
+      <rect x="340" y="60" width="60" height="26" rx="3" fill="#111" stroke="#5a5a70"/>
+      <text x="370" y="77" text-anchor="middle" fill="#9090a8" font-size="11">T</text>
+      <line x1="230" y1="36" x2="140" y2="60" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <line x1="245" y1="36" x2="245" y2="56" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <line x1="260" y1="36" x2="360" y2="60" stroke="#5a5a70" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <!-- E→T→F→id (left) -->
+      <rect x="80" y="110" width="60" height="26" rx="3" fill="#111" stroke="#3a3a50"/>
+      <text x="110" y="127" text-anchor="middle" fill="#7070a0" font-size="11">T</text>
+      <line x1="110" y1="86" x2="110" y2="110" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <rect x="80" y="160" width="60" height="26" rx="3" fill="#111" stroke="#3a3a50"/>
+      <text x="110" y="177" text-anchor="middle" fill="#7070a0" font-size="11">F</text>
+      <line x1="110" y1="136" x2="110" y2="160" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <text x="110" y="220" text-anchor="middle" fill="#5a5a70" font-size="10">id</text>
+      <line x1="110" y1="186" x2="110" y2="213" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <!-- T→T*F (right) -->
+      <rect x="290" y="110" width="50" height="26" rx="3" fill="#111" stroke="#3a3a50"/>
+      <text x="315" y="127" text-anchor="middle" fill="#7070a0" font-size="11">T</text>
+      <text x="370" y="130" text-anchor="middle" fill="#5a5a70" font-size="13">*</text>
+      <rect x="400" y="110" width="50" height="26" rx="3" fill="#111" stroke="#3a3a50"/>
+      <text x="425" y="127" text-anchor="middle" fill="#7070a0" font-size="11">F</text>
+      <line x1="355" y1="86" x2="315" y2="110" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <line x1="370" y1="86" x2="370" y2="106" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <line x1="385" y1="86" x2="415" y2="110" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <!-- T→F→id (mid) -->
+      <rect x="290" y="160" width="50" height="26" rx="3" fill="#111" stroke="#3a3a50"/>
+      <text x="315" y="177" text-anchor="middle" fill="#7070a0" font-size="11">F</text>
+      <line x1="315" y1="136" x2="315" y2="160" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <text x="315" y="220" text-anchor="middle" fill="#5a5a70" font-size="10">id</text>
+      <line x1="315" y1="186" x2="315" y2="213" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <text x="425" y="170" text-anchor="middle" fill="#5a5a70" font-size="10">id</text>
+      <line x1="425" y1="136" x2="425" y2="163" stroke="#3a3a50" stroke-width="1.5" marker-end="url(#ptr)"/>
+      <text x="10" y="250" fill="#3a3a50" font-size="8">* is at a deeper level (T) than + (E) → * always binds tighter → unambiguous</text>
+    </svg></div>
+    <div class="sh">Derivation Types</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Type</th><th>Rule</th><th>Used In</th></tr></thead>
+      <tbody>
+        <tr><td>Leftmost</td><td>Always expand leftmost non-terminal</td><td>LL (top-down) parsing</td></tr>
+        <tr><td>Rightmost</td><td>Always expand rightmost non-terminal</td><td>LR (bottom-up) parsing (reversed)</td></tr>
+        <tr><td>Parse Tree</td><td>Unique tree showing full structure</td><td>Semantic analysis, code generation</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><div class="warn-label">Ambiguity = Two Parse Trees</div><p>A grammar is <strong>ambiguous</strong> if any string has two distinct parse trees. This is BAD for compilers — same code could produce different machine instructions. Fix: encode precedence into grammar levels.</p></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Two parse trees = ambiguous. Deeper grammar level = higher precedence. Leftmost → LL. Rightmost → LR.</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT III
+══════════════════════════════════════════════ -->
+<div class="unit-header u3">
+  <div class="unit-dot"></div>
+  <div class="unit-label">Unit III</div>
+</div>
+<div class="unit-name">Pushdown Automata &amp; Turing Machines</div>
+
+<!-- Q13 -->
+<div class="topic" id="q13">
+  <div class="topic-head">
+    <div class="topic-num">Q.13</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Pushdown Automaton (PDA)</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A PDA = NFA + an <strong>unlimited stack of sticky notes</strong>. Each transition lets you read one input symbol, pop the top note, and push a new note (or nothing). The stack gives it counting memory — that's how it handles {0ⁿ1ⁿ}.
+    </div>
+    <div class="formula">P = (Q, Σ, Γ, δ, q₀, Z₀, F)<br>δ: Q × (Σ∪{ε}) × Γ → 2^(Q×Γ*)</br>Transition: (state, input, stack-top) → (new state, push string)</div>
+    <div class="sh">PDA for {0ⁿ1ⁿ} — Empty Stack Acceptance</div>
+    <pre><span class="cm">States: {q₀, q₁, q₂}  Stack alphabet: {Z, 0}  Initial stack: Z</span>
+
+δ(q₀, 0, Z) = {(q₀, 0Z)}  <span class="cm">← push first 0, keep Z at bottom</span>
+δ(q₀, 0, 0) = {(q₀, 00)}  <span class="cm">← push another 0</span>
+δ(q₀, 1, 0) = {(q₁, ε)}   <span class="cm">← switch to popping mode</span>
+δ(q₁, 1, 0) = {(q₁, ε)}   <span class="cm">← pop one 0 per 1</span>
+δ(q₁, ε, Z) = {(q₂, ε)}   <span class="cm">← Z exposed → empty stack → ACCEPT</span></pre>
+    <p><strong>Trace on 0011:</strong> (q₀,0011,Z) ⊢ (q₀,011,0Z) ⊢ (q₀,11,00Z) ⊢ (q₁,1,0Z) ⊢ (q₁,ε,Z) ⊢ (q₂,ε,ε) ✓</p>
+    <div class="remember"><div class="remember-label">Remember</div><p>PDA = NFA + Stack. Stack = unlimited memory. PDAs accept exactly Context-Free Languages. 7-tuple (not 5).</p></div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="topic" id="q14">
+  <div class="topic-head">
+    <div class="topic-num">Q.14</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Acceptance Modes: Final State vs Empty Stack</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="compare">
+      <div class="compare-box green">
+        <div class="compare-title">Acceptance by Final State</div>
+        <ul>
+          <li>Input exhausted <strong>AND</strong> current state ∈ F</li>
+          <li>Stack can have anything left</li>
+          <li>Like DFA acceptance</li>
+        </ul>
+      </div>
+      <div class="compare-box blue">
+        <div class="compare-title">Acceptance by Empty Stack</div>
+        <ul>
+          <li>Input exhausted <strong>AND</strong> stack = ε (completely empty)</li>
+          <li>State doesn't matter</li>
+          <li>Natural for counting problems</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exam-tip"><div class="exam-tip-label">Key Fact</div><p>Both modes are <strong>equivalent</strong> — they accept exactly the same class of languages (CFLs) and can be converted into each other.</p></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Two acceptance modes = same power. Both = CFL. Mutually convertible.</p></div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="topic" id="q15">
+  <div class="topic-head">
+    <div class="topic-num">Q.15</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Turing Machine — Definition &amp; TM for {0ⁿ1ⁿ}</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A TM is a <strong>super-powered typewriter with infinite paper</strong>. It can read the current character, erase it, write a new one, and move left or right. It can rewrite and re-read the same tape multiple times. Anything an algorithm can do, a TM can do.
+    </div>
+    <div class="formula">M = (Q, Σ, Γ, δ, q₀, B, F)<br>δ: Q × Γ → Q × Γ × {L, R}<br>Read symbol → write symbol → move head Left or Right</div>
+    <div class="sh">TM Strategy for {0ⁿ1ⁿ}</div>
+    <p>Cross off one 0 (write X) → scan right to cross off one 1 (write Y) → scan back left → repeat. When no 0s remain, verify only Ys remain.</p>
+    <div class="sh">Key Transitions</div>
+    <pre>δ(q₀, 0) = (q₁, X, R)  <span class="cm">← mark 0 as X, scan right for 1</span>
+δ(q₁, 0) = (q₁, 0, R)  <span class="cm">← skip over remaining 0s</span>
+δ(q₁, 1) = (q₂, Y, L)  <span class="cm">← mark 1 as Y, go back left</span>
+δ(q₂, 0) = (q₂, 0, L)  <span class="cm">← scan left over 0s</span>
+δ(q₂, X) = (q₀, X, R)  <span class="cm">← found X: start next round</span>
+δ(q₀, Y) = (q₃, Y, R)  <span class="cm">← no more 0s: check tail</span>
+δ(q₃, Y) = (q₃, Y, R)  <span class="cm">← skip Ys</span>
+δ(q₃, B) = (qₐ, B, R)  <span class="cm">← blank → ACCEPT ✓</span></pre>
+    <div class="sh">Tape Trace for 0011</div>
+    <div class="diagram-wrap"><div class="diagram-label">Step-by-step tape marking</div>
+    <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:10px;">
+      <!-- Row 1 -->
+      <text x="8" y="26" fill="#5a5a70" font-size="9">Initial</text>
+      <rect x="80" y="12" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="94" y="28" text-anchor="middle" fill="#fff" font-size="11">0</text>
+      <rect x="108" y="12" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="122" y="28" text-anchor="middle" fill="#888" font-size="11">0</text>
+      <rect x="136" y="12" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="150" y="28" text-anchor="middle" fill="#888" font-size="11">1</text>
+      <rect x="164" y="12" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="178" y="28" text-anchor="middle" fill="#888" font-size="11">1</text>
+      <rect x="192" y="12" width="28" height="24" fill="#111" stroke="#222"/><text x="206" y="28" text-anchor="middle" fill="#444" font-size="11">B</text>
+      <text x="94" y="48" text-anchor="middle" fill="#7c6af7" font-size="9">↑ q₀</text>
+      <!-- Row 2 -->
+      <text x="8" y="76" fill="#5a5a70" font-size="9">After q₀→X</text>
+      <rect x="80" y="62" width="28" height="24" fill="#0d2018" stroke="#2a5c38"/><text x="94" y="78" text-anchor="middle" fill="#4ecb71" font-size="11">X</text>
+      <rect x="108" y="62" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="122" y="78" text-anchor="middle" fill="#fff" font-size="11">0</text>
+      <rect x="136" y="62" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="150" y="78" text-anchor="middle" fill="#888" font-size="11">1</text>
+      <rect x="164" y="62" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="178" y="78" text-anchor="middle" fill="#888" font-size="11">1</text>
+      <rect x="192" y="62" width="28" height="24" fill="#111" stroke="#222"/><text x="206" y="78" text-anchor="middle" fill="#444" font-size="11">B</text>
+      <text x="150" y="98" text-anchor="middle" fill="#7c6af7" font-size="9">↑ q₁: scan for 1</text>
+      <!-- Row 3 -->
+      <text x="8" y="126" fill="#5a5a70" font-size="9">Mark Y</text>
+      <rect x="80" y="112" width="28" height="24" fill="#0d2018" stroke="#2a5c38"/><text x="94" y="128" text-anchor="middle" fill="#4ecb71" font-size="11">X</text>
+      <rect x="108" y="112" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="122" y="128" text-anchor="middle" fill="#888" font-size="11">0</text>
+      <rect x="136" y="112" width="28" height="24" fill="#0d1a1a" stroke="#1a4040"/><text x="150" y="128" text-anchor="middle" fill="#5ac8f5" font-size="11">Y</text>
+      <rect x="164" y="112" width="28" height="24" fill="#111" stroke="#2a2a3a"/><text x="178" y="128" text-anchor="middle" fill="#888" font-size="11">1</text>
+      <rect x="192" y="112" width="28" height="24" fill="#111" stroke="#222"/><text x="206" y="128" text-anchor="middle" fill="#444" font-size="11">B</text>
+      <text x="122" y="148" text-anchor="middle" fill="#7c6af7" font-size="9">↑ q₂: scan left</text>
+      <!-- Row 4: final -->
+      <text x="8" y="176" fill="#4ecb71" font-size="9">Accept</text>
+      <rect x="80" y="162" width="28" height="24" fill="#0d2018" stroke="#2a5c38"/><text x="94" y="178" text-anchor="middle" fill="#4ecb71" font-size="11">X</text>
+      <rect x="108" y="162" width="28" height="24" fill="#0d2018" stroke="#2a5c38"/><text x="122" y="178" text-anchor="middle" fill="#4ecb71" font-size="11">X</text>
+      <rect x="136" y="162" width="28" height="24" fill="#0d1a1a" stroke="#1a4040"/><text x="150" y="178" text-anchor="middle" fill="#5ac8f5" font-size="11">Y</text>
+      <rect x="164" y="162" width="28" height="24" fill="#0d1a1a" stroke="#1a4040"/><text x="178" y="178" text-anchor="middle" fill="#5ac8f5" font-size="11">Y</text>
+      <rect x="192" y="162" width="28" height="24" fill="#111" stroke="#222"/><text x="206" y="178" text-anchor="middle" fill="#444" font-size="11">B</text>
+      <text x="300" y="178" fill="#4ecb71" font-size="9">All paired → q₃ hits B → accept ✓</text>
+    </svg></div>
+    <div class="sh">Machine Power Comparison</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Machine</th><th>Memory</th><th>Accepts</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>DFA</td><td>Finite states only</td><td>Regular Languages</td><td>Strings ending in 01</td></tr>
+        <tr><td>PDA</td><td>One stack (LIFO)</td><td>Context-Free</td><td>{0ⁿ1ⁿ}</td></tr>
+        <tr><td>TM</td><td>Infinite R/W tape</td><td>RE Languages (most general)</td><td>{0ⁿ1ⁿ2ⁿ}, Halting</td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>TM = infinite tape + read/write + move both ways = most powerful. 7-tuple. B = blank symbol.</p></div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="topic" id="q16">
+  <div class="topic-head">
+    <div class="topic-num">Q.16</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Halting Problem — Undecidability Proof</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      Imagine asking: "Given any program and input, will it ever finish?" Sounds simple — but it leads to a <strong>paradox via self-reference</strong>: build a program D that does the OPPOSITE of what any supposed halting-detector H predicts about D itself. D applied to D creates a contradiction. So H cannot exist.
+    </div>
+    <div class="sh">Full Proof by Diagonalization</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>Assume</strong> TM H exists that decides: H(⟨M,w⟩) = accept if M halts on w; reject if M loops.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Build</strong> TM D: on input ⟨M⟩, run H on ⟨M,⟨M⟩⟩.<br>• If H accepts → D loops forever.<br>• If H rejects → D accepts.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>Ask:</strong> what does D do on input ⟨D⟩?<br>• D halts ⟹ H accepts ⟹ D loops. <strong>CONTRADICTION.</strong><br>• D loops ⟹ H rejects ⟹ D halts. <strong>CONTRADICTION.</strong></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">Both cases are <strong>impossible → H cannot exist → Halting Problem is undecidable. ∎</strong></div></div>
+    </div>
+    <div class="sh">Undecidable Problems About TMs</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Problem</th><th>Question</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>A_TM</td><td>Does TM M accept input w?</td><td>RE but undecidable</td></tr>
+        <tr><td>HALT_TM</td><td>Does TM M halt on w?</td><td>RE but undecidable</td></tr>
+        <tr><td>E_TM</td><td>Is L(M) = ∅?</td><td>co-RE, undecidable</td></tr>
+        <tr><td>EQ_TM</td><td>Is L(M₁) = L(M₂)?</td><td>Undecidable</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">Reduction (A ≤_m B)</div>
+    <p>To show B is undecidable: show that if B were decidable, then A (known undecidable) would also be — contradiction. This is the standard reduction technique.</p>
+    <div class="remember"><div class="remember-label">Remember</div><p>Halting Problem = undecidable. Proof = self-referential contradiction via diagonalization. D does the opposite of H → paradox.</p></div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="topic" id="q17">
+  <div class="topic-head">
+    <div class="topic-num">Q.17</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Recursive vs Recursively Enumerable Languages</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Class</th><th>TM Behaviour</th><th>Complement</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Recursive (Decidable)</td><td>Always halts with accept or reject</td><td>Also recursive</td><td>Regular, CFL languages</td></tr>
+        <tr><td>RE (Recognizable)</td><td>Halts on accept; may loop on reject</td><td>May not be RE</td><td>A_TM = {⟨M,w⟩ | M accepts w}</td></tr>
+        <tr><td>Non-RE</td><td>No TM can enumerate it</td><td>Is RE (but not recursive)</td><td>Complement of A_TM</td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula">Recursive ⊂ RE ⊂ All Languages</div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Recursive = always answers YES or NO. RE = answers YES but might never answer NO (loops). Think: "RE = reliable on yes, unreliable on no."</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT IV
+══════════════════════════════════════════════ -->
+<div class="unit-header u4">
+  <div class="unit-dot"></div>
+  <div class="unit-label">Unit IV</div>
+</div>
+<div class="unit-name">Compiler Design — Phases, Lexical Analysis, Parsing</div>
+
+<!-- Q18 -->
+<div class="topic" id="q18">
+  <div class="topic-head">
+    <div class="topic-num">Q.18</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Compiler Phases — Full Trace</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      A compiler is like translating a novel. You don't translate word by word (that's an interpreter). You read the whole thing first, understand the structure, then produce a polished translation (machine code).
+    </div>
+    <div class="sh">The 6 Phases Pipeline</div>
+    <div class="diagram-wrap"><div class="diagram-label">Compiler phases — source → target</div>
+    <svg viewBox="0 0 680 90" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:9px;">
+      <defs><marker id="cp2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f5924e"/></marker></defs>
+      <rect x="4"   y="22" width="88" height="36" rx="3" fill="#150a04" stroke="#6a4010" stroke-width="1.5"/>
+      <text x="48"  y="38" text-anchor="middle" fill="#f5924e" font-size="8">Lexical</text>
+      <text x="48"  y="50" text-anchor="middle" fill="#a06030" font-size="8">Analysis</text>
+      <rect x="104" y="22" width="88" height="36" rx="3" fill="#150a04" stroke="#4a3010"/>
+      <text x="148" y="38" text-anchor="middle" fill="#d08040" font-size="8">Syntax</text>
+      <text x="148" y="50" text-anchor="middle" fill="#8a6030" font-size="8">Analysis</text>
+      <rect x="204" y="22" width="88" height="36" rx="3" fill="#150a04" stroke="#3a2a10"/>
+      <text x="248" y="38" text-anchor="middle" fill="#c0a040" font-size="8">Semantic</text>
+      <text x="248" y="50" text-anchor="middle" fill="#806030" font-size="8">Analysis</text>
+      <rect x="304" y="22" width="88" height="36" rx="3" fill="#150a04" stroke="#2a3a10"/>
+      <text x="348" y="38" text-anchor="middle" fill="#90c050" font-size="8">IR Code</text>
+      <text x="348" y="50" text-anchor="middle" fill="#607030" font-size="8">Generation</text>
+      <rect x="404" y="22" width="88" height="36" rx="3" fill="#150a04" stroke="#1a4010"/>
+      <text x="448" y="38" text-anchor="middle" fill="#60d060" font-size="8">Code</text>
+      <text x="448" y="50" text-anchor="middle" fill="#408040" font-size="8">Optimization</text>
+      <rect x="504" y="22" width="88" height="36" rx="3" fill="#0d1a10" stroke="#2a5c38" stroke-width="1.5"/>
+      <text x="548" y="38" text-anchor="middle" fill="#4ecb71" font-size="8">Code</text>
+      <text x="548" y="50" text-anchor="middle" fill="#4ecb71" font-size="8">Generation</text>
+      <line x1="92"  y1="40" x2="102"  y2="40" stroke="#f5924e" stroke-width="1.5" marker-end="url(#cp2)"/>
+      <line x1="192" y1="40" x2="202"  y2="40" stroke="#c07030" stroke-width="1.5" marker-end="url(#cp2)"/>
+      <line x1="292" y1="40" x2="302"  y2="40" stroke="#a09030" stroke-width="1.5" marker-end="url(#cp2)"/>
+      <line x1="392" y1="40" x2="402"  y2="40" stroke="#70a030" stroke-width="1.5" marker-end="url(#cp2)"/>
+      <line x1="492" y1="40" x2="502"  y2="40" stroke="#40b040" stroke-width="1.5" marker-end="url(#cp2)"/>
+      <text x="4"   y="16" fill="#5a5a70" font-size="8">source</text>
+      <text x="594" y="44" fill="#4ecb71" font-size="8">→ target</text>
+      <text x="92"  y="18" fill="#5a5a70" font-size="7">tokens</text>
+      <text x="192" y="18" fill="#5a5a70" font-size="7">parse tree</text>
+      <text x="292" y="18" fill="#5a5a70" font-size="7">annot. AST</text>
+      <text x="392" y="18" fill="#5a5a70" font-size="7">IR / TAC</text>
+      <text x="492" y="18" fill="#5a5a70" font-size="7">optimized IR</text>
+      <rect x="4" y="64" width="588" height="14" rx="2" fill="#0a0a0a" stroke="#1e1e2a"/>
+      <text x="298" y="74" text-anchor="middle" fill="#3a3a50" font-size="8">Symbol Table &amp; Error Handler — shared across all 6 phases</text>
+    </svg></div>
+    <div class="sh">Full Trace: position = initial + rate * 60</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Phase</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td>1. Lexical</td><td>&lt;id,1&gt; &lt;=&gt; &lt;id,2&gt; &lt;+&gt; &lt;id,3&gt; &lt;*&gt; &lt;num,60&gt;</td></tr>
+        <tr><td>2. Syntax</td><td>Parse tree: = at root, + and * as subtrees</td></tr>
+        <tr><td>3. Semantic</td><td>60 is int, others float → insert inttofloat(60) node</td></tr>
+        <tr><td>4. IR Code</td><td>t₁=inttofloat(60); t₂=id3*t₁; t₃=id2+t₂; id1=t₃</td></tr>
+        <tr><td>5. Optimization</td><td>t₁=id3*60.0; id1=id2+t₁ (fold constant type coercion)</td></tr>
+        <tr><td>6. Code Gen</td><td>LDF R2,id3; MULF R2,R2,#60.0; ADDF R1,id2,R2; STF id1,R1</td></tr>
+      </tbody>
+    </table></div>
+    <div class="exam-tip"><div class="exam-tip-label">Memorize the Acronym</div><p><strong>LEX → SYN → SEM → IR → OPT → GEN</strong> — Lexical, Syntax, Semantic, IR, Optimize, Generate.</p></div>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="topic" id="q19">
+  <div class="topic-head">
+    <div class="topic-num">Q.19</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Token, Lexeme, Pattern</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy for "int sum = a + b;"</div>
+      <strong>Pattern</strong> = the rule ("a keyword is: if | else | int | while"). <strong>Lexeme</strong> = the actual characters found in code ("int", "sum"). <strong>Token</strong> = the labelled category (&lt;keyword, int&gt;, &lt;id, sum&gt;).
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Concept</th><th>What It Is</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Pattern</td><td>Regex rule describing valid lexemes</td><td>id: letter(letter|digit)*</td></tr>
+        <tr><td>Lexeme</td><td>Actual character sequence in source</td><td>int, sum, =, a, +</td></tr>
+        <tr><td>Token</td><td>&lt;category, attribute&gt; pair</td><td>&lt;keyword, int&gt;, &lt;id, sum&gt;</td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Pattern → Lexeme → Token (rule → found text → label). Direction: rule comes first, then you find the text, then you stamp a label on it.</p></div>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="topic" id="q20">
+  <div class="topic-head">
+    <div class="topic-num">Q.20</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Input Buffering — Two-Buffer Scheme</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      Reading one character at a time from disk is like filling a swimming pool with a teaspoon. The <strong>two-buffer scheme</strong> loads a big chunk (4096 chars) at once. Two buffers alternate — when one runs out, the other is already loaded. Zero waiting time.
+    </div>
+    <pre>Buffer 1: [ I | n | t |   | c | o | u | n | t | <span class="hl">EOF</span> ]
+Buffer 2: [ ; | \n| …  …  …  …  …  …  …  … | <span class="hl">EOF</span> ]
+               ↑                   ↑
+         lexemeBegin             forward</pre>
+    <div class="sh">Two Pointers</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Pointer</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>lexemeBegin</td><td>Marks the start of the current lexeme. Stays put until token is found.</td></tr>
+        <tr><td>forward</td><td>Scans ahead to find the end of the token. Moves one char at a time.</td></tr>
+      </tbody>
+    </table></div>
+    <p>When <code>forward</code> hits EOF at end of buffer 1 → load buffer 2, continue scanning. The token is the substring from lexemeBegin to just before forward.</p>
+    <div class="remember"><div class="remember-label">Remember</div><p>2 buffers (~4096 each) + 2 pointers (lexemeBegin, forward) + sentinel (EOF) = fast lexing. Avoids slow per-character I/O.</p></div>
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="topic" id="q21">
+  <div class="topic-head">
+    <div class="topic-num">Q.21</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">The Lex Tool (Flex)</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      Lex is a <strong>scanner factory</strong>. You describe what tokens look like in a .l file (using regex), and Lex automatically builds the entire scanner for you. You don't manually code DFAs — Lex converts your regex to NFA to minimized DFA internally.
+    </div>
+    <div class="sh">Workflow</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Write rules in <code>tokenizer.l</code> with patterns and actions</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">Run: <code>flex tokenizer.l</code> → produces <code>lex.yy.c</code></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">Compile: <code>gcc lex.yy.c -o scanner</code></div></div>
+    </div>
+    <div class="sh">Sample .l File</div>
+    <pre><span class="kw">%%</span>
+<span class="str">"if"|"else"|"while"</span>     { return KEYWORD; }
+[a-zA-Z][a-zA-Z0-9]*   { return ID; }
+[0-9]+(\.[0-9]+)?       { return NUMBER; }
+[ \t\n]                 { <span class="cm">/* skip whitespace */</span> }
+<span class="kw">%%</span></pre>
+    <div class="remember"><div class="remember-label">Remember</div><p>Lex = regex → scanner automatically. Internally: regex → NFA → minimized DFA. Used with YACC/Bison for a full parser.</p></div>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="topic" id="q22">
+  <div class="topic-head">
+    <div class="topic-num">Q.22</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Top-Down vs Bottom-Up Parsing</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="compare">
+      <div class="compare-box green">
+        <div class="compare-title">Top-Down (LL)</div>
+        <ul>
+          <li>Start from <strong>start symbol</strong>, predict what comes next</li>
+          <li><strong>Leftmost</strong> derivation</li>
+          <li>LL(k) parsers, recursive descent</li>
+          <li>Simpler to implement manually</li>
+          <li>Less powerful (LL grammars only)</li>
+        </ul>
+      </div>
+      <div class="compare-box yellow">
+        <div class="compare-title">Bottom-Up (LR)</div>
+        <ul>
+          <li>Start from <strong>tokens</strong>, reduce to start symbol</li>
+          <li><strong>Rightmost</strong> derivation (reversed)</li>
+          <li>LR(k), SLR, LALR, CLR parsers</li>
+          <li>More complex, usually generated (YACC)</li>
+          <li>More powerful — handles wider grammar class</li>
+        </ul>
+      </div>
+    </div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Top-Down = predict from top. Bottom-Up = reduce from bottom. LR &gt; LL in power. YACC = LR.</p></div>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="topic" id="q23">
+  <div class="topic-head">
+    <div class="topic-num">Q.23</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">LR Parsing — SLR vs LALR vs CLR; Parsing Table</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      LR parsing is like sorting a pile of Lego pieces. You <strong>shift</strong> pieces onto a tray (stack) one at a time. When you recognise a complete shape (right-hand side of a rule), you <strong>reduce</strong> it to the named piece (left-hand side). Peek one piece ahead to decide what to do.
+    </div>
+    <div class="sh">LR Parsing Algorithm</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body">Push start state. Set input pointer to w$.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">If ACTION[top, a] = <strong>shift s</strong>: push s, advance input.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">If ACTION[top, a] = <strong>reduce A→β</strong>: pop |β| states, push GOTO[new_top, A].</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">If ACTION[top, $] = <strong>accept</strong>: success.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">Else: <strong>error</strong>.</div></div>
+    </div>
+    <div class="sh">SLR vs LALR vs CLR</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Type</th><th>Items Used</th><th>Lookahead From</th><th>Table Size</th><th>Power</th></tr></thead>
+      <tbody>
+        <tr><td>SLR(1)</td><td>LR(0) items</td><td>FOLLOW sets</td><td>Smallest</td><td>Weakest</td></tr>
+        <tr><td>LALR(1)</td><td>LR(1) items merged</td><td>Precise per item</td><td>Same as SLR</td><td>Middle — YACC uses this</td></tr>
+        <tr><td>CLR(1)</td><td>Full LR(1) items</td><td>Precise per item</td><td>Largest</td><td>Strongest</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">LR(0) Item Sets for S → aAb, A → c | d</div>
+    <pre>Augmented: S' → S
+
+I₀: S' → •S,  S → •aAb
+I₁: S' → S•            <span class="cm">(goto S from I₀)  → ACCEPT</span>
+I₂: S → a•Ab, A → •c, A → •d  <span class="cm">(shift a from I₀)</span>
+I₃: S → aA•b           <span class="cm">(goto A from I₂)</span>
+I₄: A → c•             <span class="cm">(shift c from I₂)  → reduce A→c</span>
+I₅: A → d•             <span class="cm">(shift d from I₂)  → reduce A→d</span>
+I₆: S → aAb•           <span class="cm">(shift b from I₃)  → reduce S→aAb</span></pre>
+    <div class="sh">Parsing Table</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>State</th><th>a</th><th>b</th><th>c</th><th>d</th><th>$</th><th>S</th><th>A</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>s2</td><td></td><td></td><td></td><td></td><td>1</td><td></td></tr>
+        <tr><td>1</td><td></td><td></td><td></td><td></td><td>acc</td><td></td><td></td></tr>
+        <tr><td>2</td><td></td><td></td><td>s4</td><td>s5</td><td></td><td></td><td>3</td></tr>
+        <tr><td>3</td><td></td><td>s6</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>4</td><td></td><td></td><td></td><td></td><td>r(A→c)</td><td></td><td></td></tr>
+        <tr><td>5</td><td></td><td></td><td></td><td></td><td>r(A→d)</td><td></td><td></td></tr>
+        <tr><td>6</td><td></td><td></td><td></td><td></td><td>r(S→aAb)</td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>SLR &lt; LALR &lt; CLR in power. LALR = industry standard (YACC). All use ACTION + GOTO tables. Shift = push token. Reduce = pop + replace.</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT V
+══════════════════════════════════════════════ -->
+<div class="unit-header u5">
+  <div class="unit-dot"></div>
+  <div class="unit-label">Unit V</div>
+</div>
+<div class="unit-name">SDD, Intermediate Code &amp; Run-Time Environments</div>
+
+<!-- Q24 -->
+<div class="topic" id="q24">
+  <div class="topic-head">
+    <div class="topic-num">Q.24</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Syntax-Directed Definitions (SDD)</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      An SDD is a CFG where each node in the parse tree has <strong>sticky notes</strong> (attributes). A <strong>synthesized</strong> attribute: the child writes a note for the parent (bubbles UP). An <strong>inherited</strong> attribute: the parent writes a note for the child (passed DOWN).
+    </div>
+    <div class="compare">
+      <div class="compare-box green">
+        <div class="compare-title">Synthesized Attribute</div>
+        <ul>
+          <li>Computed <strong>from children</strong></li>
+          <li>Flows <strong>bottom-up</strong></li>
+          <li>Example: <code>E.val = E₁.val + T.val</code></li>
+          <li><strong>S-attributed SDD</strong> = only synthesized → LR parser</li>
+        </ul>
+      </div>
+      <div class="compare-box yellow">
+        <div class="compare-title">Inherited Attribute</div>
+        <ul>
+          <li>Passed <strong>from parent or left siblings</strong></li>
+          <li>Flows <strong>top-down / left-to-right</strong></li>
+          <li>Example: <code>T.type = E.type</code></li>
+          <li><strong>L-attributed SDD</strong> = synthesized + left-inherited → LL parser</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sh">Desk Calculator SDD (S-attributed)</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Production</th><th>Semantic Rule</th></tr></thead>
+      <tbody>
+        <tr><td>L → E n</td><td>print(E.val)</td></tr>
+        <tr><td>E → E₁ + T</td><td>E.val = E₁.val + T.val</td></tr>
+        <tr><td>E → T</td><td>E.val = T.val</td></tr>
+        <tr><td>T → T₁ * F</td><td>T.val = T₁.val × F.val</td></tr>
+        <tr><td>F → digit</td><td>F.val = digit.lexval</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">SDT — Infix to Postfix</div>
+    <pre>E → E₁ + T   { print('+') }
+T → T₁ * F  { print('*') }
+F → id       { print(id.name) }
+<span class="cm">For id+id*id → prints "id id id * +"  (correct postfix)</span></pre>
+    <div class="remember"><div class="remember-label">Remember</div><p>Synthesized = UP (from children). Inherited = DOWN (from parent). S-attributed → LR. L-attributed → LL.</p></div>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="topic" id="q25">
+  <div class="topic-head">
+    <div class="topic-num">Q.25</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Intermediate Code — TAC, Quadruples, Triples, DAG</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      TAC is like writing an essay in rough notes: one point per line, no compound sentences. <code>t1 = a + b</code> — one operator, three names. It's the "rough draft" between parse tree and machine code. Machine-independent = portable.
+    </div>
+    <div class="formula">TAC form: x = y op z   (one operator, at most 3 addresses)</div>
+    <div class="sh">TAC for a = (b+c)*(b+c) − d</div>
+    <pre><span class="cm">Without CSE:          With DAG (CSE):</span>
+t1 = b + c            t1 = b + c
+t2 = b + c            <span class="grn">t2 = t1 * t1  ← b+c computed ONCE!</span>
+t3 = t1 * t2          t3 = t2 - d
+t4 = t3 - d           a  = t3
+a  = t4</pre>
+    <div class="sh">Three Representations</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Form</th><th>Structure</th><th>Advantage</th></tr></thead>
+      <tbody>
+        <tr><td>Quadruple</td><td>(op, arg1, arg2, result) — 4 fields</td><td>Easy to rearrange — result is explicit</td></tr>
+        <tr><td>Triple</td><td>(op, arg1, arg2) — 3 fields, result = index</td><td>Saves space — no result field</td></tr>
+        <tr><td>Indirect Triple</td><td>Array of pointers to triples</td><td>Reorder code by moving pointers, not entries</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">DAG — Common Subexpression Elimination</div>
+    <p>A DAG is like an AST but <strong>nodes with identical labels and children are merged</strong>. The expression b+c appearing twice creates ONE node, referenced twice. This automatically detects and eliminates redundant computations.</p>
+    <div class="diagram-wrap"><div class="diagram-label">DAG for a = (b+c)*(b+c)−d — shared node</div>
+    <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:11px;">
+      <defs><marker id="dg" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#888"/></marker></defs>
+      <rect x="110" y="10" width="70" height="28" rx="3" fill="#14102a" stroke="#7c6af7"/>
+      <text x="145" y="28" text-anchor="middle" fill="#a594ff" font-size="11">= (a)</text>
+      <rect x="110" y="60" width="70" height="28" rx="3" fill="#111" stroke="#555"/>
+      <text x="145" y="78" text-anchor="middle" fill="#ccc" font-size="11">−</text>
+      <rect x="50" y="115" width="70" height="28" rx="3" fill="#111" stroke="#555"/>
+      <text x="85" y="133" text-anchor="middle" fill="#ccc" font-size="11">*</text>
+      <rect x="190" y="115" width="40" height="28" rx="3" fill="#111" stroke="#444"/>
+      <text x="210" y="133" text-anchor="middle" fill="#888" font-size="11">d</text>
+      <!-- shared b+c node — highlighted -->
+      <rect x="50" y="170" width="70" height="28" rx="3" fill="#0d2018" stroke="#4ecb71" stroke-width="2"/>
+      <text x="85" y="188" text-anchor="middle" fill="#4ecb71" font-size="10">+ (b+c) ★</text>
+      <line x1="145" y1="38" x2="145" y2="60" stroke="#7c6af7" stroke-width="1.5" marker-end="url(#dg)"/>
+      <line x1="133" y1="88" x2="100" y2="115" stroke="#888" stroke-width="1.5" marker-end="url(#dg)"/>
+      <line x1="157" y1="88" x2="210" y2="115" stroke="#888" stroke-width="1.5" marker-end="url(#dg)"/>
+      <line x1="75" y1="143" x2="75" y2="170" stroke="#888" stroke-width="1.5" marker-end="url(#dg)"/>
+      <line x1="95" y1="143" x2="95" y2="170" stroke="#888" stroke-width="1.5" marker-end="url(#dg)"/>
+      <text x="60" y="163" fill="#4ecb71" font-size="8">both * arms → same node</text>
+    </svg></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>TAC = one operator per instruction. Three forms: Quad (4-field), Triple (3-field), Indirect (pointers). DAG = CSE automatically.</p></div>
+  </div>
+</div>
+
+<!-- Q26 -->
+<div class="topic" id="q26">
+  <div class="topic-head">
+    <div class="topic-num">Q.26</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-5m">5 Marks</span>
+      <div class="topic-title">Activation Record (Stack Frame)</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      Every function call is like <strong>opening a new office desk</strong> on a pile. The desk has: a return address (where to leave when done), your inbox (parameters), your outbox (return value), a key to the filing room upstairs (access link), and scratch paper (temporaries). When you're done, the desk is shredded (popped).
+    </div>
+    <div class="warn"><div class="warn-label">Most Commonly Confused Pair</div><p><strong>Control Link</strong> = "who called me" → points to CALLER's frame (for return). <strong>Access Link</strong> = "where my outer variables are" → points to ENCLOSING SCOPE's frame. These are different!</p></div>
+    <div class="sh">Activation Record Fields</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Field</th><th>Purpose</th><th>Analogy</th></tr></thead>
+      <tbody>
+        <tr><td>Return Value</td><td>Space for function's result</td><td>Outbox</td></tr>
+        <tr><td>Actual Parameters</td><td>Arguments from caller</td><td>Inbox</td></tr>
+        <tr><td>Control Link</td><td>→ CALLER's activation record</td><td>Return address note</td></tr>
+        <tr><td>Access Link</td><td>→ Enclosing scope's record</td><td>Key to outer office</td></tr>
+        <tr><td>Saved Machine Status</td><td>Saved registers + PC</td><td>Bookmarks before call</td></tr>
+        <tr><td>Local Data</td><td>Local variables</td><td>Current working notes</td></tr>
+        <tr><td>Temporaries</td><td>Compiler-generated values</td><td>Scratch paper</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sh">Stack During fact(3) → fact(2) → fact(1)</div>
+    <div class="diagram-wrap"><div class="diagram-label">Call stack at deepest level</div>
+    <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg" style="font-family:'IBM Plex Mono',monospace;font-size:10px;">
+      <!-- fact(1) top -->
+      <rect x="80" y="10" width="210" height="66" rx="3" fill="#0d2018" stroke="#4ecb71" stroke-width="2"/>
+      <text x="185" y="28" text-anchor="middle" fill="#4ecb71" font-size="11">fact(1)  ← SP (top)</text>
+      <line x1="80" y1="36" x2="290" y2="36" stroke="#1a4a1a"/>
+      <text x="88" y="50" fill="#5a7060" font-size="9">return val: 1</text>
+      <text x="88" y="62" fill="#5a7060" font-size="9">param n=1  |  ctrl link ↓</text>
+      <!-- fact(2) mid -->
+      <rect x="80" y="86" width="210" height="66" rx="3" fill="#111" stroke="#555"/>
+      <text x="185" y="104" text-anchor="middle" fill="#ccc" font-size="11">fact(2)</text>
+      <line x1="80" y1="112" x2="290" y2="112" stroke="#1e1e2a"/>
+      <text x="88" y="126" fill="#5a5a70" font-size="9">return val: 2</text>
+      <text x="88" y="138" fill="#5a5a70" font-size="9">param n=2  |  ctrl link ↓</text>
+      <!-- fact(3) bottom -->
+      <rect x="80" y="162" width="210" height="66" rx="3" fill="#111" stroke="#3a3a50"/>
+      <text x="185" y="180" text-anchor="middle" fill="#9090a8" font-size="11">fact(3)</text>
+      <line x1="80" y1="188" x2="290" y2="188" stroke="#1e1e2a"/>
+      <text x="88" y="202" fill="#3a3a50" font-size="9">return val: 6</text>
+      <text x="88" y="214" fill="#3a3a50" font-size="9">param n=3  |  ctrl link ↓</text>
+      <!-- main -->
+      <rect x="80" y="238" width="210" height="30" rx="3" fill="#0a0a0a" stroke="#222"/>
+      <text x="185" y="257" text-anchor="middle" fill="#3a3a50" font-size="10">main() frame</text>
+      <!-- arrows -->
+      <line x1="200" y1="76" x2="200" y2="86" stroke="#3a3a50" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="200" y1="152" x2="200" y2="162" stroke="#3a3a50" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="200" y1="228" x2="200" y2="238" stroke="#3a3a50" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- SP label -->
+      <text x="10" y="44" fill="#4ecb71" font-size="9">SP →</text>
+    </svg></div>
+    <div class="remember"><div class="remember-label">Remember</div><p><strong>Control link</strong> = who called me (return address). <strong>Access link</strong> = where my outer scope variables live. These are the two most commonly confused exam terms.</p></div>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="topic" id="q27">
+  <div class="topic-head">
+    <div class="topic-num">Q.27</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Stack Allocation vs Heap Allocation</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      <strong>Stack</strong> = a plate rack at a restaurant — always add/remove from the TOP. Fast. Automatic. Plates are for locals and parameters. <strong>Heap</strong> = a warehouse — put things anywhere, any size, any time. Flexible but slower. You must organise it yourself (or hire GC to do it).
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Aspect</th><th>Stack</th><th>Heap</th></tr></thead>
+      <tbody>
+        <tr><td>Structure</td><td>LIFO — grows/shrinks on calls/returns</td><td>Unstructured — dynamic allocation</td></tr>
+        <tr><td>Speed</td><td>Very fast (just move SP pointer)</td><td>Slower (memory manager overhead)</td></tr>
+        <tr><td>Size</td><td>Fixed at compile time (per frame)</td><td>Determined at run time</td></tr>
+        <tr><td>Lifetime</td><td>Until function returns</td><td>Until explicitly freed or GC'd</td></tr>
+        <tr><td>Used for</td><td>Local variables, parameters</td><td>Dynamic objects, malloc/new</td></tr>
+        <tr><td>Management</td><td>Automatic</td><td>Manual or Garbage Collected</td></tr>
+      </tbody>
+    </table></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Stack = fast + auto + function lifetime. Heap = flexible + manual + beyond function. malloc/new → heap. Local vars → stack.</p></div>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="topic" id="q28">
+  <div class="topic-head">
+    <div class="topic-num">Q.28</div>
+    <div class="topic-title-wrap">
+      <span class="topic-badge badge-2m">2 Marks</span>
+      <div class="topic-title">Garbage Collection — Strategies</div>
+    </div>
+  </div>
+  <div class="topic-body">
+    <div class="analogy">
+      <div class="analogy-label">Analogy</div>
+      GC is a <strong>janitor for heap memory</strong>. Your program creates objects (mess) and sometimes stops using them (abandoned mess). GC finds the abandoned mess and cleans it up so you can reuse the space. Different strategies = different cleaning methods.
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Strategy</th><th>How It Works</th><th>Problem</th></tr></thead>
+      <tbody>
+        <tr><td>Reference Counting</td><td>Free when reference count drops to 0</td><td><strong>Fails on cycles</strong> (A→B→A: both unreachable but count&gt;0)</td></tr>
+        <tr><td>Mark-and-Sweep</td><td>Mark all reachable objects; sweep (free) unmarked ones</td><td><strong>Stop-the-world pause</strong></td></tr>
+        <tr><td>Copying GC</td><td>Copy live objects to new region; discard old region</td><td>Wastes half the memory</td></tr>
+        <tr><td>Generational GC</td><td>Collect "young" objects frequently, "old" rarely</td><td>Complex implementation</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><div class="warn-label">Circular Reference Problem</div><p>If A points to B and B points to A, and nothing else points to either — both are garbage, but each has reference count 1. Reference counting CANNOT collect this. Mark-and-Sweep handles it correctly.</p></div>
+    <div class="remember"><div class="remember-label">Remember</div><p>Reference counting fails on cycles. Mark-and-sweep pauses the program. Generational GC = most modern strategy (used in JVM, V8).</p></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     QUICK REFERENCE
+══════════════════════════════════════════════ -->
+<hr class="divider" id="qref">
+<div class="unit-header" style="padding-top:24px;">
+  <div class="unit-dot" style="background:var(--accent2)"></div>
+  <div class="unit-label" style="color:var(--accent2)">Quick Reference</div>
+</div>
+<div class="unit-name">Master Summary Sheet</div>
+
+<div class="sh">Machine Hierarchy</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Machine</th><th>Memory</th><th>Accepts</th><th>Chomsky</th></tr></thead>
+  <tbody>
+    <tr><td>DFA / NFA / ε-NFA</td><td>Finite states only</td><td>Regular Languages</td><td>Type 3</td></tr>
+    <tr><td>PDA</td><td>Finite states + 1 stack</td><td>Context-Free Languages</td><td>Type 2</td></tr>
+    <tr><td>Linear Bounded Automaton</td><td>Bounded tape</td><td>Context-Sensitive</td><td>Type 1</td></tr>
+    <tr><td>Turing Machine</td><td>Infinite R/W tape</td><td>Recursively Enumerable</td><td>Type 0</td></tr>
+  </tbody>
+</table></div>
+
+<div class="sh">Key Formulas</div>
+<div class="qr-grid">
+  <div class="qr-box">
+    <div class="qr-title">Transition Functions</div>
+    <div class="qr-item"><span class="k">DFA</span><span class="v">δ: Q×Σ → Q</span></div>
+    <div class="qr-item"><span class="k">NFA</span><span class="v">δ: Q×Σ → 2^Q</span></div>
+    <div class="qr-item"><span class="k">PDA</span><span class="v">δ: Q×(Σ∪ε)×Γ → 2^(Q×Γ*)</span></div>
+    <div class="qr-item"><span class="k">TM</span><span class="v">δ: Q×Γ → Q×Γ×{L,R}</span></div>
+  </div>
+  <div class="qr-box">
+    <div class="qr-title">Compiler Phases</div>
+    <div class="qr-item"><span class="k">1</span><span class="v">Lexical → tokens</span></div>
+    <div class="qr-item"><span class="k">2</span><span class="v">Syntax → parse tree</span></div>
+    <div class="qr-item"><span class="k">3</span><span class="v">Semantic → annotated AST</span></div>
+    <div class="qr-item"><span class="k">4</span><span class="v">IR → TAC</span></div>
+    <div class="qr-item"><span class="k">5</span><span class="v">Optimize → optimized IR</span></div>
+    <div class="qr-item"><span class="k">6</span><span class="v">Code Gen → machine code</span></div>
+  </div>
+  <div class="qr-box">
+    <div class="qr-title">SDD Types</div>
+    <div class="qr-item"><span class="k">S-attributed</span><span class="v">Synthesized only → LR</span></div>
+    <div class="qr-item"><span class="k">L-attributed</span><span class="v">Synth + L→R inherited → LL</span></div>
+    <div class="qr-item"><span class="k">Synthesized</span><span class="v">From children (bottom-up)</span></div>
+    <div class="qr-item"><span class="k">Inherited</span><span class="v">From parent (top-down)</span></div>
+  </div>
+  <div class="qr-box">
+    <div class="qr-title">Parsers</div>
+    <div class="qr-item"><span class="k">LL(k)</span><span class="v">Top-down, leftmost, predictive</span></div>
+    <div class="qr-item"><span class="k">LR(k)</span><span class="v">Bottom-up, rightmost reversed</span></div>
+    <div class="qr-item"><span class="k">SLR&lt;LALR&lt;CLR</span><span class="v">Power order</span></div>
+    <div class="qr-item"><span class="k">YACC uses</span><span class="v">LALR(1)</span></div>
+  </div>
+  <div class="qr-box">
+    <div class="qr-title">Pumping Lemma Steps</div>
+    <div class="qr-item"><span class="k">1</span><span class="v">Assume L is regular</span></div>
+    <div class="qr-item"><span class="k">2</span><span class="v">You choose w ∈ L, |w|≥n</span></div>
+    <div class="qr-item"><span class="k">3</span><span class="v">Adversary splits w=xyz</span></div>
+    <div class="qr-item"><span class="k">4</span><span class="v">You find k: xy^kz ∉ L</span></div>
+    <div class="qr-item"><span class="k">5</span><span class="v">Contradiction → not regular ∎</span></div>
+  </div>
+  <div class="qr-box">
+    <div class="qr-title">Memory Allocation</div>
+    <div class="qr-item"><span class="k">Stack</span><span class="v">LIFO, auto, locals/params</span></div>
+    <div class="qr-item"><span class="k">Heap</span><span class="v">Dynamic, manual/GC, objects</span></div>
+    <div class="qr-item"><span class="k">Control link</span><span class="v">Who called me (return addr)</span></div>
+    <div class="qr-item"><span class="k">Access link</span><span class="v">Where outer scope lives</span></div>
+  </div>
+</div>
+
+<div class="sh">Decidability</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Class</th><th>TM Behaviour</th><th>Complement</th></tr></thead>
+  <tbody>
+    <tr><td>Recursive (Decidable)</td><td>Always halts accept or reject</td><td>Also recursive</td></tr>
+    <tr><td>RE (Recognizable)</td><td>Halts on accept; may loop on reject</td><td>May not be RE</td></tr>
+    <tr><td>Non-RE</td><td>No TM can enumerate</td><td>Is RE</td></tr>
+  </tbody>
+</table></div>
+
+<div class="remember" style="margin-top:32px;"><div class="remember-label">Final Mnemonics</div>
+<p>
+<strong>Phases:</strong> LEX → SYN → SEM → IR → OPT → GEN<br>
+<strong>Parsers:</strong> SLR &lt; LALR &lt; CLR (power). YACC = LALR.<br>
+<strong>SDD:</strong> Synthesized = UP. Inherited = DOWN. S-attributed = LR. L-attributed = LL.<br>
+<strong>PL:</strong> Assume → Choose → Any Split → Find k → Contradiction → Not regular.<br>
+<strong>Links:</strong> Control = caller. Access = outer scope. Don't mix these up!<br>
+<strong>GC:</strong> Reference counting fails on cycles. Mark-and-sweep stops the world.
+</p></div>
+
+</div><!-- /content -->
+</main>
+</div><!-- /shell -->
+
+<script>
+// Active link highlighting
+const links = document.querySelectorAll('.nav-link');
+const topics = document.querySelectorAll('.topic, [id="qref"]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const id = e.target.id;
+      if (id) {
+        const active = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    }
+  });
+}, { threshold: 0.25, rootMargin: '-60px 0px -60% 0px' });
+topics.forEach(t => observer.observe(t));
+</script>
+</body>
+</html>

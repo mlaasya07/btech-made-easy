@@ -821,6 +821,89 @@ const detailedQuestions = [
     <li><strong>Concatenation RS:</strong> Connect final states of R to start state of S via ε.</li>
     <li><strong>Star R*:</strong> New start/final state, ε-loop back from old final to old start.</li>
   </ul>
+  <div class="diagram-wrap"><div class="diagram-label">Thompson's Construction — RE = (a+b)*c</div>
+  <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+    <defs><marker id="tc" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#888"/></marker></defs>
+    <!-- Labels for sections -->
+    <text x="10" y="14" fill="#555" font-size="9" letter-spacing="0.1em">UNION: a+b</text>
+    <text x="340" y="14" fill="#555" font-size="9" letter-spacing="0.1em">STAR: (a+b)*</text>
+    <text x="530" y="14" fill="#555" font-size="9" letter-spacing="0.1em">CONCAT: …c</text>
+
+    <!-- ── UNION (a+b) ── -->
+    <!-- new start s0 -->
+    <circle cx="40" cy="110" r="18" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="40" y="114" text-anchor="middle" fill="#ccc" font-size="9">s₀</text>
+    <!-- a branch: s1 → s2 -->
+    <circle cx="120" cy="70" r="18" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="120" y="74" text-anchor="middle" fill="#ccc" font-size="9">s₁</text>
+    <circle cx="200" cy="70" r="18" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="200" y="74" text-anchor="middle" fill="#ccc" font-size="9">s₂</text>
+    <!-- b branch: s3 → s4 -->
+    <circle cx="120" cy="150" r="18" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="120" y="154" text-anchor="middle" fill="#ccc" font-size="9">s₃</text>
+    <circle cx="200" cy="150" r="18" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="200" y="154" text-anchor="middle" fill="#ccc" font-size="9">s₄</text>
+    <!-- new final s5 -->
+    <circle cx="280" cy="110" r="18" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="280" cy="110" r="14" fill="none" stroke="#aaa" stroke-width="1"/>
+    <text x="280" y="114" text-anchor="middle" fill="#fff" font-size="9">s₅</text>
+    <!-- edges union -->
+    <line x1="10" y1="110" x2="20" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <line x1="56" y1="96" x2="104" y2="78" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="72" y="84" fill="#666" font-size="8">ε</text>
+    <line x1="56" y1="124" x2="104" y2="142" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="68" y="142" fill="#666" font-size="8">ε</text>
+    <line x1="138" y1="70" x2="180" y2="70" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="159" y="63" fill="#aaa" font-size="9">a</text>
+    <line x1="138" y1="150" x2="180" y2="150" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="159" y="143" fill="#aaa" font-size="9">b</text>
+    <line x1="218" y1="78" x2="264" y2="98" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="248" y="82" fill="#666" font-size="8">ε</text>
+    <line x1="218" y1="142" x2="264" y2="122" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="244" y="142" fill="#666" font-size="8">ε</text>
+
+    <!-- ── STAR wrapper ── -->
+    <!-- new start sA, new final sB -->
+    <circle cx="370" cy="110" r="18" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="370" cy="110" r="14" fill="none" stroke="#aaa" stroke-width="1"/>
+    <text x="370" y="114" text-anchor="middle" fill="#fff" font-size="9">sA</text>
+    <!-- inner NFA box label -->
+    <rect x="404" y="88" width="80" height="44" rx="4" fill="none" stroke="#333" stroke-dasharray="4,3" stroke-width="1"/>
+    <text x="444" y="114" text-anchor="middle" fill="#555" font-size="9">(a+b)</text>
+    <!-- new final sB -->
+    <circle cx="520" cy="110" r="18" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="520" cy="110" r="14" fill="none" stroke="#aaa" stroke-width="1"/>
+    <text x="520" y="114" text-anchor="middle" fill="#fff" font-size="9">sB</text>
+    <!-- ε from sA to inner start -->
+    <line x1="388" y1="110" x2="402" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="395" y="104" fill="#666" font-size="8">ε</text>
+    <!-- ε from inner final to sB -->
+    <line x1="484" y1="110" x2="500" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="492" y="104" fill="#666" font-size="8">ε</text>
+    <!-- ε skip: sA → sB -->
+    <path d="M370,92 Q445,50 520,92" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#tc)" stroke-dasharray="3,2"/>
+    <text x="445" y="56" fill="#666" font-size="8">ε (skip)</text>
+    <!-- ε loop back: inner final → inner start -->
+    <path d="M484,122 Q444,170 404,122" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#tc)" stroke-dasharray="3,2"/>
+    <text x="444" y="178" fill="#666" font-size="8">ε (loop)</text>
+    <!-- star input arrow -->
+    <line x1="340" y1="110" x2="350" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+
+    <!-- ── CONCAT: …c ── -->
+    <!-- c node -->
+    <circle cx="600" cy="110" r="18" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="600" y="114" text-anchor="middle" fill="#ccc" font-size="9">sC</text>
+    <circle cx="660" cy="110" r="18" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="660" cy="110" r="14" fill="none" stroke="#aaa" stroke-width="1"/>
+    <text x="660" y="114" text-anchor="middle" fill="#fff" font-size="9">sD</text>
+    <!-- ε from star final to c start -->
+    <line x1="538" y1="110" x2="580" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="559" y="104" fill="#666" font-size="8">ε</text>
+    <line x1="618" y1="110" x2="640" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#tc)"/>
+    <text x="629" y="104" fill="#aaa" font-size="9">c</text>
+    <!-- legend -->
+    <text x="10" y="240" fill="#444" font-size="9">● double circle = accepting state   ─ ─  ε-transition</text>
+  </svg></div>
   <p class="sub-h">Common Regular Expressions</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Language</th><th>Regular Expression</th></tr></thead>
@@ -847,6 +930,44 @@ const detailedQuestions = [
   </ol>
   <p class="sub-h">Proof: L = {0ⁿ1ⁿ | n ≥ 0} is not regular</p>
   <p>Choose w = 0ⁿ1ⁿ (|w| = 2n ≥ n). Since |xy| ≤ n, both x and y lie within the first n 0s. So y = 0<sup>k</sup> for some k ≥ 1. Pump up: xy²z = 0<sup>n+k</sup>1ⁿ. Since k ≥ 1, the counts differ → ∉ L. Contradiction. ∎</p>
+  <div class="diagram-wrap"><div class="diagram-label">Pumping Lemma decomposition — w = 0ⁿ1ⁿ</div>
+  <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+    <!-- Original string bar -->
+    <text x="10" y="28" fill="#555" font-size="9">w = xyz</text>
+    <!-- x segment -->
+    <rect x="80" y="10" width="80" height="28" rx="2" fill="#0d1a0d" stroke="#464" stroke-width="1.5"/>
+    <text x="120" y="28" text-anchor="middle" fill="#88cc88" font-size="10">x = 0ˢ</text>
+    <!-- y segment -->
+    <rect x="160" y="10" width="60" height="28" rx="2" fill="#1a0d0d" stroke="#866" stroke-width="2"/>
+    <text x="190" y="28" text-anchor="middle" fill="#ff9999" font-size="10">y = 0ᵏ</text>
+    <!-- z segment -->
+    <rect x="220" y="10" width="160" height="28" rx="2" fill="#0d0d1a" stroke="#446" stroke-width="1.5"/>
+    <text x="300" y="28" text-anchor="middle" fill="#88aaff" font-size="10">z = 0ⁿ⁻ˢ⁻ᵏ 1ⁿ</text>
+    <!-- |xy| ≤ n brace -->
+    <line x1="80" y1="44" x2="220" y2="44" stroke="#555" stroke-width="1"/>
+    <line x1="80" y1="44" x2="80" y2="40" stroke="#555" stroke-width="1"/>
+    <line x1="220" y1="44" x2="220" y2="40" stroke="#555" stroke-width="1"/>
+    <text x="150" y="56" text-anchor="middle" fill="#555" font-size="8">|xy| ≤ n</text>
+    <!-- |y| ≥ 1 brace -->
+    <line x1="160" y1="6" x2="220" y2="6" stroke="#866" stroke-width="1"/>
+    <line x1="160" y1="6" x2="160" y2="10" stroke="#866" stroke-width="1"/>
+    <line x1="220" y1="6" x2="220" y2="10" stroke="#866" stroke-width="1"/>
+    <text x="190" y="4" text-anchor="middle" fill="#866" font-size="8">|y| ≥ 1</text>
+
+    <!-- Pumped string xy²z -->
+    <text x="10" y="95" fill="#555" font-size="9">xy²z</text>
+    <rect x="80" y="76" width="80" height="28" rx="2" fill="#0d1a0d" stroke="#464" stroke-width="1.5"/>
+    <text x="120" y="94" text-anchor="middle" fill="#88cc88" font-size="10">x = 0ˢ</text>
+    <rect x="160" y="76" width="60" height="28" rx="2" fill="#1a0d0d" stroke="#866" stroke-width="2"/>
+    <text x="190" y="94" text-anchor="middle" fill="#ff9999" font-size="10">y = 0ᵏ</text>
+    <rect x="220" y="76" width="60" height="28" rx="2" fill="#1a0d0d" stroke="#866" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="250" y="94" text-anchor="middle" fill="#ff6666" font-size="10">y = 0ᵏ</text>
+    <rect x="280" y="76" width="160" height="28" rx="2" fill="#0d0d1a" stroke="#446" stroke-width="1.5"/>
+    <text x="360" y="94" text-anchor="middle" fill="#88aaff" font-size="10">z = 0ⁿ⁻ˢ⁻ᵏ 1ⁿ</text>
+    <text x="80" y="124" fill="#cc5555" font-size="9">Result: 0ⁿ⁺ᵏ 1ⁿ  — more 0s than 1s → ∉ L  → contradiction ∎</text>
+    <!-- arrow between rows -->
+    <text x="32" y="64" fill="#444" font-size="9">pump ↓</text>
+  </svg></div>
   <p class="sub-h">Additional Proofs</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Language</th><th>Chosen w</th><th>Contradiction</th></tr></thead>
@@ -871,6 +992,62 @@ F → ( E )  |  id</div>
   <div class="code-block">E ⇒ E + T ⇒ E + T*F ⇒ E + T*id ⇒ E + F*id ⇒ E + id*id ⇒ T + id*id ⇒ F + id*id ⇒ id + id*id</div>
   <p class="sub-h">Ambiguity</p>
   <p>A grammar is <strong>ambiguous</strong> if a string has two distinct parse trees (or two distinct leftmost derivations). The grammar E → E+E | E*E | id is ambiguous for id+id*id — the + can be the root (treating + as lower precedence) or * can be the root (treating * as lower precedence). To resolve: use the unambiguous grammar above, where precedence is encoded in the grammar levels (F has highest precedence, E has lowest).</p>
+  <div class="diagram-wrap"><div class="diagram-label">Parse tree for id + id * id using the unambiguous grammar</div>
+  <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:11px;">
+    <defs><marker id="pt" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#555"/></marker></defs>
+    <!-- Root E -->
+    <rect x="220" y="10" width="80" height="28" rx="3" fill="#111" stroke="#aaa" stroke-width="1.5"/>
+    <text x="260" y="28" text-anchor="middle" fill="#fff" font-size="11">E</text>
+    <!-- E → E + T -->
+    <!-- left E child -->
+    <rect x="80" y="70" width="80" height="28" rx="3" fill="#111" stroke="#666" stroke-width="1.5"/>
+    <text x="120" y="88" text-anchor="middle" fill="#ccc" font-size="11">E</text>
+    <!-- + -->
+    <text x="260" y="88" text-anchor="middle" fill="#888" font-size="13">+</text>
+    <!-- right T child -->
+    <rect x="340" y="70" width="80" height="28" rx="3" fill="#111" stroke="#666" stroke-width="1.5"/>
+    <text x="380" y="88" text-anchor="middle" fill="#ccc" font-size="11">T</text>
+    <!-- edges from root E -->
+    <line x1="240" y1="38" x2="160" y2="70" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <line x1="260" y1="38" x2="260" y2="65" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <line x1="280" y1="38" x2="360" y2="70" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <!-- E → T (left subtree) -->
+    <rect x="80" y="130" width="80" height="28" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="120" y="148" text-anchor="middle" fill="#ccc" font-size="11">T</text>
+    <line x1="120" y1="98" x2="120" y2="130" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <!-- T → F (left) -->
+    <rect x="80" y="190" width="80" height="28" rx="3" fill="#111" stroke="#444" stroke-width="1.5"/>
+    <text x="120" y="208" text-anchor="middle" fill="#ccc" font-size="11">F</text>
+    <line x1="120" y1="158" x2="120" y2="190" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <!-- F → id (left) -->
+    <text x="120" y="250" text-anchor="middle" fill="#aaa" font-size="10">id</text>
+    <line x1="120" y1="218" x2="120" y2="242" stroke="#444" stroke-width="1.5" marker-end="url(#pt)"/>
+
+    <!-- Right T → T * F -->
+    <!-- T * F: sub-T -->
+    <rect x="300" y="130" width="80" height="28" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="340" y="148" text-anchor="middle" fill="#ccc" font-size="11">T</text>
+    <!-- * -->
+    <text x="400" y="148" text-anchor="middle" fill="#888" font-size="13">*</text>
+    <!-- F right -->
+    <rect x="420" y="130" width="80" height="28" rx="3" fill="#111" stroke="#444" stroke-width="1.5"/>
+    <text x="460" y="148" text-anchor="middle" fill="#ccc" font-size="11">F</text>
+    <!-- edges from right T -->
+    <line x1="365" y1="98" x2="340" y2="130" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <line x1="380" y1="98" x2="400" y2="125" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <line x1="395" y1="98" x2="440" y2="130" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <!-- T → F (mid) -->
+    <rect x="300" y="190" width="80" height="28" rx="3" fill="#111" stroke="#444" stroke-width="1.5"/>
+    <text x="340" y="208" text-anchor="middle" fill="#ccc" font-size="11">F</text>
+    <line x1="340" y1="158" x2="340" y2="190" stroke="#555" stroke-width="1.5" marker-end="url(#pt)"/>
+    <!-- id leaves -->
+    <text x="340" y="250" text-anchor="middle" fill="#aaa" font-size="10">id</text>
+    <line x1="340" y1="218" x2="340" y2="242" stroke="#444" stroke-width="1.5" marker-end="url(#pt)"/>
+    <text x="460" y="188" text-anchor="middle" fill="#aaa" font-size="10">id</text>
+    <line x1="460" y1="158" x2="460" y2="182" stroke="#444" stroke-width="1.5" marker-end="url(#pt)"/>
+    <!-- annotation -->
+    <text x="10" y="272" fill="#444" font-size="9">* binds tighter than + — encoded by grammar level, not special rules</text>
+  </svg></div>
   <div class="table-wrap"><table>
     <thead><tr><th>Derivation Type</th><th>Rule</th><th>Used In</th></tr></thead>
     <tbody>
@@ -902,7 +1079,39 @@ F → ( E )  |  id</div>
     </tbody>
   </table></div>
   <p class="sub-h">PDA ↔ CFG Equivalence</p>
-  <p>Every CFL has a PDA (convert grammar G to PDA by pushing grammar rules onto the stack and matching terminals). Conversely, every PDA language has a CFG (states become non-terminals, stack transitions become productions). This proves that PDAs accept exactly the Context-Free Languages.</p>`
+  <p>Every CFL has a PDA (convert grammar G to PDA by pushing grammar rules onto the stack and matching terminals). Conversely, every PDA language has a CFG (states become non-terminals, stack transitions become productions). This proves that PDAs accept exactly the Context-Free Languages.</p>
+  <div class="diagram-wrap"><div class="diagram-label">PDA state diagram for {0ⁿ1ⁿ} — acceptance by empty stack</div>
+  <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+    <defs><marker id="pd" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#888"/></marker></defs>
+    <!-- states -->
+    <circle cx="80"  cy="80" r="26" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="80"  y="77" text-anchor="middle" fill="#ccc" font-size="10">q₀</text>
+    <text x="80"  y="89" text-anchor="middle" fill="#555" font-size="8">push 0s</text>
+    <circle cx="240" cy="80" r="26" fill="none" stroke="#555" stroke-width="1.5"/>
+    <text x="240" y="77" text-anchor="middle" fill="#ccc" font-size="10">q₁</text>
+    <text x="240" y="89" text-anchor="middle" fill="#555" font-size="8">pop 0s</text>
+    <circle cx="400" cy="80" r="26" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="400" cy="80" r="21" fill="none" stroke="#aaa" stroke-width="1"/>
+    <text x="400" y="77" text-anchor="middle" fill="#fff" font-size="10">q₂</text>
+    <text x="400" y="89" text-anchor="middle" fill="#555" font-size="8">accept</text>
+    <!-- start arrow -->
+    <line x1="20" y1="80" x2="52" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#pd)"/>
+    <!-- q0 self-loop: 0,Z→0Z and 0,0→00 -->
+    <path d="M68,54 A32,32 0 1,1 92,54" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#pd)"/>
+    <text x="80" y="18" text-anchor="middle" fill="#aaa" font-size="9">0,Z/0Z</text>
+    <text x="80" y="28" text-anchor="middle" fill="#888" font-size="9">0,0/00</text>
+    <!-- q0 → q1: 1,0→ε -->
+    <line x1="106" y1="80" x2="212" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#pd)"/>
+    <text x="159" y="72" text-anchor="middle" fill="#aaa" font-size="9">1, 0/ε</text>
+    <!-- q1 self-loop: 1,0→ε -->
+    <path d="M228,54 A32,32 0 1,1 252,54" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#pd)"/>
+    <text x="240" y="22" text-anchor="middle" fill="#aaa" font-size="9">1, 0/ε</text>
+    <!-- q1 → q2: ε,Z→ε -->
+    <line x1="266" y1="80" x2="372" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#pd)"/>
+    <text x="319" y="72" text-anchor="middle" fill="#aaa" font-size="9">ε, Z/ε</text>
+    <!-- legend -->
+    <text x="10" y="148" fill="#444" font-size="9">label format: input, stack-top / stack-replacement     ε = pop without push</text>
+  </svg></div>`
 },
 {
   id:"q9", num:"Q.9", unit:"UNIT III",
@@ -924,6 +1133,69 @@ Key transitions:
 δ(q₃, Y) = (q₃, Y, R)   // skip Ys
 δ(q₃, B) = (qₐ, B, R)   // blank → accept</div>
   <p><strong>Trace on 0011:</strong> Mark 0→X, scan for 1→Y, go back, mark 0→X, scan for 1→Y. Both 0s and 1s marked. q₃ sees only Ys and blank → accept.</p>
+  <div class="diagram-wrap"><div class="diagram-label">TM tape trace — input 0011 step by step</div>
+  <svg viewBox="0 0 580 230" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+    <!-- helper: draw a tape row -->
+    <!-- Step 0 -->
+    <text x="10" y="30" fill="#555" font-size="9">Step 1  q₀</text>
+    <rect x="100" y="14" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="130" y="14" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="160" y="14" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="190" y="14" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="220" y="14" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <text x="115" y="31" text-anchor="middle" fill="#fff" font-size="11">0</text>
+    <text x="145" y="31" text-anchor="middle" fill="#888" font-size="11">0</text>
+    <text x="175" y="31" text-anchor="middle" fill="#888" font-size="11">1</text>
+    <text x="205" y="31" text-anchor="middle" fill="#888" font-size="11">1</text>
+    <text x="235" y="31" text-anchor="middle" fill="#555" font-size="11">B</text>
+    <text x="115" y="52" text-anchor="middle" fill="#aaa" font-size="9">↑</text>
+
+    <!-- Step 2: write X -->
+    <text x="10" y="82" fill="#555" font-size="9">Step 2  q₁</text>
+    <rect x="100" y="66" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="130" y="66" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="160" y="66" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="190" y="66" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="220" y="66" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <text x="115" y="83" text-anchor="middle" fill="#aaa" font-size="11">X</text>
+    <text x="145" y="83" text-anchor="middle" fill="#fff" font-size="11">0</text>
+    <text x="175" y="83" text-anchor="middle" fill="#888" font-size="11">1</text>
+    <text x="205" y="83" text-anchor="middle" fill="#888" font-size="11">1</text>
+    <text x="235" y="83" text-anchor="middle" fill="#555" font-size="11">B</text>
+    <text x="145" y="104" text-anchor="middle" fill="#aaa" font-size="9">↑</text>
+    <text x="300" y="83" fill="#555" font-size="9">0→X written; scanning right for 1</text>
+
+    <!-- Step 3: mark Y -->
+    <text x="10" y="134" fill="#555" font-size="9">Step 3  q₂</text>
+    <rect x="100" y="118" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="130" y="118" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="160" y="118" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="190" y="118" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <rect x="220" y="118" width="30" height="24" fill="#1a1a1a" stroke="#333"/>
+    <text x="115" y="135" text-anchor="middle" fill="#aaa" font-size="11">X</text>
+    <text x="145" y="135" text-anchor="middle" fill="#888" font-size="11">0</text>
+    <text x="175" y="135" text-anchor="middle" fill="#aaa" font-size="11">Y</text>
+    <text x="205" y="135" text-anchor="middle" fill="#fff" font-size="11">1</text>
+    <text x="235" y="135" text-anchor="middle" fill="#555" font-size="11">B</text>
+    <text x="205" y="155" text-anchor="middle" fill="#aaa" font-size="9">↑</text>
+    <text x="300" y="135" fill="#555" font-size="9">1→Y written; scanning left back to X</text>
+
+    <!-- Final: accept -->
+    <text x="10" y="188" fill="#555" font-size="9">Accept  qₐ</text>
+    <rect x="100" y="170" width="30" height="24" fill="#111" stroke="#aaa"/>
+    <rect x="130" y="170" width="30" height="24" fill="#111" stroke="#aaa"/>
+    <rect x="160" y="170" width="30" height="24" fill="#111" stroke="#aaa"/>
+    <rect x="190" y="170" width="30" height="24" fill="#111" stroke="#aaa"/>
+    <rect x="220" y="170" width="30" height="24" fill="#111" stroke="#333"/>
+    <text x="115" y="187" text-anchor="middle" fill="#aaa" font-size="11">X</text>
+    <text x="145" y="187" text-anchor="middle" fill="#aaa" font-size="11">X</text>
+    <text x="175" y="187" text-anchor="middle" fill="#aaa" font-size="11">Y</text>
+    <text x="205" y="187" text-anchor="middle" fill="#aaa" font-size="11">Y</text>
+    <text x="235" y="187" text-anchor="middle" fill="#555" font-size="11">B</text>
+    <text x="300" y="187" fill="#aaa" font-size="9">All paired — q₃ scans Ys, hits B → accept ✓</text>
+
+    <text x="10" y="222" fill="#444" font-size="9">X = marked 0   Y = marked 1   B = blank   ↑ = head position</text>
+  </svg></div>
   <p class="sub-h">Recursive vs Recursively Enumerable Languages</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Class</th><th>TM Behaviour</th><th>Complement</th><th>Example</th></tr></thead>
@@ -961,12 +1233,114 @@ Key transitions:
     </tbody>
   </table></div>
   <p class="sub-h">Reduction</p>
-  <p>To show problem B is undecidable: reduce a known undecidable problem A to B. That is, show that if B were decidable, then A would be too — contradicting A's undecidability. This is the standard technique: A ≤_m B (A reduces to B).</p>`
+  <p>To show problem B is undecidable: reduce a known undecidable problem A to B. That is, show that if B were decidable, then A would be too — contradicting A's undecidability. This is the standard technique: A ≤_m B (A reduces to B).</p>
+  <div class="diagram-wrap"><div class="diagram-label">Cantor diagonalization — why H cannot exist</div>
+  <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+    <!-- Matrix of H(M_i, M_j) -->
+    <text x="10" y="20" fill="#555" font-size="9" letter-spacing="0.08em">H(Mᵢ, ⟨Mⱼ⟩) — rows = machines, columns = inputs</text>
+    <!-- column headers -->
+    <text x="105" y="44" text-anchor="middle" fill="#666" font-size="9">⟨M₁⟩</text>
+    <text x="155" y="44" text-anchor="middle" fill="#666" font-size="9">⟨M₂⟩</text>
+    <text x="205" y="44" text-anchor="middle" fill="#666" font-size="9">⟨M₃⟩</text>
+    <text x="255" y="44" text-anchor="middle" fill="#666" font-size="9">⟨M₄⟩</text>
+    <text x="285" y="44" fill="#444" font-size="9">…</text>
+    <!-- rows -->
+    <!-- M1 -->
+    <text x="50" y="68" text-anchor="middle" fill="#666" font-size="9">M₁</text>
+    <rect x="80" y="52" width="50" height="24" fill="#1a1a00" stroke="#333"/>
+    <text x="105" y="68" text-anchor="middle" fill="#ffcc44" font-size="10" font-weight="600">acc</text>
+    <rect x="130" y="52" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="155" y="68" text-anchor="middle" fill="#555" font-size="10">rej</text>
+    <rect x="180" y="52" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="205" y="68" text-anchor="middle" fill="#555" font-size="10">acc</text>
+    <rect x="230" y="52" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="255" y="68" text-anchor="middle" fill="#555" font-size="10">rej</text>
+    <!-- M2 -->
+    <text x="50" y="98" text-anchor="middle" fill="#666" font-size="9">M₂</text>
+    <rect x="80" y="82" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="105" y="98" text-anchor="middle" fill="#555" font-size="10">rej</text>
+    <rect x="130" y="82" width="50" height="24" fill="#1a1a00" stroke="#333"/>
+    <text x="155" y="98" text-anchor="middle" fill="#ffcc44" font-size="10" font-weight="600">acc</text>
+    <rect x="180" y="82" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="205" y="98" text-anchor="middle" fill="#555" font-size="10">rej</text>
+    <rect x="230" y="82" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="255" y="98" text-anchor="middle" fill="#555" font-size="10">acc</text>
+    <!-- M3 -->
+    <text x="50" y="128" text-anchor="middle" fill="#666" font-size="9">M₃</text>
+    <rect x="80" y="112" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="105" y="128" text-anchor="middle" fill="#555" font-size="10">acc</text>
+    <rect x="130" y="112" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="155" y="128" text-anchor="middle" fill="#555" font-size="10">acc</text>
+    <rect x="180" y="112" width="50" height="24" fill="#1a1a00" stroke="#333"/>
+    <text x="205" y="128" text-anchor="middle" fill="#ffcc44" font-size="10" font-weight="600">rej</text>
+    <rect x="230" y="112" width="50" height="24" fill="#1a1a1a" stroke="#222"/>
+    <text x="255" y="128" text-anchor="middle" fill="#555" font-size="10">rej</text>
+    <!-- M4 (D) row -->
+    <text x="50" y="158" text-anchor="middle" fill="#fff" font-size="9">D</text>
+    <rect x="80" y="142" width="50" height="24" fill="#001a00" stroke="#444"/>
+    <text x="105" y="158" text-anchor="middle" fill="#88ff88" font-size="10">loop</text>
+    <rect x="130" y="142" width="50" height="24" fill="#001a00" stroke="#444"/>
+    <text x="155" y="158" text-anchor="middle" fill="#88ff88" font-size="10">acc</text>
+    <rect x="180" y="142" width="50" height="24" fill="#001a00" stroke="#444"/>
+    <text x="205" y="158" text-anchor="middle" fill="#88ff88" font-size="10">loop</text>
+    <rect x="230" y="142" width="50" height="24" fill="#1a001a" stroke="#555"/>
+    <text x="255" y="158" text-anchor="middle" fill="#cc88ff" font-size="10">???</text>
+    <!-- Diagonal highlight -->
+    <rect x="80" y="52" width="50" height="24" fill="none" stroke="#ffcc44" stroke-width="2" rx="2"/>
+    <rect x="130" y="82" width="50" height="24" fill="none" stroke="#ffcc44" stroke-width="2" rx="2"/>
+    <rect x="180" y="112" width="50" height="24" fill="none" stroke="#ffcc44" stroke-width="2" rx="2"/>
+    <rect x="230" y="142" width="50" height="24" fill="none" stroke="#cc88ff" stroke-width="2" rx="2"/>
+    <!-- diagonal label -->
+    <text x="310" y="60" fill="#ffcc44" font-size="9">← diagonal</text>
+    <text x="310" y="72" fill="#888" font-size="9">D flips each</text>
+    <text x="310" y="84" fill="#888" font-size="9">diagonal entry:</text>
+    <text x="310" y="96" fill="#888" font-size="9">acc→loop</text>
+    <text x="310" y="108" fill="#888" font-size="9">rej→acc</text>
+    <text x="310" y="132" fill="#cc88ff" font-size="9">D on ⟨D⟩:</text>
+    <text x="310" y="144" fill="#cc88ff" font-size="9">contradiction!</text>
+    <text x="10" y="192" fill="#444" font-size="9">D cannot appear consistently on the diagonal → H does not exist → Halting Problem is undecidable</text>
+  </svg></div>`
 },
 {
   id:"q11", num:"Q.11", unit:"UNIT IV",
   title:"Phases of a Compiler — Full Trace of position = initial + rate * 60",
   body:`<p>A compiler translates source code through six sequential phases, supported by the Symbol Table and Error Handler throughout.</p>
+  <div class="diagram-wrap"><div class="diagram-label">Compiler phases pipeline</div>
+  <svg viewBox="0 0 680 80" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:9px;">
+    <defs><marker id="cp" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker></defs>
+    <rect x="4"   y="24" width="84" height="32" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="46"  y="38" text-anchor="middle" fill="#ccc" font-size="8">Lexical</text>
+    <text x="46"  y="49" text-anchor="middle" fill="#ccc" font-size="8">Analysis</text>
+    <rect x="104" y="24" width="84" height="32" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="146" y="38" text-anchor="middle" fill="#ccc" font-size="8">Syntax</text>
+    <text x="146" y="49" text-anchor="middle" fill="#ccc" font-size="8">Analysis</text>
+    <rect x="204" y="24" width="84" height="32" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="246" y="38" text-anchor="middle" fill="#ccc" font-size="8">Semantic</text>
+    <text x="246" y="49" text-anchor="middle" fill="#ccc" font-size="8">Analysis</text>
+    <rect x="304" y="24" width="84" height="32" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="346" y="38" text-anchor="middle" fill="#ccc" font-size="8">IR Code</text>
+    <text x="346" y="49" text-anchor="middle" fill="#ccc" font-size="8">Generation</text>
+    <rect x="404" y="24" width="84" height="32" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="446" y="38" text-anchor="middle" fill="#ccc" font-size="8">Code</text>
+    <text x="446" y="49" text-anchor="middle" fill="#ccc" font-size="8">Optimization</text>
+    <rect x="504" y="24" width="84" height="32" rx="3" fill="#111" stroke="#aaa" stroke-width="1.5"/>
+    <text x="546" y="38" text-anchor="middle" fill="#fff" font-size="8">Code</text>
+    <text x="546" y="49" text-anchor="middle" fill="#fff" font-size="8">Generation</text>
+    <line x1="88"  y1="40" x2="102"  y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#cp)"/>
+    <line x1="188" y1="40" x2="202"  y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#cp)"/>
+    <line x1="288" y1="40" x2="302"  y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#cp)"/>
+    <line x1="388" y1="40" x2="402"  y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#cp)"/>
+    <line x1="488" y1="40" x2="502"  y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#cp)"/>
+    <text x="4"   y="16" fill="#555" font-size="8">source code</text>
+    <text x="590" y="44" fill="#888" font-size="8">→ target</text>
+    <text x="91"  y="20" fill="#444" font-size="7">tokens</text>
+    <text x="191" y="20" fill="#444" font-size="7">parse tree</text>
+    <text x="291" y="20" fill="#444" font-size="7">annot. AST</text>
+    <text x="391" y="20" fill="#444" font-size="7">TAC / IR</text>
+    <text x="488" y="20" fill="#444" font-size="7">optimized IR</text>
+    <rect x="4" y="62" width="584" height="14" rx="2" fill="#0a0a0a" stroke="#222"/>
+    <text x="296" y="72" text-anchor="middle" fill="#444" font-size="8">Symbol Table &amp; Error Handler — shared across all phases</text>
+  </svg></div>
   <div class="table-wrap"><table>
     <thead><tr><th>Phase</th><th>Output for: position = initial + rate * 60</th></tr></thead>
     <tbody>
@@ -1050,6 +1424,63 @@ I₃: S → aA•b          (goto A from I₂)
 I₄: A → c•            (shift c from I₂)
 I₅: A → d•            (shift d from I₂)
 I₆: S → aAb•          (shift b from I₃)</div>
+  <div class="diagram-wrap"><div class="diagram-label">LR(0) automaton — state transitions</div>
+  <svg viewBox="0 0 580 260" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:9px;">
+    <defs><marker id="lr" markerWidth="7" markerHeight="7" refX="4" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#888"/></marker></defs>
+    <!-- I0 -->
+    <rect x="10" y="100" width="90" height="50" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="55" y="118" text-anchor="middle" fill="#aaa" font-size="8">I₀</text>
+    <text x="55" y="130" text-anchor="middle" fill="#ccc" font-size="8">S'→•S</text>
+    <text x="55" y="141" text-anchor="middle" fill="#ccc" font-size="8">S→•aAb</text>
+    <!-- I1 -->
+    <rect x="160" y="10" width="90" height="40" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="205" y="28" text-anchor="middle" fill="#aaa" font-size="8">I₁</text>
+    <text x="205" y="40" text-anchor="middle" fill="#fff" font-size="8">S'→S•  acc</text>
+    <!-- I2 -->
+    <rect x="160" y="100" width="110" height="60" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="215" y="118" text-anchor="middle" fill="#aaa" font-size="8">I₂</text>
+    <text x="215" y="130" text-anchor="middle" fill="#ccc" font-size="8">S→a•Ab</text>
+    <text x="215" y="141" text-anchor="middle" fill="#ccc" font-size="8">A→•c  A→•d</text>
+    <!-- I3 -->
+    <rect x="340" y="100" width="90" height="40" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="385" y="118" text-anchor="middle" fill="#aaa" font-size="8">I₃</text>
+    <text x="385" y="130" text-anchor="middle" fill="#ccc" font-size="8">S→aA•b</text>
+    <!-- I4 -->
+    <rect x="160" y="190" width="90" height="40" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="205" y="208" text-anchor="middle" fill="#aaa" font-size="8">I₄</text>
+    <text x="205" y="220" text-anchor="middle" fill="#fff" font-size="8">A→c•  r(A→c)</text>
+    <!-- I5 -->
+    <rect x="340" y="190" width="90" height="40" rx="3" fill="#111" stroke="#555" stroke-width="1.5"/>
+    <text x="385" y="208" text-anchor="middle" fill="#aaa" font-size="8">I₅</text>
+    <text x="385" y="220" text-anchor="middle" fill="#fff" font-size="8">A→d•  r(A→d)</text>
+    <!-- I6 -->
+    <rect x="490" y="100" width="82" height="40" rx="3" fill="#111" stroke="#aaa" stroke-width="1.5"/>
+    <text x="531" y="118" text-anchor="middle" fill="#aaa" font-size="8">I₆</text>
+    <text x="531" y="130" text-anchor="middle" fill="#fff" font-size="8">S→aAb•  acc</text>
+    <!-- edges -->
+    <!-- I0 → I1 on S -->
+    <line x1="10" y1="120" x2="4" y2="120" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <line x1="100" y1="115" x2="158" y2="38" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="118" y="65" fill="#888" font-size="8">S</text>
+    <!-- I0 → I2 on a -->
+    <line x1="100" y1="125" x2="158" y2="125" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="129" y="118" fill="#888" font-size="8">a</text>
+    <!-- I2 → I3 on A -->
+    <line x1="270" y1="125" x2="338" y2="125" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="304" y="118" fill="#888" font-size="8">A</text>
+    <!-- I2 → I4 on c -->
+    <line x1="215" y1="160" x2="215" y2="188" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="220" y="178" fill="#888" font-size="8">c</text>
+    <!-- I2 → I5 on d -->
+    <line x1="240" y1="155" x2="360" y2="190" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="308" y="180" fill="#888" font-size="8">d</text>
+    <!-- I3 → I6 on b -->
+    <line x1="430" y1="120" x2="488" y2="120" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="459" y="113" fill="#888" font-size="8">b</text>
+    <!-- start arrow -->
+    <line x1="0" y1="125" x2="8" y2="125" stroke="#888" stroke-width="1.5" marker-end="url(#lr)"/>
+    <text x="10" y="248" fill="#444" font-size="8">r(X) = reduce by rule X    acc = accept    filled border = accept/reduce state</text>
+  </svg></div>
   <div class="table-wrap"><table>
     <thead><tr><th>State</th><th>a</th><th>b</th><th>c</th><th>d</th><th>$</th><th>S</th><th>A</th></tr></thead>
     <tbody>
@@ -1165,6 +1596,29 @@ a  = t4</div>
   id:"q16", num:"Q.16", unit:"UNIT V",
   title:"Run-Time Environments — Stack Allocation, Activation Records, Heap Management",
   body:`<p>At run time, memory is organized into code, stack, and heap regions. The <strong>stack</strong> handles procedure calls; the <strong>heap</strong> handles dynamic allocation.</p>
+  <div class="diagram-wrap"><div class="diagram-label">Run-time memory layout</div>
+  <svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg" style="font-family:'JetBrains Mono',monospace;font-size:10px;">
+    <rect x="60" y="10" width="140" height="40" rx="2" fill="#0d0d1a" stroke="#446"/>
+    <text x="130" y="28" text-anchor="middle" fill="#88aaff" font-size="9">Code Segment</text>
+    <text x="130" y="41" text-anchor="middle" fill="#446" font-size="8">(read-only)</text>
+    <rect x="60" y="52" width="140" height="36" rx="2" fill="#0d1a0d" stroke="#464"/>
+    <text x="130" y="68" text-anchor="middle" fill="#88cc88" font-size="9">Static / Global Data</text>
+    <text x="130" y="80" text-anchor="middle" fill="#464" font-size="8">fixed at compile time</text>
+    <rect x="60" y="90" width="140" height="80" rx="2" fill="#1a0d0d" stroke="#644"/>
+    <text x="130" y="108" text-anchor="middle" fill="#ff9999" font-size="9">Stack  (grows ↓)</text>
+    <rect x="72" y="114" width="116" height="20" rx="1" fill="#220d0d" stroke="#844"/>
+    <text x="130" y="127" text-anchor="middle" fill="#cc7777" font-size="8">frame: main()</text>
+    <rect x="72" y="136" width="116" height="20" rx="1" fill="#2a0d0d" stroke="#855" stroke-dasharray="3,2"/>
+    <text x="130" y="149" text-anchor="middle" fill="#cc7777" font-size="8">frame: fact(3)  ← SP</text>
+    <rect x="60" y="172" width="140" height="56" rx="2" fill="#111" stroke="#333" stroke-dasharray="4,3"/>
+    <text x="130" y="202" text-anchor="middle" fill="#333" font-size="9">Free / Unused</text>
+    <rect x="60" y="230" width="140" height="56" rx="2" fill="#0d1a1a" stroke="#466"/>
+    <text x="130" y="248" text-anchor="middle" fill="#88cccc" font-size="9">Heap  (grows ↑)</text>
+    <rect x="72" y="264" width="116" height="16" rx="1" fill="#0d2222" stroke="#577"/>
+    <text x="130" y="275" text-anchor="middle" fill="#77bbbb" font-size="8">malloc'd / new objects</text>
+    <text x="14" y="18" fill="#333" font-size="8">low</text>
+    <text x="8" y="285" fill="#333" font-size="8">high</text>
+  </svg></div>
   <p class="sub-h">Activation Record (Stack Frame)</p>
   <p>Each function call pushes an <strong>activation record</strong> onto the stack:</p>
   <div class="diagram-wrap"><div class="diagram-label">Stack during fact(3) calling fact(2) calling fact(1)</div>
